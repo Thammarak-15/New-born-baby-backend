@@ -1,0 +1,21 @@
+package imageproxy
+
+import (
+	saveFileCore "new-born-baby-backend/core/image_proxy/command/save_file"
+	ctx "new-born-baby-backend/framework/fiber"
+	responseapi "new-born-baby-backend/helpers/models/response_api"
+)
+
+func (sv *ImageProxyController) SaveFile(c ctx.Context) (responseapi.Result, error) {
+	var request saveFileCore.RequestModel
+	result := responseapi.Result{}
+
+	file, err := c.FormFile("file")
+	if err != nil {
+		result.SetBadRequest("Bad Request", "ไฟล์ไม่ถูกต้อง")
+		return result, err
+	}
+	request.File = file
+
+	return sv.ImageProxyService.SaveFile.Handler(c, request)
+}

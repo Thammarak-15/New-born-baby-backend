@@ -54,6 +54,7 @@ type OneId struct {
 }
 type Onebox struct {
 	Key string
+	Url string
 }
 
 func NewCfg() *Config {
@@ -98,6 +99,7 @@ func (cfg *Config) Load(env *EnvConfig) error {
 
 	//onebox
 	cfg.Onebox.Key = env.GetString("onebox.key", "")
+	cfg.Onebox.Url = env.GetString("onebox.url", "")
 
 	return nil
 }

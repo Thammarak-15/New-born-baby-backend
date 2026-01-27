@@ -102,12 +102,15 @@ func (sv *GetFileService) Handler(c ctx.Context) ([]byte, string, error) {
 	mime := http.DetectContentType(data)
 
 	// Set Cache
-	cachedData = FileCachedData{
-		Data:     data,
-		MimeType: mime,
-	}
-	if err := cache.SetCacheData(cacheKey, cachedData, 1*time.Hour); err != nil {
-		fmt.Println("image proxy: set cache error:", err)
+	// Skip cache for video files or files larger than 10MB
+	if !strings.HasPrefix(mime, "video/") && len(data) <= 10*1024*1024 {
+		cachedData = FileCachedData{
+			Data:     data,
+			MimeType: mime,
+		}
+		if err := cache.SetCacheData(cacheKey, cachedData, 1*time.Hour); err != nil {
+			fmt.Println("image proxy: set cache error:", err)
+		}
 	}
 
 	return data, mime, nil

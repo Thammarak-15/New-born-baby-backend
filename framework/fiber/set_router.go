@@ -20,7 +20,7 @@ type FiberRouter struct {
 func NewFiberRouter() *FiberRouter {
 
 	app := fiber.New(fiber.Config{
-		BodyLimit: 25 * 1024 * 1024,
+		BodyLimit: 500 * 1024 * 1024,
 		ErrorHandler: func(ctx *fiber.Ctx, err error) error {
 			// Status code defaults to 500
 			code := ctx.Context().Response.StatusCode()

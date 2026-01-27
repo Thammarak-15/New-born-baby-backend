@@ -38,6 +38,7 @@ type Context interface {
 	GetJWT() *jwt.Token
 	GetCookie(name string) string
 	Redirect(location string, status ...int) error
+	SetStatus(status int)
 }
 
 func (c *FiberContext) Set(key, val string) {
@@ -138,4 +139,8 @@ func (c *FiberContext) GetCookie(name string) string {
 
 func (c *FiberContext) Redirect(location string, status ...int) error {
 	return c.Ctx.Redirect(location, status...)
+}
+
+func (c *FiberContext) SetStatus(status int) {
+	c.Ctx.Status(status)
 }

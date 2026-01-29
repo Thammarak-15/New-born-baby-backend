@@ -32,9 +32,5 @@ func (repo *PatientRepository) CountList(filter models.Patient, search string) (
 		query = query.Where("firstname LIKE ? OR lastname LIKE ? OR national_id LIKE ? OR hn LIKE ?",
 			searchValue, searchValue, searchValue, searchValue)
 	}
-
-	if err := query.Count(&count).Error; err != nil {
-		return int(count), err
-	}
-	return int(count), nil
+	return int(count), query.Count(&count).Error
 }

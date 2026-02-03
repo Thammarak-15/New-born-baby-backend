@@ -1,10 +1,12 @@
 package cases
 
-import entitiesmodel "new-born-baby-backend/integration/entities_model"
+import (
+	models "new-born-baby-backend/integration/entities_model"
+)
 
-func (repo *CasesRepository) GetByUid(uid string) (*entitiesmodel.Cases, error) {
-	var model entitiesmodel.Cases
-	if err := repo.DB.Model(&entitiesmodel.Cases{}).Where("uid = ?", uid).First(&model).Error; err != nil {
+func (repo *CasesRepository) GetByUid(uid string) (*models.Cases, error) {
+	var model models.Cases
+	if err := repo.DB.Model(&models.Cases{}).Where("uid = ?", uid).First(&model).Error; err != nil {
 		return nil, err
 	}
 	return &model, nil

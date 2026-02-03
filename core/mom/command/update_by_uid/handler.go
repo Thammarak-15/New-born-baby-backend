@@ -1,0 +1,51 @@
+package update_by_uid
+
+import (
+	ctx "new-born-baby-backend/framework/fiber"
+	responseApi "new-born-baby-backend/helpers/models/response_api"
+)
+
+func (service *UpdateByUidService) Handler(c ctx.Context, uid string, request RequestModel) (responseApi.Result, error) {
+	result := responseApi.Result{}
+
+	checkMom, _ := service.MomRepository.GetByUid(uid)
+	if checkMom == nil {
+		result.SetNotFound("Mom")
+		return result, nil
+	}
+
+	if request.NationalId != "" && request.NationalId != checkMom.NationalId {
+		duplicate, _ := service.MomRepository.GetCheckNationalIdDuplicate(uid, request.NationalId)
+		if duplicate != nil {
+			result.SetRequestAlreadyExist("National ID")
+			return result, nil
+		}
+	}
+
+	setData, err := Validate(request)
+	if err != nil {
+		result.SetBadRequest(err.Error(), err.Error())
+		return result, nil
+	}
+
+	if err := service.MomRepository.UpdateByUid(uid, setData); err != nil {
+		result.SetInternalServerError()
+		return result, err
+	}
+
+	getDetail, _ := service.MomRepository.GetByUid(uid)
+
+	resultData := ResultModel{
+		Hn:           getDetail.Hn,
+		NationalId:   getDetail.NationalId,
+		Firstname:    getDetail.Firstname,
+		Lastname:     getDetail.Lastname,
+		MobilePhone:  getDetail.MobilePhone,
+		Email:        getDetail.Email,
+		CreatedAt:    &getDetail.CreatedAt,
+		CreatedAtStr: getDetail.CreatedAt.Format("2006-01-02 15:04"),
+	}
+
+	result.SetOK(resultData)
+	return result, nil
+}

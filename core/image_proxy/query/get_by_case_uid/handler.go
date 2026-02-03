@@ -17,6 +17,10 @@ func (sv *GetByCaseUidService) Handler(c ctx.Context, req *RequestModel) (respon
 		return result, err
 	}
 
+	if req.Password != "" {
+		// ตรวจสอบรหัสผ่าน ** อย่าเลืมมาทำ
+	}
+
 	files, err := sv.FilesRepository.GetManyByCaseUid(req.CaseUid)
 	if err != nil {
 		return result, err
@@ -31,19 +35,19 @@ func (sv *GetByCaseUidService) Handler(c ctx.Context, req *RequestModel) (respon
 		}
 	}
 
-	patientData, err := sv.MomRepository.GetByUid(caseData.MomUid.String())
+	getDetail, err := sv.MomRepository.GetByUid(caseData.MomUid.String())
 	if err != nil {
 		result.SetBadRequest("ไม่พบข้อมูลเคสนี้", "ไม่พบข้อมูลเคสนี้")
 		return result, err
 	}
 
 	resultData := ResultModel{
-		Firstname:   patientData.Firstname,
-		Lastname:    patientData.Lastname,
-		Hn:          patientData.Hn,
-		MobilePhone: patientData.MobilePhone,
+		Firstname:   getDetail.Firstname,
+		Lastname:    getDetail.Lastname,
+		Hn:          getDetail.Hn,
+		MobilePhone: getDetail.MobilePhone,
 		UploadAt:    caseData.CreatedAt.Format("2006-01-02 15:04"),
-		Email:       patientData.Email,
+		Email:       getDetail.Email,
 		Images:      imageData,
 	}
 

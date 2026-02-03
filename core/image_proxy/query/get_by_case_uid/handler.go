@@ -5,11 +5,26 @@ import (
 	configEnv "new-born-baby-backend/config/env"
 	ctx "new-born-baby-backend/framework/fiber"
 	responseapi "new-born-baby-backend/helpers/models/response_api"
+	helperPassword "new-born-baby-backend/helpers/password"
 )
 
 func (sv *GetByCaseUidService) Handler(c ctx.Context, req *RequestModel) (responseapi.Result, error) {
 	result := responseapi.Result{}
 	imageData := make([]Image, 0)
+
+	caseData, err := sv.CasesRepository.GetByUid(req.CaseUid)
+	if err != nil {
+		result.SetBadRequest("ไม่พบข้อมูลเคสนี้", "ไม่พบข้อมูลเคสนี้")
+		return result, err
+	}
+
+	if req.Password != "" {
+		if !helperPassword.CheckPasswordHash(req.Password, caseData.DOTBaby) {
+			result.SetForbiddenResponse("วันเดือนปีเกิดไม่ถูกต้อง", "วันเดือนปีเกิดไม่ถูกต้อง")
+			return result, fmt.Errorf("วันเดือนปีเกิดไม่ถูกต้อง")
+		}
+	}
+
 	files, err := sv.FilesRepository.GetManyByCaseUid(req.CaseUid)
 	if err != nil {
 		return result, err
@@ -22,12 +37,6 @@ func (sv *GetByCaseUidService) Handler(c ctx.Context, req *RequestModel) (respon
 				Url: imageURL,
 			})
 		}
-	}
-
-	caseData, err := sv.CasesRepository.GetByUid(req.CaseUid)
-	if err != nil {
-		result.SetBadRequest("ไม่พบข้อมูลเคสนี้", "ไม่พบข้อมูลเคสนี้")
-		return result, err
 	}
 
 	patientData, err := sv.PatientRepository.GetByUid(caseData.PatientUid.String())

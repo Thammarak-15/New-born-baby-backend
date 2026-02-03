@@ -22,6 +22,7 @@ import (
 	authFactoryService "new-born-baby-backend/core/auth"
 	authLoginService "new-born-baby-backend/core/auth/command/login"
 	authLogoutService "new-born-baby-backend/core/auth/command/logout"
+	authVerifyOTPService "new-born-baby-backend/core/auth/command/verify_otp"
 
 	// member sv
 	memberFactoryService "new-born-baby-backend/core/member"
@@ -47,6 +48,7 @@ import (
 	memberRepository "new-born-baby-backend/integration/repository/member"
 	patientRepository "new-born-baby-backend/integration/repository/patient"
 	roleRepository "new-born-baby-backend/integration/repository/role"
+	verifyOTPRepository "new-born-baby-backend/integration/repository/verify_otp"
 
 	//middleware
 	middleware "new-born-baby-backend/middleware/jwt"
@@ -62,12 +64,14 @@ func SetRouter(r *ctx.FiberRouter) {
 	patientRepository := patientRepository.New(db)
 	memberRepository := memberRepository.New(db)
 	roleRepository := roleRepository.New(db)
+	verifyOTPRepository := verifyOTPRepository.New(db)
 	factoryRepo := factoryRepository.New(
 		casesRepository,
 		filesRepository,
 		patientRepository,
 		memberRepository,
 		roleRepository,
+		verifyOTPRepository,
 	)
 
 	// core service ---------------------------------------------------------------------------------------------------
@@ -80,9 +84,11 @@ func SetRouter(r *ctx.FiberRouter) {
 	// auth service
 	authLoginSv := authLoginService.NewLoginService(factoryRepo.MemberRepository)
 	authLogoutSv := authLogoutService.NewLogoutService(factoryRepo.MemberRepository)
+	authVerifyOTPSv := authVerifyOTPService.NewVerifyOTPService(factoryRepo.MemberRepository, factoryRepo.VerifyOTPRepository)
 	authFactory := authFactoryService.NewAuthService(
 		authLoginSv,
 		authLogoutSv,
+		authVerifyOTPSv,
 	)
 
 	// member service
@@ -135,6 +141,7 @@ func SetRouter(r *ctx.FiberRouter) {
 	groupAuthApi := v1.Group("/auth")
 	groupAuthApi.Post("/login", ctx.NewFiberHandler(controllerFactory.AuthController.Login))
 	groupAuthApi.Post("/logout", ctx.NewFiberHandler(controllerFactory.AuthController.Logout))
+	groupAuthApi.Post("/verify-otp", ctx.NewFiberHandler(controllerFactory.AuthController.VerifyOTP))
 
 	imageProxy := v1.Group("image-proxy")
 	imageProxy.Post("/save-file", ctx.NewFiberHandler(controllerFactory.ImageProxyController.SaveFile))

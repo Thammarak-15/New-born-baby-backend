@@ -6,14 +6,16 @@ import (
 	memberRepo "new-born-baby-backend/integration/repository/member"
 	patientRepo "new-born-baby-backend/integration/repository/patient"
 	roleRepo "new-born-baby-backend/integration/repository/role"
+	verifyOTPRepo "new-born-baby-backend/integration/repository/verify_otp"
 )
 
 type Repository struct {
-	CasesRepository   *casesRepo.CasesRepository
-	FilesRepository   *filesRepo.FilesReposiory
-	PatientRepository *patientRepo.PatientRepository
-	MemberRepository  *memberRepo.MemberRepository
-	RoleRepository    *roleRepo.RoleRepository
+	CasesRepository     *casesRepo.CasesRepository
+	FilesRepository     *filesRepo.FilesReposiory
+	PatientRepository   *patientRepo.PatientRepository
+	MemberRepository    *memberRepo.MemberRepository
+	RoleRepository      *roleRepo.RoleRepository
+	VerifyOTPRepository *verifyOTPRepo.VerifyOTPRepository
 }
 
 func New(
@@ -22,12 +24,14 @@ func New(
 	patientRepository *patientRepo.PatientRepository,
 	memberRepository *memberRepo.MemberRepository,
 	roleRepository *roleRepo.RoleRepository,
+	verifyOTPRepository *verifyOTPRepo.VerifyOTPRepository,
 ) *Repository {
 	return &Repository{
-		CasesRepository:   casesRepository,
-		FilesRepository:   filesRepository,
-		PatientRepository: patientRepository,
-		MemberRepository:  memberRepository,
-		RoleRepository:    roleRepository,
+		CasesRepository:     casesRepository,
+		FilesRepository:     filesRepository,
+		PatientRepository:   patientRepository,
+		MemberRepository:    memberRepository,
+		RoleRepository:      roleRepository,
+		VerifyOTPRepository: verifyOTPRepository,
 	}
 }

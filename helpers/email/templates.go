@@ -1,133 +1,173 @@
 package mailtx
 
-func TemplateEmailContent() string {
+func TemplateEmailCase() string {
 	return `
 	<!DOCTYPE html>
-	<html lang="th">
+	<html>
 		<head>
-			<meta charset="UTF-8">
-			<title>{{TITLE}}</title>
-			<style>
-				body {
-					margin: 0;
-					padding: 0;
-					background-color: #f4f6f9;
-					font-family: Arial, Helvetica, sans-serif;
-				}
-
-				.container {
-					width: 100%;
-					padding: 40px 0;
-					background-color: #f4f6f9;
-				}
-
-				.email-card {
-					max-width: 650px;
-					margin: auto;
-					background-color: #ffffff;
-					border-radius: 12px;
-					overflow: hidden;
-					box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
-				}
-
-				.header {
-					background: linear-gradient(135deg, #0f172a, #1e3a8a);
-					color: #ffffff;
-					padding: 28px 32px;
-					text-align: center;
-				}
-
-				.header h1 {
-					margin: 0;
-					font-size: 26px;
-					letter-spacing: 0.5px;
-				}
-
-				.content {
-					padding: 32px;
-					color: #334155;
-					line-height: 1.8;
-					font-size: 15px;
-				}
-
-				.content p {
-					margin: 0 0 16px;
-				}
-
-				.info-box {
-					background-color: #f8fafc;
-					border-left: 4px solid #2563eb;
-					padding: 16px 20px;
-					margin: 24px 0;
-					border-radius: 8px;
-				}
-
-				.info-box strong {
-					color: #1e40af;
-				}
-
-				.footer {
-					background-color: #f1f5f9;
-					text-align: center;
-					padding: 20px;
-					font-size: 13px;
-					color: #64748b;
-				}
-
-				.footer p {
-					margin: 6px 0;
-				}
-
-				.password-bg {
-					background-color:#ff0000;
-					color:#ff0000;
-					padding:8px 14px;
-					display:inline-block;
-					font-size:14px;
-					letter-spacing:0.5px;
-				}
-			</style>
+		<meta charset="UTF-8">
+		<title>แจ้งเตือนอัปโหลดรูปภาพสำเร็จ</title>
 		</head>
 
-		<body>
-			<div class="container">
-				<div class="email-card">
+		<body style="margin:0;padding:0;background:#f4f6f8;font-family:Arial,Helvetica,sans-serif;">
 
-				<!-- Header -->
-				<div class="header">
-					<h1>{{HEADER}}</h1>
-			</div>
+			<!-- Logo -->
+			<table width="100%" cellpadding="0" cellspacing="0" style="padding:30px 0;">
+				<tr>
+					<td align="center">
+						<img src="https://pyt-storage.sgp1.cdn.digitaloceanspaces.com/wp-content/uploads/2023/04/pyt_logo.svg"
+						style="width:220px;display:block;" alt="Phyathai Hospital">
+					</td>
+				</tr>
+			</table>
 
-			<!-- Content -->
-			<div class="content">
-				<p>เรียน คุณผู้ใช้งาน</p>
+			<!-- Main Content -->
+			<table width="100%" cellpadding="0" cellspacing="0">
+				<tr>
+					<td align="center">
 
-				<p>
-				{{CONTENT_DESCRIPTION}}
-				</p>
+						<table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:10px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,0.05);">
 
-				<div class="info-box">
-				{{CONTENT_DESCRIPTION_BOX}}
-				</div>
+							<!-- Content -->
+							<tr>
+								<td style="padding:30px;color:#333333;font-size:15px;line-height:1.7;">
+									<p style="font-weight:bold;">เรียนคุณแม่ {{Firstname}} {{Lastname}}</p>
 
-				<p>
-				{{CONTENT_DESCRIPTION_FOOTER}}
-				</p>
+									<p>
+										โรงพยาบาลพญาไทขอร่วมแสดงความยินดีกับสมาชิกใหม่ของครอบครัวท่านขณะนี้เจ้าหน้าที่พยาบาลได้ดำเนินการอัปโหลดรูปภาพแรกเกิดของลูกน้อยเข้าสู่ระบบเรียบร้อยแล้ว
+									</p>
 
-				<p>
-				ขอขอบพระคุณที่ให้ความร่วมมือ<br>
-				ทีมผู้ดูแลระบบ
-				</p>
-			</div>
+									<p>
+										ท่านสามารถเข้าชมและดาวน์โหลดรูปภาพเพื่อเก็บเป็นความทรงจำได้ผ่านลิงก์ด้านล่างนี้:
+									</p>
 
-			<!-- Footer -->
-			<div class="footer">
-				<p>อีเมลฉบับนี้เป็นการแจ้งเตือนจากระบบอัตโนมัติ กรุณาอย่าตอบกลับ</p>
-			</div>
+									<p style="word-break:break-all;">
+										<a href="https://phyathai.com/baby-gallery/photo/?fbid=1278439980980480&set=pcb.1278440030980475" style="color:#0a7cff;text-decoration:none;font-weight:bold;">
+											คลิกเพื่อดูรูปภาพลูกน้อย
+										</a>
+									</p>
 
-			</div>
-		</div>
-	</body>
+									<hr style="border:none;border-top:1px solid #e5e7eb;margin:25px 0;">
+
+									<p style="font-weight:bold;">ขั้นตอนการเข้าใช้งานเพื่อความปลอดภัยของข้อมูลส่วนบุคคล:</p>
+
+										<ol style="padding-left:18px;">
+											<li>คลิกที่ลิงก์ด้านบนเพื่อไปยังหน้ายืนยันตัวตน</li>
+											<li>กรอก วัน/เดือน/ปี เกิดของลูกน้อย เพื่อยืนยันตัวตน</li>
+											<li>ท่านจะสามารถรับชมและบันทึกรูปภาพได้ทันทีผ่านโทรศัพท์มือถือ</li>
+										</ol>
+
+										<hr style="border:none;border-top:1px solid #e5e7eb;margin:25px 0;">
+
+									<p style="font-weight:bold;">ข้อพึงระวัง:</p>
+
+									<ol style="padding-left:18px;">
+										<li>เพื่อความเป็นส่วนตัวและความปลอดภัยตามกฎหมาย PDPA กรุณาอย่าส่งต่อลิงก์นี้ให้ผู้อื่นและควรเก็บรักษาข้อมูลส่วนตัวของท่านไว้เป็นความลับ</li>
+										<li>หากมีข้อสงสัยหรือพบปัญหาในการเข้าใช้งาน กรุณาติดต่อ Phyatai Contact Center โทร. 02-165-5555</li>
+									</ol>
+
+									<p style="margin-top:25px;">
+										<eiei style="font-weight:bold;">ขอแสดงความนับถือ</eiei>
+										<br>
+										ทีมงานโรงพยาบาลพญาไท
+									</p>	
+								</td>
+							</tr>
+
+							<!-- Footer -->
+							<tr>
+								<td style="background:#f9fafb;padding:15px;text-align:center;color:#999;font-size:12px;">
+									© Phyathai Hospital
+								</td>
+							</tr>
+
+						</table>
+					</td>
+				</tr>
+			</table>
+		</body>
+	</html>
+	`
+}
+
+func TemplateEmailOTP() string {
+	return `
+	<!DOCTYPE html>
+	<html>
+		<head>
+			<meta charset="UTF-8">
+			<title>Your OTP Code</title>
+		</head>
+
+		<body style="margin:0;padding:0;background:#f4f6f8;font-family:Arial,Helvetica,sans-serif;">
+
+			<!-- Logo -->
+			<table width="100%" cellpadding="0" cellspacing="0" style="padding:30px 0;">
+				<tr>
+					<td align="center">
+						<img src="https://pyt-storage.sgp1.cdn.digitaloceanspaces.com/wp-content/uploads/2023/04/pyt_logo.svg" style="width:220px;display:block;" alt="Phyathai Hospital">
+					</td>
+				</tr>
+			</table>
+
+			<table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6f8;">
+				<tr>
+					<td align="center">
+
+						<table width="600" cellpadding="0" cellspacing="0"
+						style="background:#ffffff;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,0.06);overflow:hidden;">
+
+							<!-- Header 
+							<tr>
+								<td style="padding:30px;text-align:center;">
+								<img src="https://via.placeholder.com/180x60?text=YOUR+LOGO"
+									style="max-width:180px;display:block;margin:auto;">
+								</td>
+							</tr> -->
+
+							<!-- Content -->
+							<tr>
+								<td style="padding:30px;color:#333;font-size:15px;line-height:1.7;text-align:center;">
+									<p style="font-size:18px;font-weight:bold;margin-bottom:10px;">
+										ยืนยันตัวตนของคุณ
+									</p>
+
+									<p>
+										รหัสสำหรับเข้าสู่ระบบ กรุณาใช้รหัส OTP ด้านล่างเพื่อดำเนินการต่อ
+									</p>
+
+									<!-- OTP Box -->
+									<div style="display:inline-block; margin:25px 0; padding:18px 40px; background:#f0f7ff; border:1px solid #d6e6ff; border-radius:12px; font-size:32px; letter-spacing:6px; font-weight:bold; color:#0a7cff;">
+										{{OTP}}
+									</div>
+
+									<p style="color:#666;font-size:14px;">
+										รหัสนี้มีอายุการใช้งานภายใน <strong>5 นาที</strong>
+									</p>
+
+									<hr style="border:none;border-top:1px solid #e5e7eb;margin:30px 0;">
+
+									<p style="font-size:13px;color:#888;">
+										หากคุณไม่ได้เป็นผู้ร้องขอ OTP นี้ กรุณาเพิกเฉยต่ออีเมลฉบับนี้ เพื่อความปลอดภัย ห้ามเปิดเผยให้ผู้อื่น
+									</p>
+
+								</td>
+							</tr>
+
+							<!-- Footer -->
+							<tr>
+								<td style="background:#f9fafb;padding:18px;text-align:center;color:#999;font-size:12px;">
+									© 2026 Your Company. All rights reserved.
+								</td>
+							</tr>
+
+						</table>
+
+					</td>
+				</tr>
+			</table>
+
+		</body>
 	</html>
 	`
 }

@@ -2,11 +2,16 @@ package mailtx
 
 import (
 	"fmt"
-	"strings"
 	configEnv "new-born-baby-backend/config/env"
+	"strings"
 )
 
 type RequestSendMailTemplateDefualtModel struct {
+	TemplateType string `json:"template_type"` // case otp
+
+	Firstname string `json:"firstname"`
+	Lastname  string `json:"lastname"`
+
 	SubjectEmail    string `json:"subject_email"`
 	ReceiverEmail   string `json:"receiver_email"`
 	TitleEmail      string `json:"title_email"`
@@ -14,22 +19,35 @@ type RequestSendMailTemplateDefualtModel struct {
 	DescEmail       string `json:"desc_email"`
 	DescBoxEmail    string `json:"desc_box_email"`
 	DescFooterEmail string `json:"desc_footer_email"`
+
+	OTP string `json:"otp"`
 }
 
 func SendMailTemplateDefualt(data RequestSendMailTemplateDefualtModel) {
 	// Send Email
 	go func() {
-		contentEmail := TemplateEmailContent()
+		contentEmail := ""
+		if strings.ToLower(data.TemplateType) == "case" {
+			contentEmail = TemplateEmailCase()
+		} else if strings.ToLower(data.TemplateType) == "otp" {
+			contentEmail = TemplateEmailOTP()
+		}
+
 		subjectEmail := data.SubjectEmail
 		receiverEmails := []string{data.ReceiverEmail}
 		senderEmail := configEnv.GetCfg().Mail.FormEmail
 		smtpHost := configEnv.GetCfg().Mail.Host
+
+		contentEmail = strings.ReplaceAll(contentEmail, "{{Firstname}}", data.Firstname)
+		contentEmail = strings.ReplaceAll(contentEmail, "{{Lastname}}", data.Lastname)
 
 		contentEmail = strings.ReplaceAll(contentEmail, "{{TITLE}}", data.TitleEmail)
 		contentEmail = strings.ReplaceAll(contentEmail, "{{HEADER}}", data.HeaderEmail)
 		contentEmail = strings.ReplaceAll(contentEmail, "{{CONTENT_DESCRIPTION}}", data.DescEmail)
 		contentEmail = strings.ReplaceAll(contentEmail, "{{CONTENT_DESCRIPTION_BOX}}", data.DescBoxEmail)
 		contentEmail = strings.ReplaceAll(contentEmail, "{{CONTENT_DESCRIPTION_FOOTER}}", data.DescFooterEmail)
+
+		contentEmail = strings.ReplaceAll(contentEmail, "{{OTP}}", data.OTP)
 
 		err := SendMailByTemplate(receiverEmails, senderEmail, contentEmail, subjectEmail, "", "", smtpHost)
 		if err != nil {

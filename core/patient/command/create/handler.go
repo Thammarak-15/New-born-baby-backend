@@ -3,12 +3,50 @@ package create
 import (
 	ctx "new-born-baby-backend/framework/fiber"
 	responseapi "new-born-baby-backend/helpers/models/response_api"
+	models "new-born-baby-backend/integration/entities_model"
 )
 
-func (sv *CreatePatientService)Handler(c ctx.Context, request *RequestModel) (responseapi.Result, error) {
-
+func (service *CreateService) Handler(c ctx.Context, request RequestModel) (responseapi.Result, error) {
 	result := responseapi.Result{}
 
-	return result, nil
+	checkPatient, _ := service.MomRepository.GetByNationalId(request.NationalId)
+	if checkPatient != nil {
+		result.SetRequestAlreadyExist("National ID")
+		return result, nil
+	}
 
+	createData := models.Mom{
+		Hn:          request.Hn,
+		NationalId:  request.NationalId,
+		Firstname:   request.Firstname,
+		Lastname:    request.Lastname,
+		MobilePhone: request.MobilePhone,
+		Email:       request.Email,
+	}
+
+	if err := service.MomRepository.Create(&createData); err != nil {
+		result.SetInternalServerError()
+		return result, err
+	}
+
+	getPatient, _ := service.MomRepository.GetByNationalId(createData.NationalId)
+
+	if getPatient == nil {
+		result.SetInternalServerError()
+		return result, nil
+	}
+
+	resultData := ResultModel{
+		Hn:           getPatient.Hn,
+		NationalId:   getPatient.NationalId,
+		Firstname:    getPatient.Firstname,
+		Lastname:     getPatient.Lastname,
+		MobilePhone:  getPatient.MobilePhone,
+		Email:        getPatient.Email,
+		CreatedAt:    &getPatient.CreatedAt,
+		CreatedAtStr: getPatient.CreatedAt.Format("2006-01-02 15:04"),
+	}
+
+	result.SetOK(resultData)
+	return result, nil
 }

@@ -1,8 +1,17 @@
 package create
 
-type CreatePatientService struct {
+import (
+	momRepository "new-born-baby-backend/integration/repository/mom"
+)
+
+type CreateService struct {
+	MomRepository momRepository.MomRepository
 }
 
-func NewCreatePatientService() *CreatePatientService {
-	return &CreatePatientService{}
+func NewCreateService(
+	momRepository *momRepository.MomRepository,
+) *CreateService {
+	return &CreateService{
+		MomRepository: *momRepository,
+	}
 }

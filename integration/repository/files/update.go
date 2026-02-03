@@ -10,3 +10,11 @@ func (repo *FilesReposiory) Update(uid string, data map[string]interface{}) erro
 	}
 	return nil
 }
+
+func (repo *FilesReposiory) UpdateStatusByUids(fileUids []string, data map[string]interface{}) error {
+	err := repo.DB.Model(&entitiesmodel.Files{}).
+		Where("uid IN (?)", fileUids).
+		Updates(data).Error
+
+	return err
+}

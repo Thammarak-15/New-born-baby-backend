@@ -1,17 +1,17 @@
 package delete_by_uid
 
 import (
-	patientRepository "new-born-baby-backend/integration/repository/patient"
+	momRepository "new-born-baby-backend/integration/repository/mom"
 )
 
 type DeleteByUidService struct {
-	PatientRepository *patientRepository.PatientRepository
+	MomRepository momRepository.MomRepository
 }
 
 func NewDeleteByUidService(
-	patientRepository *patientRepository.PatientRepository,
+	momRepository *momRepository.MomRepository,
 ) *DeleteByUidService {
 	return &DeleteByUidService{
-		PatientRepository: patientRepository,
+		MomRepository: *momRepository,
 	}
 }

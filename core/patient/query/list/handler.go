@@ -7,14 +7,14 @@ import (
 	models "new-born-baby-backend/integration/entities_model"
 )
 
-func (service *ListPatientService) Handler(c ctx.Context, request RequestModel, limit, page string) (responseApi.Result, error) {
+func (service *ListService) Handler(c ctx.Context, request RequestModel, limit, page string) (responseApi.Result, error) {
 	result := responseApi.Result{}
 
-	setFilter := models.Patient{}
+	setFilter := models.Mom{}
 
 	convertPagination := helperPagination.ConvertPagination(limit, page)
 
-	getList, err := service.PatientRepo.List(setFilter, request.Search, convertPagination.IntLimit, convertPagination.IntPage)
+	getList, err := service.MomPepo.List(setFilter, request.Search, convertPagination.IntLimit, convertPagination.IntPage)
 	if err != nil {
 		return result, err
 	}
@@ -34,7 +34,7 @@ func (service *ListPatientService) Handler(c ctx.Context, request RequestModel, 
 		resultData = append(resultData, setData)
 	}
 
-	count, _ := service.PatientRepo.CountList(setFilter, request.Search)
+	count, _ := service.MomPepo.CountList(setFilter, request.Search)
 
 	resultPagination := responseApi.Pagination{
 		TotalCount: count,

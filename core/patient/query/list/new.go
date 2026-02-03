@@ -1,19 +1,17 @@
 package list
 
 import (
-	patientRepository "new-born-baby-backend/integration/repository/patient"
+	momRepository "new-born-baby-backend/integration/repository/mom"
 )
 
-type ListPatientService struct {
-	// ✅ ลบ * ออก (เพราะเป็น Interface)
-	PatientRepo patientRepository.PatientRepository
+type ListService struct {
+	MomPepo *momRepository.MomRepository
 }
 
-func NewListPatientService(
-	// ✅ ลบ * ออก (เพราะเป็น Interface)
-	patientRepository *patientRepository.PatientRepository,
-) *ListPatientService {
-	return &ListPatientService{
-		PatientRepo: *patientRepository,
+func NewListService(
+	momRepository *momRepository.MomRepository,
+) *ListService {
+	return &ListService{
+		MomPepo: momRepository,
 	}
 }

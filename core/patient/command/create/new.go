@@ -1,33 +1,17 @@
 package create
 
 import (
-	"new-born-baby-backend/integration/repository/patient"
+	momRepository "new-born-baby-backend/integration/repository/mom"
 )
 
-type CreatePatientService struct {
-	PatientRepo *patient.PatientRepository
+type CreateService struct {
+	MomRepository momRepository.MomRepository
 }
 
-func NewCreatePatientService(patientRepo *patient.PatientRepository) *CreatePatientService {
-	return &CreatePatientService{
-		PatientRepo: patientRepo,
+func NewCreateService(
+	momRepository *momRepository.MomRepository,
+) *CreateService {
+	return &CreateService{
+		MomRepository: *momRepository,
 	}
 }
-
-// package delete_by_uid
-
-// import (
-// 	patientRepository "new-born-baby-backend/integration/repository/patient"
-// )
-
-// type DeleteByUidService struct {
-// 	PatientRepository *patientRepository.PatientRepository
-// }
-
-// func NewDeleteByUidService(
-// 	patientRepository *patientRepository.PatientRepository,
-// ) *DeleteByUidService {
-// 	return &DeleteByUidService{
-// 		PatientRepository: patientRepository,
-// 	}
-// }

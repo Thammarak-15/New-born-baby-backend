@@ -7,14 +7,14 @@ import (
 
 func (service *DeleteByUidService) Handler(c ctx.Context, uid string) (responseApi.Result, error) {
 	result := responseApi.Result{}
-	getPatient, _ := service.PatientRepository.GetByUid(uid)
+	getPatient, _ := service.MomRepository.GetByUid(uid)
 	if getPatient == nil {
 		result.SetNotFound("Patient")
 
 		return result, nil
 	}
 
-	if err := service.PatientRepository.DeleteByUid(uid); err != nil {
+	if err := service.MomRepository.DeleteByUid(uid); err != nil {
 		result.SetInternalServerError()
 		return result, err
 	}

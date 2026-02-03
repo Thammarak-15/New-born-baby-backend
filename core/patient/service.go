@@ -9,19 +9,19 @@ import (
 )
 
 type PatientService struct {
-	CreateService      *createService.CreatePatientService
+	CreateService      *createService.CreateService
 	GetByUidService    *getByUidService.GetByUidService
 	UpdateByUidService *updateService.UpdateByUidService
 	DeleteByUidService *deleteService.DeleteByUidService
-	ListService        *listService.ListPatientService
+	ListService        *listService.ListService
 }
 
 func NewPatientService(
-	createService *createService.CreatePatientService,
+	createService *createService.CreateService,
 	getByUidService *getByUidService.GetByUidService,
 	updateByUidService *updateService.UpdateByUidService,
 	deleteByUidService *deleteService.DeleteByUidService,
-	listService *listService.ListPatientService,
+	listService *listService.ListService,
 ) *PatientService {
 	return &PatientService{
 		CreateService:      createService,

@@ -1,14 +1,14 @@
-package patient
+package mom
 
 import (
 	models "new-born-baby-backend/integration/entities_model"
 	"strings"
 )
 
-func (repo *PatientRepository) List(filter models.Patient, search string, limit, offset int) ([]models.Patient, error) {
-	var result []models.Patient = make([]models.Patient, 0)
+func (repo *MomRepository) List(filter models.Mom, search string, limit, offset int) ([]models.Mom, error) {
+	var result []models.Mom = make([]models.Mom, 0)
 
-	query := repo.DB.Model(&models.Patient{})
+	query := repo.DB.Model(&models.Mom{})
 
 	if search != "" {
 		searchValue := "%" + strings.ToLower(search) + "%"
@@ -23,9 +23,9 @@ func (repo *PatientRepository) List(filter models.Patient, search string, limit,
 	return result, nil
 }
 
-func (repo *PatientRepository) CountList(filter models.Patient, search string) (int, error) {
+func (repo *MomRepository) CountList(filter models.Mom, search string) (int, error) {
 	var count int64
-	query := repo.DB.Model(&models.Patient{})
+	query := repo.DB.Model(&models.Mom{})
 
 	if search != "" {
 		searchValue := "%" + strings.ToLower(search) + "%"

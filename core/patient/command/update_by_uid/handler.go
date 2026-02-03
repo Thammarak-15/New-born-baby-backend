@@ -8,14 +8,14 @@ import (
 func (service *UpdateByUidService) Handler(c ctx.Context, uid string, request RequestModel) (responseApi.Result, error) {
 	result := responseApi.Result{}
 
-	checkPatient, _ := service.PatientRepo.GetByUid(uid)
+	checkPatient, _ := service.MomRepository.GetByUid(uid)
 	if checkPatient == nil {
 		result.SetNotFound("Patient not found")
 		return result, nil
 	}
 
 	if request.NationalId != "" && request.NationalId != checkPatient.NationalId {
-		duplicate, _ := service.PatientRepo.GetCheckNationalIdDuplicate(uid, request.NationalId)
+		duplicate, _ := service.MomRepository.GetCheckNationalIdDuplicate(uid, request.NationalId)
 		if duplicate != nil {
 			result.SetRequestAlreadyExist("National ID already exists")
 			return result, nil
@@ -28,12 +28,12 @@ func (service *UpdateByUidService) Handler(c ctx.Context, uid string, request Re
 		return result, nil
 	}
 
-	if err := service.PatientRepo.UpdateByUid(uid, setData); err != nil {
+	if err := service.MomRepository.UpdateByUid(uid, setData); err != nil {
 		result.SetInternalServerError()
 		return result, err
 	}
 
-	updatedPatient, _ := service.PatientRepo.GetByUid(uid)
+	updatedPatient, _ := service.MomRepository.GetByUid(uid)
 
 	resultData := ResultModel{
 		Hn:           updatedPatient.Hn,

@@ -1,17 +1,17 @@
 package update_by_uid
 
 import (
-	patientRepository "new-born-baby-backend/integration/repository/patient"
+	momRepository "new-born-baby-backend/integration/repository/mom"
 )
 
 type UpdateByUidService struct {
-	PatientRepo *patientRepository.PatientRepository
+	MomRepository momRepository.MomRepository
 }
 
 func NewUpdateByUidService(
-	patientRepo *patientRepository.PatientRepository,
+	momRepository *momRepository.MomRepository,
 ) *UpdateByUidService {
 	return &UpdateByUidService{
-		PatientRepo: patientRepo,
+		MomRepository: *momRepository,
 	}
 }

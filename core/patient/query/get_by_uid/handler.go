@@ -8,7 +8,7 @@ import (
 func (service *GetByUidService) Handler(c ctx.Context, uid string) (responseApi.Result, error) {
 	result := responseApi.Result{}
 
-	getPatient, err := service.PatientRepo.GetByUid(uid)
+	getPatient, err := service.MomRepository.GetByUid(uid)
 	if err != nil {
 		return result, err
 	}

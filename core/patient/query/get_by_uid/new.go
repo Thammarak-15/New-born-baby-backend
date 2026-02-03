@@ -1,17 +1,17 @@
 package get_by_uid
 
 import (
-	patientRepository "new-born-baby-backend/integration/repository/patient"
+	momRepository "new-born-baby-backend/integration/repository/mom"
 )
 
 type GetByUidService struct {
-	PatientRepo patientRepository.PatientRepository
+	MomRepository momRepository.MomRepository
 }
 
 func NewGetByUidService(
-	patientRepository *patientRepository.PatientRepository,
+	momRepository *momRepository.MomRepository,
 ) *GetByUidService {
 	return &GetByUidService{
-		PatientRepo: *patientRepository,
+		MomRepository: *momRepository,
 	}
 }

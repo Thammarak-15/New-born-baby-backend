@@ -6,16 +6,16 @@ import (
 	models "new-born-baby-backend/integration/entities_model"
 )
 
-func (service *CreatePatientService) Handler(c ctx.Context, request RequestModel) (responseapi.Result, error) {
+func (service *CreateService) Handler(c ctx.Context, request RequestModel) (responseapi.Result, error) {
 	result := responseapi.Result{}
 
-	checkPatient, _ := service.PatientRepo.GetByNationalId(request.NationalId)
+	checkPatient, _ := service.MomRepository.GetByNationalId(request.NationalId)
 	if checkPatient != nil {
 		result.SetRequestAlreadyExist("National ID")
 		return result, nil
 	}
 
-	createData := models.Patient{
+	createData := models.Mom{
 		Hn:          request.Hn,
 		NationalId:  request.NationalId,
 		Firstname:   request.Firstname,
@@ -24,12 +24,12 @@ func (service *CreatePatientService) Handler(c ctx.Context, request RequestModel
 		Email:       request.Email,
 	}
 
-	if err := service.PatientRepo.Create(&createData); err != nil {
+	if err := service.MomRepository.Create(&createData); err != nil {
 		result.SetInternalServerError()
 		return result, err
 	}
 
-	getPatient, _ := service.PatientRepo.GetByNationalId(createData.NationalId)
+	getPatient, _ := service.MomRepository.GetByNationalId(createData.NationalId)
 
 	if getPatient == nil {
 		result.SetInternalServerError()

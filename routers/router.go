@@ -18,7 +18,7 @@ import (
 	//repository
 	factoryRepository "new-born-baby-backend/integration/repository"
 	casesRepository "new-born-baby-backend/integration/repository/cases"
-	patientRepository "new-born-baby-backend/integration/repository/patient"
+	momRepository "new-born-baby-backend/integration/repository/mom"
 
 	filesRepository "new-born-baby-backend/integration/repository/files"
 )
@@ -30,18 +30,18 @@ func SetRouter(r *ctx.FiberRouter) {
 	//repositiry ---------------------------------------------------------------------------------------------------
 	casesRepository := casesRepository.New(db)
 	filesRepository := filesRepository.New(db)
-	patientRepository := patientRepository.New(db)
+	momRepository := momRepository.New(db)
 	factoryRepo := factoryRepository.New(
 		casesRepository,
 		filesRepository,
-		patientRepository,
+		momRepository,
 	)
 
 	// core service ---------------------------------------------------------------------------------------------------
 	//image_proxy core
 	saveFileImageProxySv := saveFileImageProxyCoreSv.NewSaveFileService(factoryRepo.FilesRepository)
 	getFileImageProxySv := getFileImageProxyCoreSv.NewGetFileService(factoryRepo.FilesRepository)
-	getByCasesUidImageProxySv := getByCasesUidImageProxyCoreSv.NewGetByCaseUidService(factoryRepo.CasesRepository, factoryRepo.FilesRepository, factoryRepo.PatientRepository)
+	getByCasesUidImageProxySv := getByCasesUidImageProxyCoreSv.NewGetByCaseUidService(factoryRepo.CasesRepository, factoryRepo.FilesRepository, factoryRepo.MomRepository)
 	imageProxyFactory := imageProxyCore.NewImageProxyService(saveFileImageProxySv, getFileImageProxySv, getByCasesUidImageProxySv)
 
 	// controller ---------------------------------------------------------------------------------------------------

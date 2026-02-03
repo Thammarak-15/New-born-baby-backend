@@ -3,21 +3,21 @@ package repository
 import (
 	casesRepo "new-born-baby-backend/integration/repository/cases"
 	filesRepo "new-born-baby-backend/integration/repository/files"
-	patientRepo "new-born-baby-backend/integration/repository/patient"
+	momRepo "new-born-baby-backend/integration/repository/mom"
 )
 
 type Repository struct {
 	CasesRepository   *casesRepo.CasesRepository
 	FilesRepository   *filesRepo.FilesReposiory
-	PatientRepository *patientRepo.PatientRepository
+	MomRepository     *momRepo.MomRepository
 }
 
 func New(casesRepository *casesRepo.CasesRepository,
 	filesRepository *filesRepo.FilesReposiory,
-	patientRepository *patientRepo.PatientRepository) *Repository {
+	momRepository *momRepo.MomRepository) *Repository {
 	return &Repository{
 		CasesRepository:   casesRepository,
 		FilesRepository:   filesRepository,
-		PatientRepository: patientRepository,
+		MomRepository:     momRepository,
 	}
 }

@@ -9,7 +9,7 @@ import (
 type Children struct {
 	Model
 	CasesUid   *uuid.UUID `json:"cases_uid"`
-	PatientUid *uuid.UUID `json:"patient_uid"`
+	MomUid     *uuid.UUID `json:"mom_uid"`
 	Hn         string     `json:"hn"`
 	DOT        *time.Time `json:"dot"`
 	DOTStr     string     `json:"dot_str"`

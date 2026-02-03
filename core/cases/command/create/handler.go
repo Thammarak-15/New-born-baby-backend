@@ -12,7 +12,7 @@ func (service *CreateCaseService) Handler(c ctx.Context, request RequestModel) (
 	result := responseapi.Result{}
 
 	// แปลงวันที่จาก String เป็น time.Time
-	dotBaby, err := time.Parse("2006-01-02", request.DOTBabyStr)
+	dotBaby, err := time.Parse("2006-01-02", request.DOTBaby)
 	if err != nil {
 		result.SetBadRequest("dot_baby_str", "Invalid date format (YYYY-MM-DD)")
 		return result, nil
@@ -20,7 +20,7 @@ func (service *CreateCaseService) Handler(c ctx.Context, request RequestModel) (
 
 	// เตรียมข้อมูลสำหรับบันทึกเคส
 	createData := models.Cases{
-		MomUid:     &request.PatientUid,
+		MomUid:     &request.MomUid,
 		DOTBaby:    &dotBaby,
 		Status:     request.Status,
 		StatusDesc: request.StatusDesc,
@@ -45,7 +45,7 @@ func (service *CreateCaseService) Handler(c ctx.Context, request RequestModel) (
 
 	resultData := ResultModel{
 		Uid:        createData.Uid.String(),
-		PatientUid: createData.MomUid.String(),
+		MomUid:     createData.MomUid.String(),
 		DOTBabyStr: dotBaby.Format("2006-01-02"),
 		Status:     createData.Status,
 		StatusDesc: createData.StatusDesc,

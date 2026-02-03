@@ -30,7 +30,7 @@ func (service *UpdateCaseService) Handler(c ctx.Context, uid string, request Req
 
 	resultdata := ResultModel{
 		Uid:          UpdateCase.Uid.String(),
-		PatientUid:   UpdateCase.MomUid.String(),
+		MomUid:       UpdateCase.MomUid.String(),
 		DOTBabyStr:   UpdateCase.DOTBaby.Format("2006-01-02"),
 		Status:       UpdateCase.Status,
 		StatusDesc:   UpdateCase.StatusDesc,

@@ -14,7 +14,7 @@ func (service *ListCaseService) Handler(c ctx.Context, request RequestModel, lim
 
 	convertPagination := helperPagination.ConvertPagination(limit, page)
 
-	getList, err := service.CasesRepo.List(setFilter, request.Search, convertPagination.IntLimit, convertPagination.IntPage)
+	getList, err := service.CasesRepository.List(setFilter, request.Search, convertPagination.IntLimit, convertPagination.IntPage)
 	if err != nil {
 		return result, err
 	}
@@ -23,7 +23,7 @@ func (service *ListCaseService) Handler(c ctx.Context, request RequestModel, lim
 	for _, row := range getList {
 		setData := ResultModel{
 			Uid:          row.Uid.String(),
-			PatientUid:   row.MomUid.String(),
+			MomUid:       row.MomUid.String(),
 			DOTBabyStr:   row.DOTBaby.Format("2006-01-02"), // วันเกิดเด็ก
 			Status:       row.Status,
 			StatusDesc:   row.StatusDesc,
@@ -34,7 +34,7 @@ func (service *ListCaseService) Handler(c ctx.Context, request RequestModel, lim
 	}
 
 	// ✅ นับจำนวนเคสทั้งหมด
-	count, _ := service.CasesRepo.CountList(setFilter, request.Search)
+	count, _ := service.CasesRepository.CountList(setFilter, request.Search)
 
 	resultPagination := responseApi.Pagination{
 		TotalCount: count,

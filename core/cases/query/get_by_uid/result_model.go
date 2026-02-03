@@ -4,7 +4,7 @@ import "time"
 
 type ResultModel struct {
 	Uid          string     `json:"uid"`            // ID ของตัวเคสเอง
-	PatientUid   string     `json:"patient_uid"`    // ID ของคุณแม่ (เจ้าของเคส)
+	MomUid       string     `json:"mom_uid"`        // ID ของคุณแม่ (เจ้าของเคส)
 	DOTBaby      *time.Time `json:"dot_baby"`       // วันเกิดเด็ก (แบบ Time object)
 	DOTBabyStr   string     `json:"dot_baby_str"`   // วันเกิดเด็ก (แบบ String "YYYY-MM-DD")
 	Status       string     `json:"status"`         // รหัสสถานะ (เช่น "ACT")

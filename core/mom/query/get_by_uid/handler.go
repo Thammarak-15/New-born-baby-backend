@@ -10,7 +10,7 @@ func (service *GetByUidService) Handler(c ctx.Context, uid string) (responseApi.
 
 	getDetail, _ := service.MomRepository.GetByUid(uid)
 	if getDetail == nil {
-		result.SetNotFound("Patient")
+		result.SetNotFound("Mom")
 		return result, nil
 	}
 

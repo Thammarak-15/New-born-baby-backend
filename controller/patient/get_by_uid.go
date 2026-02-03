@@ -2,7 +2,7 @@ package patient
 
 import (
 	ctx "new-born-baby-backend/framework/fiber"
-	responseapi "new-born-baby-backend/helpers/models/response_api" // เพิ่ม import นี้
+	responseapi "new-born-baby-backend/helpers/models/response_api"
 )
 
 func (sv *PatientController) GetByUid(c ctx.Context) (responseapi.Result, error) {

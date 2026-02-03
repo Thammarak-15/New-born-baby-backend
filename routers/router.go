@@ -6,6 +6,7 @@ import (
 
 	//controller
 	controllerFactory "new-born-baby-backend/controller"
+	casesController "new-born-baby-backend/controller/cases"
 	imageProxyController "new-born-baby-backend/controller/image_proxy"
 	patientController "new-born-baby-backend/controller/patient"
 
@@ -23,6 +24,14 @@ import (
 	updatePatientCoreSv "new-born-baby-backend/core/patient/command/update_by_uid"
 	getByUidPatientCoreSv "new-born-baby-backend/core/patient/query/get_by_uid"
 	ListPatientCoreSv "new-born-baby-backend/core/patient/query/list"
+
+	//cases Sv
+	casesCore "new-born-baby-backend/core/cases"
+	createCasesCoreSv "new-born-baby-backend/core/cases/command/create"
+	deleteCasesCoreSv "new-born-baby-backend/core/cases/command/delete_by_uid"
+	updateCasesCoreSv "new-born-baby-backend/core/cases/command/update_by_uid"
+	getByUidCasesCoreSv "new-born-baby-backend/core/cases/query/get_by_uid"
+	listCasesCoreSv "new-born-baby-backend/core/cases/query/list"
 
 	//repository
 	factoryRepository "new-born-baby-backend/integration/repository"
@@ -58,16 +67,21 @@ func SetRouter(r *ctx.FiberRouter) {
 	updatePatientSv := updatePatientCoreSv.NewUpdateByUidService(factoryRepo.PatientRepository)
 	getByUidPatientSv := getByUidPatientCoreSv.NewGetByUidService(factoryRepo.PatientRepository)
 	listPatientService := ListPatientCoreSv.NewListPatientService(factoryRepo.PatientRepository)
-
 	patientFactory := patientCore.NewPatientService(createPatientSv, getByUidPatientSv, updatePatientSv, deletePatientSv, listPatientService)
+
+	// cases core
+	createCasesSv := createCasesCoreSv.NewCreateCaseService(factoryRepo.CasesRepository, factoryRepo.FilesRepository)
+	getByUidCasesSv := getByUidCasesCoreSv.NewGetByUidService(factoryRepo.CasesRepository)
+	listCasesService := listCasesCoreSv.NewListCaseService(factoryRepo.CasesRepository)
+	updateCasesSv := updateCasesCoreSv.NewUpdateCaseService(factoryRepo.CasesRepository)
+	deleteCasesSv := deleteCasesCoreSv.NewDeleteCaseService(factoryRepo.CasesRepository)
+	casesFactory := casesCore.NewCaseService(createCasesSv, getByUidCasesSv, listCasesService, updateCasesSv, deleteCasesSv)
 
 	// controller ---------------------------------------------------------------------------------------------------
 	imageProxyController := imageProxyController.NewImageProxyController(imageProxyFactory)
 	patientController := patientController.NewPatientController(patientFactory)
-	controllerFactory := controllerFactory.NewController(
-		imageProxyController,
-		patientController,
-	)
+	casesController := casesController.NewCasesController(casesFactory)
+	controllerFactory := controllerFactory.NewController(imageProxyController, patientController, casesController)
 
 	// router ------------------------------------------------------------------------------------------------
 	backend := r.Group("/backend")
@@ -87,5 +101,12 @@ func SetRouter(r *ctx.FiberRouter) {
 	patient.Get("/list", ctx.NewFiberHandler(controllerFactory.PatientController.List))
 	patient.Put("/:uid", ctx.NewFiberHandler(controllerFactory.PatientController.Update))
 	patient.Delete("/:uid", ctx.NewFiberHandler(controllerFactory.PatientController.DeleteByUid))
+
+	cases := v1.Group("/cases")
+	cases.Post("/", ctx.NewFiberHandler(controllerFactory.CasesController.Create))
+	cases.Get("/detail/:uid", ctx.NewFiberHandler(controllerFactory.CasesController.GetByUid))
+	cases.Get("/list", ctx.NewFiberHandler(controllerFactory.CasesController.List))
+	cases.Put("/:uid", ctx.NewFiberHandler(controllerFactory.CasesController.Update))
+	cases.Delete("/:uid", ctx.NewFiberHandler(controllerFactory.CasesController.DeleteByUid))
 
 }

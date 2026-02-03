@@ -23,7 +23,7 @@ func (service *ListCaseService) Handler(c ctx.Context, request RequestModel, lim
 	for _, row := range getList {
 		setData := ResultModel{
 			Uid:          row.Uid.String(),
-			PatientUid:   row.PatientUid.String(),
+			PatientUid:   row.MomUid.String(),
 			DOTBabyStr:   row.DOTBaby.Format("2006-01-02"), // วันเกิดเด็ก
 			Status:       row.Status,
 			StatusDesc:   row.StatusDesc,

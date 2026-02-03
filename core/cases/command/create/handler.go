@@ -20,7 +20,7 @@ func (service *CreateCaseService) Handler(c ctx.Context, request RequestModel) (
 
 	// เตรียมข้อมูลสำหรับบันทึกเคส
 	createData := models.Cases{
-		PatientUid: &request.PatientUid,
+		MomUid:     &request.PatientUid,
 		DOTBaby:    &dotBaby,
 		Status:     request.Status,
 		StatusDesc: request.StatusDesc,
@@ -45,7 +45,7 @@ func (service *CreateCaseService) Handler(c ctx.Context, request RequestModel) (
 
 	resultData := ResultModel{
 		Uid:        createData.Uid.String(),
-		PatientUid: createData.PatientUid.String(),
+		PatientUid: createData.MomUid.String(),
 		DOTBabyStr: dotBaby.Format("2006-01-02"),
 		Status:     createData.Status,
 		StatusDesc: createData.StatusDesc,

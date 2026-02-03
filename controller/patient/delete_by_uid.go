@@ -8,6 +8,5 @@ import (
 func (sv *PatientController) DeleteByUid(c ctx.Context) (responseapi.Result, error) {
 	uid := c.Params("uid")
 
-	// ✅ เรียก Service และ return ค่าทอดต่อออกไปทันที
 	return sv.PatientService.DeleteByUidService.Handler(c, uid)
 }

@@ -17,6 +17,10 @@ func (sv *GetByCaseUidService) Handler(c ctx.Context, req *RequestModel) (respon
 		return result, err
 	}
 
+	if req.Password != "" {
+		// ตรวจสอบรหัสผ่าน ** อย่าเลืมมาทำ
+	}
+
 	files, err := sv.FilesRepository.GetManyByCaseUid(req.CaseUid)
 	if err != nil {
 		return result, err

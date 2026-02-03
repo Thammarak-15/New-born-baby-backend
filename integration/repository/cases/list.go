@@ -3,42 +3,155 @@ package cases
 import (
 	models "new-born-baby-backend/integration/entities_model"
 	"strings"
+	"time"
 )
 
-func (repo *CasesRepository) List(filter models.Cases, search string, limit, offset int) ([]models.Cases, error) {
-	var result []models.Cases = make([]models.Cases, 0)
+type ListCasesRequest struct {
+	Search string `json:"search"`
+	Status string `json:"status"`
+}
+type ListCasesRequestOptions struct {
+	OrderColumn string `json:"order_column"`
+}
 
-	query := repo.DB.Model(&models.Cases{})
+type ListCasesResponse struct {
+	CasesUid    string     `json:"cases_uid"`
+	MomUid      string     `json:"mom_uid"`
+	Hn          string     `json:"hn"`
+	NationalId  string     `json:"national_id"`
+	Firstname   string     `json:"firstname"`
+	Lastname    string     `json:"lastname"`
+	MobilePhone string     `json:"mobile_phone"`
+	Email       string     `json:"email"`
+	DOTBaby     string     `json:"dot_baby"`
+	Status      string     `json:"status"`
+	StatusDesc  string     `json:"status_desc"`
+	CreatedAt   *time.Time `json:"created_at"`
+}
+
+func (repo *CasesRepository) List(filter ListCasesRequest, options ListCasesRequestOptions, limit, offset int) ([]ListCasesResponse, error) {
+	var result []ListCasesResponse = make([]ListCasesResponse, 0)
+
+	query := repo.DB.Model(&models.Cases{}).
+		Joins("LEFT JOIN moms ON moms.uid = cases.mom_uid").
+		Joins("LEFT JOIN childrens ON childrens.case_uid = cases.uid").
+		Select(`
+			cases.uid AS cases_uid,
+			moms.uid AS mom_uid,
+			moms.hn AS hn,
+			moms.national_id AS national_id,
+			moms.firstname AS firstname,
+			moms.lastname AS lastname,
+			(moms.firstname || ' ' || moms.lastname) AS fullname,
+			moms.mobile_phone AS mobile_phone,
+			moms.email AS email,
+			cases.status AS status,
+			cases.status_desc AS status_desc,
+			cases.created_at AS created_at,
+			COALESCE(STRING_AGG(childrens.dot_str, ', ' ORDER BY childrens.dot_str), '') AS dot_baby
+		`).
+		Group(`
+			cases.uid,
+			moms.uid,
+			moms.hn,
+			moms.national_id,
+			moms.firstname,
+			moms.lastname,
+			fullname,
+			moms.mobile_phone,
+			moms.email,
+			cases.status,
+			cases.status_desc,
+			cases.created_at
+		`)
 
 	if filter.Status != "" {
-		query = query.Where("status = ?", filter.Status)
+		query = query.Where("cases.status = ?", filter.Status)
 	}
 
-	if search != "" {
-		searchValue := "%" + strings.ToLower(search) + "%"
-		query = query.Where("status LIKE ? OR status_desc LIKE ?", searchValue, searchValue)
+	if filter.Search != "" && filter.Search != "all" {
+		searchValue := "%" + strings.ToLower(filter.Search) + "%"
+		query = query.Where(`
+			LOWER(moms.firstname) LIKE ? OR 
+			LOWER(moms.lastname) LIKE ? OR 
+			LOWER(moms.firstname || ' ' || moms.lastname) LIKE ? OR
+			moms.hn LIKE ? OR 
+			moms.national_id LIKE ? OR 
+			moms.mobile_phone LIKE ?`,
+			searchValue,
+			searchValue,
+			searchValue,
+			searchValue,
+			searchValue,
+			searchValue,
+		)
 	}
 
-	if err := query.Order("created_at DESC").Offset(offset).Limit(limit).Find(&result).Error; err != nil {
+	if err := query.Order(options.OrderColumn).Offset(offset).Limit(limit).Find(&result).Error; err != nil {
 		return nil, err
 	}
 
 	return result, nil
 }
 
-func (repo *CasesRepository) CountList(filter models.Cases, search string) (int, error) {
+func (repo *CasesRepository) CountList(filter ListCasesRequest) (int, error) {
 	var count int64
-	query := repo.DB.Model(&models.Cases{})
+
+	query := repo.DB.Model(&models.Cases{}).
+		Joins("LEFT JOIN moms ON moms.uid = cases.mom_uid").
+		Joins("LEFT JOIN childrens ON childrens.case_uid = cases.uid").
+		Select(`
+			cases.uid AS cases_uid,
+			moms.uid AS mom_uid,
+			moms.hn AS hn,
+			moms.national_id AS national_id,
+			moms.firstname AS firstname,
+			moms.lastname AS lastname,
+			moms.mobile_phone AS mobile_phone,
+			moms.email AS email,
+			cases.status AS status,
+			cases.status_desc AS status_desc,
+			cases.created_at AS created_at,
+			COALESCE(STRING_AGG(childrens.dot_str, ', ' ORDER BY childrens.dot_str), '') AS dot_baby
+		`).
+		Group(`
+			cases.uid,
+			moms.uid,
+			moms.hn,
+			moms.national_id,
+			moms.firstname,
+			moms.lastname,
+			moms.mobile_phone,
+			moms.email,
+			cases.status,
+			cases.status_desc,
+			cases.created_at
+		`)
 
 	if filter.Status != "" {
-		query = query.Where("status = ?", filter.Status)
+		query = query.Where("cases.status = ?", filter.Status)
 	}
 
-	if search != "" {
-		searchValue := "%" + strings.ToLower(search) + "%"
-		query = query.Where("status LIKE ? OR status_desc LIKE ?", searchValue, searchValue)
+	if filter.Search != "" && filter.Search != "all" {
+		searchValue := "%" + strings.ToLower(filter.Search) + "%"
+		query = query.Where(`
+			LOWER(moms.firstname) LIKE ? OR 
+			LOWER(moms.lastname) LIKE ? OR 
+			LOWER(moms.firstname || ' ' || moms.lastname) LIKE ? OR
+			moms.hn LIKE ? OR 
+			moms.national_id LIKE ? OR 
+			moms.mobile_phone LIKE ?`,
+			searchValue,
+			searchValue,
+			searchValue,
+			searchValue,
+			searchValue,
+			searchValue,
+		)
 	}
 
-	err := query.Count(&count).Error
-	return int(count), err
+	if err := query.Count(&count).Error; err != nil {
+		return int(count), err
+	}
+	return int(count), nil
 }

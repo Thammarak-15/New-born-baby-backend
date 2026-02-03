@@ -8,12 +8,7 @@ import (
 func (service *GetByUidService) Handler(c ctx.Context, uid string) (responseApi.Result, error) {
 	result := responseApi.Result{}
 
-	getCase, err := service.CasesRepo.GetByUid(uid)
-	if err != nil {
-		result.SetInternalServerError()
-		return result, err
-	}
-
+	getCase, _ := service.CasesRepo.GetByUid(uid)
 	if getCase == nil {
 		result.SetNotFound("Case")
 		return result, nil

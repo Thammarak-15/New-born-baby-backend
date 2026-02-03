@@ -4,17 +4,33 @@ import (
 	ctx "new-born-baby-backend/framework/fiber"
 	responseApi "new-born-baby-backend/helpers/models/response_api"
 	helperPagination "new-born-baby-backend/helpers/pagination"
-	models "new-born-baby-backend/integration/entities_model"
+	casesRepo "new-born-baby-backend/integration/repository/cases"
 )
 
 func (service *ListCaseService) Handler(c ctx.Context, request RequestModel, limit, page string) (responseApi.Result, error) {
 	result := responseApi.Result{}
 
-	setFilter := models.Cases{}
+	orderColumn := "cases.created_at DESC"
+	if request.SortBy != "" {
+		table := "cases."
+		if request.SortBy == "firstname" || request.SortBy == "lastname" || request.SortBy == "fullname" {
+			table = "moms."
+		}
 
+		order := "DESC"
+		if request.OrderBy != "" {
+			order = request.OrderBy
+		}
+
+		orderColumn = table + request.SortBy + " " + order
+	}
+
+	setFilter := casesRepo.ListCasesRequest{}
+	setOption := casesRepo.ListCasesRequestOptions{
+		OrderColumn: orderColumn,
+	}
 	convertPagination := helperPagination.ConvertPagination(limit, page)
-
-	getList, err := service.CasesRepository.List(setFilter, request.Search, convertPagination.IntLimit, convertPagination.IntPage)
+	getList, err := service.CasesRepository.List(setFilter, setOption, convertPagination.IntLimit, convertPagination.IntPage)
 	if err != nil {
 		return result, err
 	}
@@ -22,19 +38,24 @@ func (service *ListCaseService) Handler(c ctx.Context, request RequestModel, lim
 	resultData := make([]ResultModel, 0)
 	for _, row := range getList {
 		setData := ResultModel{
-			Uid:          row.Uid.String(),
-			MomUid:       row.MomUid.String(),
-			DOTBabyStr:   row.DOTBaby.Format("2006-01-02"), // วันเกิดเด็ก
+			CasesUid:     row.CasesUid,
+			MomUid:       row.MomUid,
+			Hn:           row.Hn,
+			NationalId:   row.NationalId,
+			Firstname:    row.Firstname,
+			Lastname:     row.Lastname,
+			MobilePhone:  row.MobilePhone,
+			Email:        row.Email,
+			DOTBaby:      row.DOTBaby,
 			Status:       row.Status,
 			StatusDesc:   row.StatusDesc,
-			CreatedAt:    &row.CreatedAt,
+			CreatedAt:    row.CreatedAt,
 			CreatedAtStr: row.CreatedAt.Format("2006-01-02 15:04"),
 		}
 		resultData = append(resultData, setData)
 	}
 
-	// ✅ นับจำนวนเคสทั้งหมด
-	count, _ := service.CasesRepository.CountList(setFilter, request.Search)
+	count, _ := service.CasesRepository.CountList(setFilter)
 
 	resultPagination := responseApi.Pagination{
 		TotalCount: count,

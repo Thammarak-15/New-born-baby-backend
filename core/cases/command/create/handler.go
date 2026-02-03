@@ -6,10 +6,23 @@ import (
 	responseapi "new-born-baby-backend/helpers/models/response_api"
 	models "new-born-baby-backend/integration/entities_model"
 	"time"
+
+	"github.com/golang-jwt/jwt/v4"
+	uuid "github.com/satori/go.uuid"
 )
 
 func (service *CreateCaseService) Handler(c ctx.Context, request RequestModel) (responseapi.Result, error) {
+	claimJwt := c.GetJWT()
+	claims := claimJwt.Claims.(jwt.MapClaims)
+	memberUid := claims["uid"].(string)
+
 	result := responseapi.Result{}
+
+	memberUUid, err := uuid.FromString(memberUid)
+	if err != nil {
+		result.SetInternalServerError()
+		return result, err
+	}
 
 	// แปลงวันที่จาก String เป็น time.Time
 	dotBaby, err := time.Parse("2006-01-02", request.DOTBaby)
@@ -24,6 +37,7 @@ func (service *CreateCaseService) Handler(c ctx.Context, request RequestModel) (
 		DOTBaby:    &dotBaby,
 		Status:     request.Status,
 		StatusDesc: request.StatusDesc,
+		CreatedBy:  &memberUUid,
 	}
 
 	if _, err := service.CasesRepo.Create(&createData); err != nil {

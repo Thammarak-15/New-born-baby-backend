@@ -38,6 +38,7 @@ func SendMailTemplateDefualt(data RequestSendMailTemplateDefualtModel) {
 		senderEmail := configEnv.GetCfg().Mail.FormEmail
 		smtpHost := configEnv.GetCfg().Mail.Host
 
+		// TemplateType case
 		contentEmail = strings.ReplaceAll(contentEmail, "{{Firstname}}", data.Firstname)
 		contentEmail = strings.ReplaceAll(contentEmail, "{{Lastname}}", data.Lastname)
 
@@ -47,6 +48,7 @@ func SendMailTemplateDefualt(data RequestSendMailTemplateDefualtModel) {
 		contentEmail = strings.ReplaceAll(contentEmail, "{{CONTENT_DESCRIPTION_BOX}}", data.DescBoxEmail)
 		contentEmail = strings.ReplaceAll(contentEmail, "{{CONTENT_DESCRIPTION_FOOTER}}", data.DescFooterEmail)
 
+		// TemplateType otp
 		contentEmail = strings.ReplaceAll(contentEmail, "{{OTP}}", data.OTP)
 
 		err := SendMailByTemplate(receiverEmails, senderEmail, contentEmail, subjectEmail, "", "", smtpHost)

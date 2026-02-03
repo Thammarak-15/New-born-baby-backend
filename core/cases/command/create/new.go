@@ -1,18 +1,21 @@
 package create
 
 import (
-	cases "new-born-baby-backend/integration/repository/cases"
-	files "new-born-baby-backend/integration/repository/files"
+	casesRepository "new-born-baby-backend/integration/repository/cases"
+	filesRepository "new-born-baby-backend/integration/repository/files"
 )
 
 type CreateCaseService struct {
-	CasesRepo *cases.CasesRepository
-	FilesRepo *files.FilesReposiory
+	CasesRepository *casesRepository.CasesRepository
+	FilesRepository *filesRepository.FilesReposiory
 }
 
-func NewCreateCaseService(casesRepo *cases.CasesRepository, filesRepo *files.FilesReposiory) *CreateCaseService {
+func NewCreateCaseService(
+	casesRepository *casesRepository.CasesRepository,
+	filesRepository *filesRepository.FilesReposiory,
+) *CreateCaseService {
 	return &CreateCaseService{
-		CasesRepo: casesRepo,
-		FilesRepo: filesRepo,
+		CasesRepository: casesRepository,
+		FilesRepository: filesRepository,
 	}
 }

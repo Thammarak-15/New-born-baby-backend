@@ -5,11 +5,13 @@ import (
 )
 
 type DeleteCaseService struct {
-	CasesRepo casesRepository.CasesRepository
+	CasesRepository *casesRepository.CasesRepository
 }
 
-func NewDeleteCaseService(casesRepository *casesRepository.CasesRepository) *DeleteCaseService {
+func NewDeleteCaseService(
+	casesRepository *casesRepository.CasesRepository,
+) *DeleteCaseService {
 	return &DeleteCaseService{
-		CasesRepo: *casesRepository,
+		CasesRepository: casesRepository,
 	}
 }

@@ -40,7 +40,7 @@ func (service *CreateCaseService) Handler(c ctx.Context, request RequestModel) (
 		CreatedBy:  &memberUUid,
 	}
 
-	if _, err := service.CasesRepo.Create(&createData); err != nil {
+	if _, err := service.CasesRepository.Create(&createData); err != nil {
 		result.SetInternalServerError()
 		return result, err
 	}
@@ -52,7 +52,7 @@ func (service *CreateCaseService) Handler(c ctx.Context, request RequestModel) (
 			"cases_uid": createData.Uid,
 		}
 
-		if err := service.FilesRepo.UpdateStatusByUids(request.FileUids, updateData); err != nil {
+		if err := service.FilesRepository.UpdateStatusByUids(request.FileUids, updateData); err != nil {
 			fmt.Printf("Warning: Failed to confirm files for case %s: %v\n", createData.Uid, err)
 		}
 	}

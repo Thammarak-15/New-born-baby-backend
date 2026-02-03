@@ -5,11 +5,13 @@ import (
 )
 
 type UpdateCaseService struct {
-	CasesRepo casesRepository.CasesRepository
+	CasesRepository *casesRepository.CasesRepository
 }
 
-func NewUpdateCaseService(casesRepository *casesRepository.CasesRepository) *UpdateCaseService {
+func NewUpdateCaseService(
+	casesRepository *casesRepository.CasesRepository,
+) *UpdateCaseService {
 	return &UpdateCaseService{
-		CasesRepo: *casesRepository,
+		CasesRepository: casesRepository,
 	}
 }

@@ -8,7 +8,7 @@ import (
 func (service *GetByUidService) Handler(c ctx.Context, uid string) (responseApi.Result, error) {
 	result := responseApi.Result{}
 
-	getCase, _ := service.CasesRepo.GetByUid(uid)
+	getCase, _ := service.CasesRepository.GetByUid(uid)
 	if getCase == nil {
 		result.SetNotFound("Case")
 		return result, nil

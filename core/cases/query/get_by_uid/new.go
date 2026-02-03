@@ -5,13 +5,13 @@ import (
 )
 
 type GetByUidService struct {
-	CasesRepo casesRepository.CasesRepository
+	CasesRepository *casesRepository.CasesRepository
 }
 
 func NewGetByUidService(
 	casesRepository *casesRepository.CasesRepository,
 ) *GetByUidService {
 	return &GetByUidService{
-		CasesRepo: *casesRepository,
+		CasesRepository: casesRepository,
 	}
 }

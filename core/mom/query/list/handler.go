@@ -14,7 +14,7 @@ func (service *ListService) Handler(c ctx.Context, request RequestModel, limit, 
 
 	convertPagination := helperPagination.ConvertPagination(limit, page)
 
-	getList, _ := service.MomPepo.List(setFilter, request.Search, convertPagination.IntLimit, convertPagination.IntPage)
+	getList, _ := service.MomRepository.List(setFilter, request.Search, convertPagination.IntLimit, convertPagination.IntPage)
 
 	resultData := make([]ResultModel, 0)
 	if len(getList) > 0 {
@@ -33,7 +33,7 @@ func (service *ListService) Handler(c ctx.Context, request RequestModel, limit, 
 		}
 	}
 
-	count, _ := service.MomPepo.CountList(setFilter, request.Search)
+	count, _ := service.MomRepository.CountList(setFilter, request.Search)
 
 	resultPagination := responseApi.Pagination{
 		TotalCount: count,

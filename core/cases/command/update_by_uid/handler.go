@@ -8,7 +8,7 @@ import (
 func (service *UpdateCaseService) Handler(c ctx.Context, uid string, request RequestModel) (responseApi.Result, error) {
 	result := responseApi.Result{}
 
-	getCase, err := service.CasesRepo.GetByUid(uid)
+	getCase, err := service.CasesRepository.GetByUid(uid)
 	if err != nil {
 		result.SetInternalServerError()
 		return result, err
@@ -21,12 +21,12 @@ func (service *UpdateCaseService) Handler(c ctx.Context, uid string, request Req
 	getCase.Status = request.Status
 	getCase.StatusDesc = request.StatusDesc
 
-	if err := service.CasesRepo.Update(getCase); err != nil {
+	if err := service.CasesRepository.Update(getCase); err != nil {
 		result.SetInternalServerError()
 		return result, err
 	}
 
-	UpdateCase, _ := service.CasesRepo.GetByUid(uid)
+	UpdateCase, _ := service.CasesRepository.GetByUid(uid)
 
 	resultdata := ResultModel{
 		Uid:          UpdateCase.Uid.String(),

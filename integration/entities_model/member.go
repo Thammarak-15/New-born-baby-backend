@@ -1,0 +1,14 @@
+package entitiesmodel
+
+type Member struct {
+	Model
+	Username  string `json:"username"`
+	Password  string `json:"password"`
+	Firstname string `json:"firstname"`
+	Lastname  string `json:"lastname"`
+	Email     string `json:"email"`
+	Phone     string `json:"phone"`
+	RoleId    string `json:"role_id"` // เลข 1, 2, 3
+	IsActive  bool   `json:"is_active"`
+	IsOneId   bool   `json:"is_one_id"`
+}

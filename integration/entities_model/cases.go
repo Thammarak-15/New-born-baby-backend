@@ -8,9 +8,10 @@ import (
 
 type Cases struct {
 	Model
-	PatientUid *uuid.UUID `json:"patient_uid"`
-	DOTBaby    *time.Time `json:"dot_baby"`
-	DOTBabyStr string     `json:"dot_baby_str"`
+	MomUid     *uuid.UUID `json:"mom_uid"`
 	Status     string     `json:"status"`
 	StatusDesc string     `json:"status_desc"`
+	ApproveAt  *time.Time `json:"approve_at"`
+	ApproveStr string     `json:"approve_str"`
+	ApproveBy  *uuid.UUID `json:"approve_by"`
 }

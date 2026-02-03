@@ -1,6 +1,6 @@
 package entitiesmodel
 
-type Patient struct {
+type Mom struct {
 	Model
 	Hn          string `json:"hn"`
 	NationalId  string `json:"national_id"`

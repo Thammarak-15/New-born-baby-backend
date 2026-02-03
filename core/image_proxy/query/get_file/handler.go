@@ -68,7 +68,7 @@ func (sv *GetFileService) Handler(c ctx.Context) ([]byte, string, error) {
 	}
 
 	reqDownload := downloadFileOnebox.RequestModel{
-		FileID:    imageDetail.Uid.String(),
+		FileID:    imageDetail.FileId,
 		AccountID: getAccount.Result[0].AccountId,
 	}
 

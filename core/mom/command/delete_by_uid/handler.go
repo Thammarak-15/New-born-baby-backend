@@ -7,9 +7,9 @@ import (
 
 func (service *DeleteByUidService) Handler(c ctx.Context, uid string) (responseApi.Result, error) {
 	result := responseApi.Result{}
-	getPatient, _ := service.MomRepository.GetByUid(uid)
-	if getPatient == nil {
-		result.SetNotFound("Patient")
+	getMom, _ := service.MomRepository.GetByUid(uid)
+	if getMom == nil {
+		result.SetNotFound("Mom")
 
 		return result, nil
 	}

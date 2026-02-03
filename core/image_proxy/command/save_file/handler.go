@@ -9,6 +9,7 @@ import (
 	saveFileOnebox "new-born-baby-backend/application/onebox/upload_credential"
 	configEnv "new-born-baby-backend/config/env"
 	ctx "new-born-baby-backend/framework/fiber"
+	helperFile "new-born-baby-backend/helpers/file"
 	responseapi "new-born-baby-backend/helpers/models/response_api"
 )
 
@@ -62,8 +63,12 @@ func (sv *SaveFileService) Handler(c ctx.Context, request RequestModel) (respons
 
 	// Store in NewsImage
 
+	typeFile, mime, err := helperFile.CheckFileType(request.File)
+	_ = mime
+
 	newsImage := entitiesmodel.Files{
 		FileId: saveFile.Data.Id,
+		Type:   typeFile,
 		IsTemp: true,
 	}
 	createImage, err := sv.FilesRepository.Create(&newsImage)

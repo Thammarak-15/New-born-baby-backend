@@ -10,7 +10,7 @@ import (
 	casesController "new-born-baby-backend/controller/cases"
 	imageProxyController "new-born-baby-backend/controller/image_proxy"
 	memberController "new-born-baby-backend/controller/member"
-	patientController "new-born-baby-backend/controller/patient"
+	momController "new-born-baby-backend/controller/mom"
 	roleController "new-born-baby-backend/controller/role"
 
 	//core service
@@ -20,21 +20,21 @@ import (
 	imageProxyGetByCasesUidService "new-born-baby-backend/core/image_proxy/query/get_by_case_uid"
 	imageProxyGetFileService "new-born-baby-backend/core/image_proxy/query/get_file"
 
-	//patient Sv
-	patientCore "new-born-baby-backend/core/patient"
-	patientCreateService "new-born-baby-backend/core/patient/command/create"
-	patientDeleteService "new-born-baby-backend/core/patient/command/delete_by_uid"
-	patientUpdateService "new-born-baby-backend/core/patient/command/update_by_uid"
-	patientGetByUidService "new-born-baby-backend/core/patient/query/get_by_uid"
-	patientListService "new-born-baby-backend/core/patient/query/list"
+	//mom Sv
+	momFactoryService "new-born-baby-backend/core/mom"
+	momCreateService "new-born-baby-backend/core/mom/command/create"
+	momDeleteService "new-born-baby-backend/core/mom/command/delete_by_uid"
+	momUpdateService "new-born-baby-backend/core/mom/command/update_by_uid"
+	momGetByUidService "new-born-baby-backend/core/mom/query/get_by_uid"
+	momListService "new-born-baby-backend/core/mom/query/list"
 
 	//cases Sv
-	casesCore "new-born-baby-backend/core/cases"
-	createCasesCoreSv "new-born-baby-backend/core/cases/command/create"
-	deleteCasesCoreSv "new-born-baby-backend/core/cases/command/delete_by_uid"
-	updateCasesCoreSv "new-born-baby-backend/core/cases/command/update_by_uid"
-	getByUidCasesCoreSv "new-born-baby-backend/core/cases/query/get_by_uid"
-	listCasesCoreSv "new-born-baby-backend/core/cases/query/list"
+	casesFactoryService "new-born-baby-backend/core/cases"
+	casesCreateService "new-born-baby-backend/core/cases/command/create"
+	casesDeleteService "new-born-baby-backend/core/cases/command/delete_by_uid"
+	casesUpdateByUidService "new-born-baby-backend/core/cases/command/update_by_uid"
+	casesGetByUidService "new-born-baby-backend/core/cases/query/get_by_uid"
+	casesListService "new-born-baby-backend/core/cases/query/list"
 
 	// auth sv
 	authFactoryService "new-born-baby-backend/core/auth"
@@ -99,27 +99,33 @@ func SetRouter(r *ctx.FiberRouter) {
 	getByCasesUidImageProxySv := imageProxyGetByCasesUidService.NewGetByCaseUidService(factoryRepo.CasesRepository, factoryRepo.FilesRepository, factoryRepo.MomRepository)
 	imageProxyFactory := imageProxyCore.NewImageProxyService(saveFileImageProxySv, getFileImageProxySv, getByCasesUidImageProxySv)
 
-	// patient core
-	createPatientSv := patientCreateService.NewCreateService(factoryRepo.MomRepository)
-	deletePatientSv := patientDeleteService.NewDeleteByUidService(factoryRepo.MomRepository)
-	updatePatientSv := patientUpdateService.NewUpdateByUidService(factoryRepo.MomRepository)
-	getByUidPatientSv := patientGetByUidService.NewGetByUidService(factoryRepo.MomRepository)
-	listPatientService := patientListService.NewListService(factoryRepo.MomRepository)
-	patientFactory := patientCore.NewPatientService(
-		createPatientSv,
-		getByUidPatientSv,
-		updatePatientSv,
-		deletePatientSv,
-		listPatientService,
+	// mom core
+	momCreateSv := momCreateService.NewCreateService(factoryRepo.MomRepository)
+	momDeleteSv := momDeleteService.NewDeleteByUidService(factoryRepo.MomRepository)
+	momUpdateSv := momUpdateService.NewUpdateByUidService(factoryRepo.MomRepository)
+	momGetByUidSv := momGetByUidService.NewGetByUidService(factoryRepo.MomRepository)
+	momListSv := momListService.NewListService(factoryRepo.MomRepository)
+	momFactory := momFactoryService.NewMomService(
+		momCreateSv,
+		momGetByUidSv,
+		momUpdateSv,
+		momDeleteSv,
+		momListSv,
 	)
 
 	// cases core
-	createCasesSv := createCasesCoreSv.NewCreateCaseService(factoryRepo.CasesRepository, factoryRepo.FilesRepository)
-	getByUidCasesSv := getByUidCasesCoreSv.NewGetByUidService(factoryRepo.CasesRepository)
-	listCasesService := listCasesCoreSv.NewListCaseService(factoryRepo.CasesRepository)
-	updateCasesSv := updateCasesCoreSv.NewUpdateCaseService(factoryRepo.CasesRepository)
-	deleteCasesSv := deleteCasesCoreSv.NewDeleteCaseService(factoryRepo.CasesRepository)
-	casesFactory := casesCore.NewCaseService(createCasesSv, getByUidCasesSv, listCasesService, updateCasesSv, deleteCasesSv)
+	casesCreateSv := casesCreateService.NewCreateCaseService(factoryRepo.CasesRepository, factoryRepo.FilesRepository)
+	casesGetByUidSv := casesGetByUidService.NewGetByUidService(factoryRepo.CasesRepository)
+	casesListSv := casesListService.NewListCaseService(factoryRepo.CasesRepository)
+	casesUpdateByUidSv := casesUpdateByUidService.NewUpdateCaseService(factoryRepo.CasesRepository)
+	casesDeleteSv := casesDeleteService.NewDeleteCaseService(factoryRepo.CasesRepository)
+	casesFactory := casesFactoryService.NewCaseService(
+		casesCreateSv,
+		casesGetByUidSv,
+		casesListSv,
+		casesUpdateByUidSv,
+		casesDeleteSv,
+	)
 
 	// auth service
 	authLoginSv := authLoginService.NewLoginService(factoryRepo.MemberRepository)
@@ -165,12 +171,12 @@ func SetRouter(r *ctx.FiberRouter) {
 	imageProxyController := imageProxyController.NewImageProxyController(imageProxyFactory)
 	authController := authController.NewAuthController(authFactory)
 	memberController := memberController.NewMemberController(memberFactory)
-	patientController := patientController.NewPatientController(patientFactory)
+	momController := momController.NewMomController(momFactory)
 	casesController := casesController.NewCasesController(casesFactory)
 	roleController := roleController.NewRoleController(roleFactory)
 	controllerFactory := controllerFactory.NewController(
 		imageProxyController,
-		patientController,
+		momController,
 		casesController,
 		authController,
 		memberController,
@@ -194,19 +200,19 @@ func SetRouter(r *ctx.FiberRouter) {
 	album := v1.Group("album")
 	album.Post("/", ctx.NewFiberHandler(controllerFactory.ImageProxyController.GetByCasesUid))
 
-	groupPatientApi := v1.Group("/patient")
-	groupPatientApi.Post("/", ctx.NewFiberHandler(controllerFactory.PatientController.Create))
-	groupPatientApi.Get("/detail/:uid", ctx.NewFiberHandler(controllerFactory.PatientController.GetByUid))
-	groupPatientApi.Get("/list", ctx.NewFiberHandler(controllerFactory.PatientController.List))
-	groupPatientApi.Put("/:uid", ctx.NewFiberHandler(controllerFactory.PatientController.Update))
-	groupPatientApi.Delete("/:uid", ctx.NewFiberHandler(controllerFactory.PatientController.DeleteByUid))
+	groupMomApi := v1.Group("/mom")
+	groupMomApi.Post("/", ctx.NewFiberHandler(controllerFactory.MomController.Create))
+	groupMomApi.Get("/detail/:uid", ctx.NewFiberHandler(controllerFactory.MomController.GetByUid))
+	groupMomApi.Get("/list", ctx.NewFiberHandler(controllerFactory.MomController.List))
+	groupMomApi.Put("/:uid", ctx.NewFiberHandler(controllerFactory.MomController.Update))
+	groupMomApi.Delete("/:uid", ctx.NewFiberHandler(controllerFactory.MomController.DeleteByUid))
 
-	cases := v1.Group("/cases")
-	cases.Post("/", ctx.NewFiberHandler(controllerFactory.CasesController.Create))
-	cases.Get("/detail/:uid", ctx.NewFiberHandler(controllerFactory.CasesController.GetByUid))
-	cases.Get("/list", ctx.NewFiberHandler(controllerFactory.CasesController.List))
-	cases.Put("/:uid", ctx.NewFiberHandler(controllerFactory.CasesController.Update))
-	cases.Delete("/:uid", ctx.NewFiberHandler(controllerFactory.CasesController.DeleteByUid))
+	groupCasesApi := v1.Group("/cases")
+	groupCasesApi.Post("/", middleware.AuthMember(), ctx.NewFiberHandler(controllerFactory.CasesController.Create))
+	groupCasesApi.Get("/detail/:uid", ctx.NewFiberHandler(controllerFactory.CasesController.GetByUid))
+	groupCasesApi.Get("/list", ctx.NewFiberHandler(controllerFactory.CasesController.List))
+	groupCasesApi.Put("/:uid", middleware.AuthMember(), ctx.NewFiberHandler(controllerFactory.CasesController.Update))
+	groupCasesApi.Delete("/:uid", ctx.NewFiberHandler(controllerFactory.CasesController.DeleteByUid))
 
 	groupMemberApi := v1.Group("/member", middleware.AuthMember())
 	groupMemberApi.Get("/detail/:uid", ctx.NewFiberHandler(controllerFactory.MemberController.GetByUid))

@@ -6,13 +6,26 @@ import (
 	responseapi "new-born-baby-backend/helpers/models/response_api"
 	models "new-born-baby-backend/integration/entities_model"
 	"time"
+
+	"github.com/golang-jwt/jwt/v4"
+	uuid "github.com/satori/go.uuid"
 )
 
 func (service *CreateCaseService) Handler(c ctx.Context, request RequestModel) (responseapi.Result, error) {
+	claimJwt := c.GetJWT()
+	claims := claimJwt.Claims.(jwt.MapClaims)
+	memberUid := claims["uid"].(string)
+
 	result := responseapi.Result{}
 
+	memberUUid, err := uuid.FromString(memberUid)
+	if err != nil {
+		result.SetInternalServerError()
+		return result, err
+	}
+
 	// แปลงวันที่จาก String เป็น time.Time
-	dotBaby, err := time.Parse("2006-01-02", request.DOTBabyStr)
+	dotBaby, err := time.Parse("2006-01-02", request.DOTBaby)
 	if err != nil {
 		result.SetBadRequest("dot_baby_str", "Invalid date format (YYYY-MM-DD)")
 		return result, nil
@@ -20,10 +33,11 @@ func (service *CreateCaseService) Handler(c ctx.Context, request RequestModel) (
 
 	// เตรียมข้อมูลสำหรับบันทึกเคส
 	createData := models.Cases{
-		MomUid:     &request.PatientUid,
+		MomUid:     &request.MomUid,
 		DOTBaby:    &dotBaby,
 		Status:     request.Status,
 		StatusDesc: request.StatusDesc,
+		CreatedBy:  &memberUUid,
 	}
 
 	if _, err := service.CasesRepo.Create(&createData); err != nil {
@@ -45,7 +59,7 @@ func (service *CreateCaseService) Handler(c ctx.Context, request RequestModel) (
 
 	resultData := ResultModel{
 		Uid:        createData.Uid.String(),
-		PatientUid: createData.MomUid.String(),
+		MomUid:     createData.MomUid.String(),
 		DOTBabyStr: dotBaby.Format("2006-01-02"),
 		Status:     createData.Status,
 		StatusDesc: createData.StatusDesc,

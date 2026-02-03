@@ -1,11 +1,10 @@
 package cases
 
 import (
-	entitiesmodel "new-born-baby-backend/integration/entities_model"
+	models "new-born-baby-backend/integration/entities_model"
 )
 
-func (repo *CasesRepository) Update(model *entitiesmodel.Cases) error {
-
+func (repo *CasesRepository) Update(model *models.Cases) error {
 	if err := repo.DB.Save(model).Error; err != nil {
 		return err
 	}

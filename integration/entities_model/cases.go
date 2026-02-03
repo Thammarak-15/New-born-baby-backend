@@ -20,4 +20,5 @@ type Cases struct {
 	ApproveAt      *time.Time `json:"approve_at"`
 	ApproveStr     string     `json:"approve_str"`
 	ApproveBy      *uuid.UUID `json:"approve_by"`
+	CreatedBy      *uuid.UUID `json:"created_by"`
 }

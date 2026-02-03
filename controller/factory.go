@@ -5,13 +5,13 @@ import (
 	casesController "new-born-baby-backend/controller/cases"
 	imageProxyController "new-born-baby-backend/controller/image_proxy"
 	memberController "new-born-baby-backend/controller/member"
-	patientController "new-born-baby-backend/controller/patient"
+	momController "new-born-baby-backend/controller/mom"
 	roleController "new-born-baby-backend/controller/role"
 )
 
 type Controller struct {
 	ImageProxyController *imageProxyController.ImageProxyController
-	PatientController    *patientController.PatientController
+	MomController        *momController.MomController
 	CasesController      *casesController.CasesController
 	AuthController       *authController.AuthController
 	MemberController     *memberController.MemberController
@@ -20,7 +20,7 @@ type Controller struct {
 
 func NewController(
 	imageProxyController *imageProxyController.ImageProxyController,
-	patientController *patientController.PatientController,
+	momController *momController.MomController,
 	casesController *casesController.CasesController,
 	authController *authController.AuthController,
 	memberController *memberController.MemberController,
@@ -28,7 +28,7 @@ func NewController(
 ) *Controller {
 	return &Controller{
 		ImageProxyController: imageProxyController,
-		PatientController:    patientController,
+		MomController:        momController,
 		CasesController:      casesController,
 		AuthController:       authController,
 		MemberController:     memberController,

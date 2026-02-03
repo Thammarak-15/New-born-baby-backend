@@ -3,7 +3,6 @@ package update
 import (
 	ctx "new-born-baby-backend/framework/fiber"
 	responseApi "new-born-baby-backend/helpers/models/response_api"
-	"time"
 )
 
 func (service *UpdateCaseService) Handler(c ctx.Context, uid string, request RequestModel) (responseApi.Result, error) {
@@ -15,17 +14,8 @@ func (service *UpdateCaseService) Handler(c ctx.Context, uid string, request Req
 		return result, err
 	}
 	if getCase == nil {
-		result.SetNotFound("Case")
+		result.SetNotFound("Case is not found")
 		return result, nil
-	}
-
-	if request.DOTBabyStr != "" {
-		dotBaby, err := time.Parse("2006-01-02", request.DOTBabyStr)
-		if err != nil {
-			result.SetBadRequest("dot_baby_str", "รูปแบบวันที่ไม่ถูกต้อง (YYYY-MM-DD)")
-			return result, err
-		}
-		getCase.DOTBaby = &dotBaby
 	}
 
 	getCase.Status = request.Status
@@ -36,6 +26,18 @@ func (service *UpdateCaseService) Handler(c ctx.Context, uid string, request Req
 		return result, err
 	}
 
-	result.SetOK(nil)
+	UpdateCase, _ := service.CasesRepo.GetByUid(uid)
+
+	resultdata := ResultModel{
+		Uid:          UpdateCase.Uid.String(),
+		PatientUid:   UpdateCase.PatientUid.String(),
+		DOTBabyStr:   UpdateCase.DOTBaby.Format("2006-01-02"),
+		Status:       UpdateCase.Status,
+		StatusDesc:   UpdateCase.StatusDesc,
+		UpdatedAt:    &UpdateCase.UpdatedAt,
+		UpdatedAtStr: UpdateCase.UpdatedAt.Format("2006-01-02 15:04"),
+	}
+
+	result.SetOK(resultdata)
 	return result, nil
 }

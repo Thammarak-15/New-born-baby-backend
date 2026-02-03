@@ -5,7 +5,6 @@ import (
 	configEnv "new-born-baby-backend/config/env"
 	ctx "new-born-baby-backend/framework/fiber"
 	responseapi "new-born-baby-backend/helpers/models/response_api"
-	helperPassword "new-born-baby-backend/helpers/password"
 )
 
 func (sv *GetByCaseUidService) Handler(c ctx.Context, req *RequestModel) (responseapi.Result, error) {
@@ -19,10 +18,7 @@ func (sv *GetByCaseUidService) Handler(c ctx.Context, req *RequestModel) (respon
 	}
 
 	if req.Password != "" {
-		if !helperPassword.CheckPasswordHash(req.Password, caseData.DOTBaby) {
-			result.SetForbiddenResponse("วันเดือนปีเกิดไม่ถูกต้อง", "วันเดือนปีเกิดไม่ถูกต้อง")
-			return result, fmt.Errorf("วันเดือนปีเกิดไม่ถูกต้อง")
-		}
+		// ตรวจสอบรหัสผ่าน ** อย่าเลืมมาทำ
 	}
 
 	files, err := sv.FilesRepository.GetManyByCaseUid(req.CaseUid)

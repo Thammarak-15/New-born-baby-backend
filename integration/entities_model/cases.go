@@ -9,7 +9,8 @@ import (
 type Cases struct {
 	Model
 	PatientUid     *uuid.UUID `json:"patient_uid"`
-	DOTBaby        string     `json:"dot_baby"`
+	DOTBaby        *time.Time `json:"dot_baby"`
+	DOTBabyStr     string     `json:"dot_baby_str"`
 	Status         string     `json:"status"`           // Processing Approve Decline
 	StatusDesc     string     `json:"status_desc"`      // รอดำเนินการ อนุมัติ ไม่อนุมัติ
 	ExpireDateType string     `json:"expire_date_type"` // 3m 6m 1y no_expire

@@ -62,9 +62,10 @@ import (
 	//repository
 	factoryRepository "new-born-baby-backend/integration/repository"
 	casesRepository "new-born-baby-backend/integration/repository/cases"
+	momRepository "new-born-baby-backend/integration/repository/mom"
+
 	filesRepository "new-born-baby-backend/integration/repository/files"
 	memberRepository "new-born-baby-backend/integration/repository/member"
-	patientRepository "new-born-baby-backend/integration/repository/patient"
 	roleRepository "new-born-baby-backend/integration/repository/role"
 	verifyOTPRepository "new-born-baby-backend/integration/repository/verify_otp"
 
@@ -79,14 +80,14 @@ func SetRouter(r *ctx.FiberRouter) {
 	//repositiry ---------------------------------------------------------------------------------------------------
 	casesRepository := casesRepository.New(db)
 	filesRepository := filesRepository.New(db)
-	patientRepository := patientRepository.New(db)
+	momRepository := momRepository.New(db)
 	memberRepository := memberRepository.New(db)
 	roleRepository := roleRepository.New(db)
 	verifyOTPRepository := verifyOTPRepository.New(db)
 	factoryRepo := factoryRepository.New(
 		casesRepository,
 		filesRepository,
-		patientRepository,
+		momRepository,
 		memberRepository,
 		roleRepository,
 		verifyOTPRepository,
@@ -96,7 +97,7 @@ func SetRouter(r *ctx.FiberRouter) {
 	//image_proxy core
 	saveFileImageProxySv := saveFileImageProxyCoreSv.NewSaveFileService(factoryRepo.FilesRepository)
 	getFileImageProxySv := getFileImageProxyCoreSv.NewGetFileService(factoryRepo.FilesRepository)
-	getByCasesUidImageProxySv := getByCasesUidImageProxyCoreSv.NewGetByCaseUidService(factoryRepo.CasesRepository, factoryRepo.FilesRepository, factoryRepo.PatientRepository)
+	getByCasesUidImageProxySv := getByCasesUidImageProxyCoreSv.NewGetByCaseUidService(factoryRepo.CasesRepository, factoryRepo.FilesRepository, factoryRepo.MomRepository)
 	imageProxyFactory := imageProxyCore.NewImageProxyService(saveFileImageProxySv, getFileImageProxySv, getByCasesUidImageProxySv)
 
 	// patient core

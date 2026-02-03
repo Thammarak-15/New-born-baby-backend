@@ -35,7 +35,7 @@ func (sv *GetByCaseUidService) Handler(c ctx.Context, req *RequestModel) (respon
 		}
 	}
 
-	patientData, err := sv.PatientRepository.GetByUid(caseData.PatientUid.String())
+	patientData, err := sv.MomRepository.GetByUid(caseData.PatientUid.String())
 	if err != nil {
 		result.SetBadRequest("ไม่พบข้อมูลเคสนี้", "ไม่พบข้อมูลเคสนี้")
 		return result, err

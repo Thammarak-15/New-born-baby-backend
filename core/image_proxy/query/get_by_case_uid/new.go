@@ -3,24 +3,24 @@ package getbycaseuid
 import (
 	casesRepository "new-born-baby-backend/integration/repository/cases"
 	filesRepository "new-born-baby-backend/integration/repository/files"
-	patientRepository "new-born-baby-backend/integration/repository/patient"
+	momRepository "new-born-baby-backend/integration/repository/mom"
 )
 
 type GetByCaseUidService struct {
-	FilesRepository   *filesRepository.FilesReposiory
-	CasesRepository   *casesRepository.CasesRepository
-	PatientRepository *patientRepository.PatientRepository
+	FilesRepository *filesRepository.FilesReposiory
+	CasesRepository *casesRepository.CasesRepository
+	MomRepository   *momRepository.MomRepository
 }
 
 func NewGetByCaseUidService(
 	casesRepository *casesRepository.CasesRepository,
 	filesRepository *filesRepository.FilesReposiory,
-	patientRepository *patientRepository.PatientRepository,
+	momRepository *momRepository.MomRepository,
 
 ) *GetByCaseUidService {
 	return &GetByCaseUidService{
-		FilesRepository:   filesRepository,
-		CasesRepository:   casesRepository,
-		PatientRepository: patientRepository,
+		FilesRepository: filesRepository,
+		CasesRepository: casesRepository,
+		MomRepository:   momRepository,
 	}
 }

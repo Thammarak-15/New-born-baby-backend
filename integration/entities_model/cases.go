@@ -17,4 +17,7 @@ type Cases struct {
 	ExpireDate     *time.Time `json:"expire_date"`
 	ExpireDateStr  string     `json:"expire_date_str"`
 	Remark         string     `json:"remark"`
+	ApproveAt      *time.Time `json:"approve_at"`
+	ApproveStr     string     `json:"approve_str"`
+	ApproveBy      *uuid.UUID `json:"approve_by"`
 }

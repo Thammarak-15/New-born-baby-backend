@@ -15,7 +15,7 @@ func (service *CreatePatientService) Handler(c ctx.Context, request RequestModel
 		return result, nil
 	}
 
-	createData := models.Patient{
+	createData := models.Mom{
 		Hn:          request.Hn,
 		NationalId:  request.NationalId,
 		Firstname:   request.Firstname,

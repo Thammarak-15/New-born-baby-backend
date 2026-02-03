@@ -63,6 +63,7 @@ func (sv *SaveFileService) Handler(c ctx.Context, request RequestModel) (respons
 	// Store in NewsImage
 
 	newsImage := entitiesmodel.Files{
+		FileId: saveFile.Data.Id,
 		IsTemp: true,
 	}
 	createImage, err := sv.FilesRepository.Create(&newsImage)
@@ -78,7 +79,7 @@ func (sv *SaveFileService) Handler(c ctx.Context, request RequestModel) (respons
 		return result, err
 	}
 	result.SetOK(ResultModel{
-		Uid:      saveFile.Data.Id,
+		Uid:      createImage.Uid.String(),
 		ImageURL: imageURL,
 	})
 	return result, nil

@@ -10,6 +10,13 @@ import (
 func (sv *GetByCaseUidService) Handler(c ctx.Context, req *RequestModel) (responseapi.Result, error) {
 	result := responseapi.Result{}
 	imageData := make([]Image, 0)
+
+	caseData, err := sv.CasesRepository.GetByUid(req.CaseUid)
+	if err != nil {
+		result.SetBadRequest("ไม่พบข้อมูลเคสนี้", "ไม่พบข้อมูลเคสนี้")
+		return result, err
+	}
+
 	files, err := sv.FilesRepository.GetManyByCaseUid(req.CaseUid)
 	if err != nil {
 		return result, err
@@ -22,12 +29,6 @@ func (sv *GetByCaseUidService) Handler(c ctx.Context, req *RequestModel) (respon
 				Url: imageURL,
 			})
 		}
-	}
-
-	caseData, err := sv.CasesRepository.GetByUid(req.CaseUid)
-	if err != nil {
-		result.SetBadRequest("ไม่พบข้อมูลเคสนี้", "ไม่พบข้อมูลเคสนี้")
-		return result, err
 	}
 
 	patientData, err := sv.MomRepository.GetByUid(caseData.PatientUid.String())

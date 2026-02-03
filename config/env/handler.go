@@ -23,6 +23,9 @@ type Config struct {
 
 	OneId  OneId
 	Onebox Onebox
+
+	// Mail Smtp
+	Mail Mail
 }
 
 type ServerConfig struct {
@@ -55,6 +58,14 @@ type OneId struct {
 type Onebox struct {
 	Key string
 	Url string
+}
+
+type Mail struct {
+	Host      string
+	Port      string
+	HostEmail string
+	FormEmail string
+	PassEmail string
 }
 
 func NewCfg() *Config {
@@ -100,6 +111,13 @@ func (cfg *Config) Load(env *EnvConfig) error {
 	//onebox
 	cfg.Onebox.Key = env.GetString("onebox.key", "")
 	cfg.Onebox.Url = env.GetString("onebox.url", "")
+
+	// mail
+	cfg.Mail.Host = env.GetString("mail.host", "")
+	cfg.Mail.Port = env.GetString("mail.port", "")
+	cfg.Mail.HostEmail = env.GetString("mail.host_email", "")
+	cfg.Mail.FormEmail = env.GetString("mail.form_email", "")
+	cfg.Mail.PassEmail = env.GetString("mail.pass_email", "")
 
 	return nil
 }

@@ -4,51 +4,138 @@ import (
 	"fmt"
 	configEnv "new-born-baby-backend/config/env"
 	ctx "new-born-baby-backend/framework/fiber"
-	responseapi "new-born-baby-backend/helpers/models/response_api"
+	helperConvert "new-born-baby-backend/helpers/convert"
+	responseApi "new-born-baby-backend/helpers/models/response_api"
+	helperPagination "new-born-baby-backend/helpers/pagination"
+	helperPassword "new-born-baby-backend/helpers/password"
+	models "new-born-baby-backend/integration/entities_model"
+	"strings"
 )
 
-func (sv *GetByCaseUidService) Handler(c ctx.Context, req *RequestModel) (responseapi.Result, error) {
-	result := responseapi.Result{}
-	imageData := make([]Image, 0)
+func (service *GetByCaseUidService) Handler(c ctx.Context, request RequestModel) (responseApi.Result, error) {
+	result := responseApi.Result{}
 
-	caseData, err := sv.CasesRepository.GetByUid(req.CaseUid)
-	if err != nil {
-		result.SetBadRequest("ไม่พบข้อมูลเคสนี้", "ไม่พบข้อมูลเคสนี้")
-		return result, err
+	getCase, _ := service.CasesRepository.GetByUid(request.CaseUid)
+	if getCase == nil {
+		result.SetNotFound("Case")
+		return result, nil
 	}
 
-	if req.Password != "" {
-		// ตรวจสอบรหัสผ่าน ** อย่าเลืมมาทำ
+	getMom, _ := service.MomRepository.GetByUid(getCase.MomUid.String())
+	if getMom == nil {
+		result.SetNotFound("Mom")
+		return result, nil
 	}
 
-	files, err := sv.FilesRepository.GetManyByCaseUid(req.CaseUid)
-	if err != nil {
-		return result, err
+	filterChildren := models.Children{
+		CasesUid: &getCase.Uid,
 	}
+	convertPagination := helperPagination.ConvertPagination("9999999", "1")
+	listChildren, _ := service.ChildrenRepository.List(filterChildren, "", convertPagination.IntLimit, convertPagination.IntPage)
 
-	if len(files) > 0 {
-		for _, x := range files {
-			imageURL := fmt.Sprintf("%s/backend/api/v1/image-proxy/%s", configEnv.GetCfg().ServerConfig.Host, x.Uid.String())
-			imageData = append(imageData, Image{
-				Url: imageURL,
-			})
+	if request.Password != "" {
+		if isPass := helperPassword.MatchChildrenBirthday(request.Password, listChildren); isPass == false {
+			result.SetForbiddenResponse("วันเดินปีเกิดไม่ถูกต้อง", "วันเดินปีเกิดไม่ถูกต้อง")
+			return result, nil
 		}
 	}
 
-	getDetail, err := sv.MomRepository.GetByUid(caseData.MomUid.String())
+	// เช็คมีไม่มีข้างล่าง
+	getCreateBy, _ := service.MemberRepository.GetByUid(getCase.CreatedBy.String())
+	getApproveBy, _ := service.MemberRepository.GetByUid(getCase.CreatedBy.String())
+
+	childrenData := make([]Children, 0)
+	if len(listChildren) > 0 {
+		for _, row := range listChildren {
+			setData := Children{
+				Uid:       row.Uid.String(),
+				Firstname: row.Firstname,
+				Lastname:  row.Lastname,
+				Hn:        row.Hn,
+				DOT:       row.DOT,
+				DOTStr:    row.DOTStr,
+				Weight:    helperConvert.ConvertFToS(row.Weight),
+				Height:    helperConvert.ConvertFToS(row.Height),
+				Sex:       row.Sex,
+			}
+
+			childrenData = append(childrenData, setData)
+		}
+	}
+
+	filterFile := models.Files{
+		CasesUid: &getCase.Uid,
+	}
+	listFiles, err := service.FilesRepository.GetManyByFilter(filterFile)
 	if err != nil {
-		result.SetBadRequest("ไม่พบข้อมูลเคสนี้", "ไม่พบข้อมูลเคสนี้")
 		return result, err
 	}
 
+	imageData := make([]File, 0)
+	videoData := make([]File, 0)
+	if len(listFiles) > 0 {
+		for _, row := range listFiles {
+			setUrl := fmt.Sprintf("%s/backend/api/v1/image-proxy/%s", configEnv.GetCfg().ServerConfig.Host, row.Uid.String())
+
+			setData := File{
+				Uid: row.Uid.String(),
+				Url: setUrl,
+			}
+
+			switch strings.ToLower(row.Type) {
+			case "image":
+				imageData = append(imageData, setData)
+			case "video":
+				videoData = append(videoData, setData)
+			default:
+				fmt.Println("unknown type uid:", row.Uid)
+			}
+		}
+	}
+
+	filterCount := models.Files{
+		CasesUid: &getCase.Uid,
+		Type:     "image",
+	}
+	countImage, _ := service.FilesRepository.CountManyByFilter(filterCount)
+	filterCount.Type = "video"
+	countVideo, _ := service.FilesRepository.CountManyByFilter(filterCount)
+	countData := Count{
+		Image: countImage,
+		Video: countVideo,
+	}
+
 	resultData := ResultModel{
-		Firstname:   getDetail.Firstname,
-		Lastname:    getDetail.Lastname,
-		Hn:          getDetail.Hn,
-		MobilePhone: getDetail.MobilePhone,
-		UploadAt:    caseData.CreatedAt.Format("2006-01-02 15:04"),
-		Email:       getDetail.Email,
-		Images:      imageData,
+		CaseUid:      getCase.Uid.String(),
+		MomUid:       getCase.MomUid.String(),
+		Firstname:    getMom.Firstname,
+		Lastname:     getMom.Lastname,
+		NationalId:   getMom.NationalId,
+		Hn:           getMom.Hn,
+		MobilePhone:  getMom.MobilePhone,
+		Email:        getMom.Email,
+		Status:       getCase.Status,
+		StatusDesc:   getCase.StatusDesc,
+		CreatedAt:    &getCase.CreatedAt,
+		CreatedAtStr: getCase.CreatedAt.Format("2006-01-02 15:04"),
+		CreatedBy:    "",
+		ApproveAt:    nil,
+		ApproveAtStr: "",
+		ApproveBy:    "",
+		Childrens:    childrenData,
+		Images:       imageData,
+		Videos:       videoData,
+		Counts:       countData,
+	}
+
+	if getCreateBy != nil {
+		resultData.CreatedBy = getCreateBy.Firstname + " " + getCreateBy.Lastname
+	}
+
+	if getCase.ApproveAt != nil {
+		resultData.ApproveAt = getCase.ApproveAt
+		resultData.ApproveAtStr = getCase.ApproveAt.Format("2006-01-02 15:04")
+		resultData.ApproveBy = getApproveBy.Firstname + " " + getApproveBy.Lastname
 	}
 
 	result.SetOK(resultData)

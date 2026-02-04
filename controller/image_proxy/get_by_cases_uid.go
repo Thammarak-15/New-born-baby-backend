@@ -9,17 +9,20 @@ import (
 func (sv *ImageProxyController) GetByCasesUid(c ctx.Context) (responseapi.Result, error) {
 	result := responseapi.Result{}
 	caseUid := c.Query("uid")
+	dot := c.Query("dot")
 	if caseUid == "" {
 		result.SetBadRequest("ไม่พบข้อมูลเคสนี้", "ไม่พบข้อมูลเคสนี้")
 		return result, nil
 	}
-	req := new(getByCasesUidCore.RequestModel)
-	if err := c.BodyParser(req); err != nil {
+
+	request := new(getByCasesUidCore.RequestModel)
+	if err := c.BodyParser(request); err != nil {
 		result.SetBadRequest("Bad Request", "Bad Request")
 		return result, err
 	}
 
-	req.CaseUid = caseUid
+	request.CaseUid = caseUid
+	request.Password = dot
 
-	return sv.ImageProxyService.GetByCasesUid.Handler(c, req)
+	return sv.ImageProxyService.GetByCasesUid.Handler(c, *request)
 }

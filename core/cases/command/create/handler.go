@@ -2,7 +2,9 @@ package create
 
 import (
 	"fmt"
+	constStatus "new-born-baby-backend/const/status"
 	ctx "new-born-baby-backend/framework/fiber"
+	helperConvert "new-born-baby-backend/helpers/convert"
 	responseapi "new-born-baby-backend/helpers/models/response_api"
 	models "new-born-baby-backend/integration/entities_model"
 	"time"
@@ -24,29 +26,55 @@ func (service *CreateCaseService) Handler(c ctx.Context, request RequestModel) (
 		return result, err
 	}
 
-	// แปลงวันที่จาก String เป็น time.Time
-	dotBaby, err := time.Parse("2006-01-02", request.DOTBaby)
+	momUUid, err := uuid.FromString(request.MomUid)
 	if err != nil {
-		result.SetBadRequest("dot_baby_str", "Invalid date format (YYYY-MM-DD)")
-		return result, nil
+		result.SetBadRequest("mom_uid is invalid", "mom_uid is invalid")
+		return result, err
 	}
 
-	// เตรียมข้อมูลสำหรับบันทึกเคส
 	createData := models.Cases{
-		MomUid:     &request.MomUid,
-		DOTBaby:    &dotBaby,
-		Status:     request.Status,
-		StatusDesc: request.StatusDesc,
+		MomUid:     &momUUid,
+		Status:     constStatus.Edited,
+		StatusDesc: constStatus.EditedDesc,
 		CreatedBy:  &memberUUid,
 	}
 
-	if _, err := service.CasesRepository.Create(&createData); err != nil {
+	createCase, err := service.CasesRepository.Create(&createData)
+	if err != nil {
 		result.SetInternalServerError()
 		return result, err
 	}
 
-	if len(request.FileUids) > 0 {
+	if len(request.Childrens) > 0 {
+		createDataChildren := make([]models.Children, 0)
+		for _, row := range request.Childrens {
 
+			layout := "2006-01-02 15:04"
+			dotTime, err := time.Parse(layout, row.DOT)
+			if err != nil {
+				result.SetBadRequest("Invalid dot date format (YYYY-MM-DD)", "Invalid dot date format (YYYY-MM-DD)")
+				return result, nil
+			}
+
+			setData := models.Children{
+				CasesUid:  &createCase.Uid,
+				MomUid:    createCase.MomUid,
+				Firstname: row.Firstname,
+				Lastname:  row.Lastname,
+				Hn:        row.Hn,
+				DOT:       &dotTime,
+				DOTStr:    row.DOT,
+				Weight:    helperConvert.ConvertSToF(row.Weight),
+				Height:    helperConvert.ConvertSToF(row.Height),
+				Sex:       row.Sex,
+			}
+			createDataChildren = append(createDataChildren, setData)
+		}
+
+		service.ChildrenRepository.CreateBulk(createDataChildren)
+	}
+
+	if len(request.FileUids) > 0 {
 		updateData := map[string]interface{}{
 			"is_temp":   false,
 			"cases_uid": createData.Uid,
@@ -58,11 +86,14 @@ func (service *CreateCaseService) Handler(c ctx.Context, request RequestModel) (
 	}
 
 	resultData := ResultModel{
-		Uid:        createData.Uid.String(),
-		MomUid:     createData.MomUid.String(),
-		DOTBabyStr: dotBaby.Format("2006-01-02"),
-		Status:     createData.Status,
-		StatusDesc: createData.StatusDesc,
+		CaseUid:      createCase.Uid.String(),
+		MomUid:       createCase.MomUid.String(),
+		Status:       createCase.Status,
+		StatusDesc:   createCase.StatusDesc,
+		CreatedAt:    &createCase.CreatedAt,
+		CreatedAtStr: createCase.CreatedAt.Format("2006-01-02 15:04"),
+		FileUids:     request.FileUids,
+		Childrens:    request.Childrens,
 	}
 
 	result.SetOK(resultData)

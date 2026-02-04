@@ -8,7 +8,6 @@ import (
 
 func (sv *CasesController) Create(c ctx.Context) (responseapi.Result, error) {
 	request := new(create.RequestModel)
-
 	if err := c.BodyParser(request); err != nil {
 		return responseapi.Result{}, err
 	}

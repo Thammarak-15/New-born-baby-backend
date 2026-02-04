@@ -32,5 +32,9 @@ func (repo *MomRepository) CountList(filter models.Mom, search string) (int, err
 		query = query.Where("firstname LIKE ? OR lastname LIKE ? OR national_id LIKE ? OR hn LIKE ?",
 			searchValue, searchValue, searchValue, searchValue)
 	}
-	return int(count), query.Count(&count).Error
+	
+	if err := query.Count(&count).Error; err != nil {
+		return int(count), err
+	}
+	return int(count), nil
 }

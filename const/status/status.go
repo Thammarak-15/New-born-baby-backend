@@ -7,6 +7,9 @@ const (
 	Processing     = "Processing"
 	ProcessingDesc = "รอดำเนินการ"
 
+	Edited     = "Edited"
+	EditedDesc = "แก้ไข"
+
 	Decline     = "Decline"
 	DeclineDesc = "ไม่อนุมัติ"
 )

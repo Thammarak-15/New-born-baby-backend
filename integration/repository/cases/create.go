@@ -5,7 +5,6 @@ import (
 )
 
 func (repo *CasesRepository) Create(model *models.Cases) (*models.Cases, error) {
-
 	if err := repo.DB.Model(&models.Cases{}).Create(&model).Error; err != nil {
 		return nil, err
 	}

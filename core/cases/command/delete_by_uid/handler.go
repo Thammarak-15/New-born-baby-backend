@@ -8,17 +8,18 @@ import (
 func (service *DeleteCaseService) Handler(c ctx.Context, uid string) (responseApi.Result, error) {
 	result := responseApi.Result{}
 
-	getCase, err := service.CasesRepository.GetByUid(uid)
-	if err != nil {
-		result.SetInternalServerError()
-		return result, err
-	}
+	getCase, _ := service.CasesRepository.GetByUid(uid)
 	if getCase == nil {
 		result.SetNotFound("Case")
 		return result, nil
 	}
 
-	if err := service.CasesRepository.DeleteByUid(uid); err != nil {
+	if err := service.CasesRepository.DeleteByUid(getCase.Uid.String()); err != nil {
+		result.SetInternalServerError()
+		return result, err
+	}
+
+	if err := service.ChildrenRepository.DeleteByOtherUid("", getCase.Uid.String(), ""); err != nil {
 		result.SetInternalServerError()
 		return result, err
 	}

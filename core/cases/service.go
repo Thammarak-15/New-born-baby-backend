@@ -22,4 +22,12 @@ func NewCaseService(
 	listService *list.ListCaseService,
 	updateByUidService *update_by_uid.UpdateCaseService,
 	deleteByUidService *delete_by_uid.DeleteCaseService,
-) *CasesService
+) *CasesService {
+	return &CasesService{
+		CreateService:      createService,
+		GetByUidService:    getByUidService,
+		ListService:        listService,
+		UpdateByUidService: updateByUidService,
+		DeleteByUidService: deleteByUidService,
+	}
+}

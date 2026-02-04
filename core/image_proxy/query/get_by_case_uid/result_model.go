@@ -1,29 +1,48 @@
 package getbycaseuid
 
+import "time"
+
 type ResultModel struct {
-	Firstname   string  `json:"firstname"`
-	Lastname    string  `json:"lastname"`
-	Hn          string  `json:"hn"`
-	NationalId  string  `json:"national_id"`
-	MobilePhone string  `json:"mobile_phone"`
-	CreatedAt   string  `json:"created_at"`
-	CreatedBy   string  `json:"created_by"`
-	ApproveBy   string  `json:"approve_by"`
-	UploadAt    string  `json:"upload_at"`
-	Email       string  `json:"email"`
-	Babys       []Baby  `json:"babys"`
-	Images      []Image `json:"images"`
-	Videos      []Video `json:"videos"`
+	CaseUid      string     `json:"case_uid"`
+	MomUid       string     `json:"mom_uid"`
+	Firstname    string     `json:"firstname"`
+	Lastname     string     `json:"lastname"`
+	NationalId   string     `json:"national_id"`
+	Hn           string     `json:"hn"`
+	MobilePhone  string     `json:"mobile_phone"`
+	Email        string     `json:"email"`
+	Status       string     `json:"status"`
+	StatusDesc   string     `json:"status_desc"`
+	CreatedAt    *time.Time `json:"created_at"`
+	CreatedAtStr string     `json:"created_at_str"`
+	CreatedBy    string     `json:"created_by"`
+	ApproveAt    *time.Time `json:"approve_at"`
+	ApproveAtStr string     `json:"approve_at_str"`
+	ApproveBy    string     `json:"approve_by"`
+	Childrens    []Children `json:"childrens"`
+	Images       []File     `json:"images"`
+	Videos       []File     `json:"videos"`
+	Counts       Count      `json:"counts"`
 }
 
-type Image struct {
+type File struct {
+	Uid string `json:"uid`
 	Url string `json:"url"`
 }
 
-type Video struct {
-	Url string `json:"url"`
+type Count struct {
+	Image int `json:"image"`
+	Video int `json:"video"`
 }
 
-type Baby struct {
-	Uid string `json:"uid"`
+type Children struct {
+	Uid       string     `json:"uid"`
+	Firstname string     `json:"firstname"`
+	Lastname  string     `json:"lastname"`
+	Hn        string     `json:"hn"`
+	DOT       *time.Time `json:"dot"`
+	DOTStr    string     `json:"dot_str"`
+	Weight    string     `json:"weight"`
+	Height    string     `json:"height"`
+	Sex       string     `json:"sex"`
 }

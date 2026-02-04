@@ -9,8 +9,6 @@ import (
 type Cases struct {
 	Model
 	MomUid         *uuid.UUID `json:"mom_uid"`
-	DOTBaby        *time.Time `json:"dot_baby"`
-	DOTBabyStr     string     `json:"dot_baby_str"`
 	Status         string     `json:"status"`           // Processing Approve Decline
 	StatusDesc     string     `json:"status_desc"`      // รอดำเนินการ อนุมัติ ไม่อนุมัติ
 	ExpireDateType string     `json:"expire_date_type"` // 3m 6m 1y no_expire

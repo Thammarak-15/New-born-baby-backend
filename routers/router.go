@@ -62,6 +62,7 @@ import (
 	//repository
 	factoryRepository "new-born-baby-backend/integration/repository"
 	casesRepository "new-born-baby-backend/integration/repository/cases"
+	childrenRepository "new-born-baby-backend/integration/repository/children"
 	filesRepository "new-born-baby-backend/integration/repository/files"
 	memberRepository "new-born-baby-backend/integration/repository/member"
 	momRepository "new-born-baby-backend/integration/repository/mom"
@@ -83,6 +84,7 @@ func SetRouter(r *ctx.FiberRouter) {
 	memberRepository := memberRepository.New(db)
 	roleRepository := roleRepository.New(db)
 	verifyOTPRepository := verifyOTPRepository.New(db)
+	childrenRepository := childrenRepository.New(db)
 	factoryRepo := factoryRepository.New(
 		casesRepository,
 		filesRepository,
@@ -90,13 +92,14 @@ func SetRouter(r *ctx.FiberRouter) {
 		memberRepository,
 		roleRepository,
 		verifyOTPRepository,
+		childrenRepository,
 	)
 
 	// core service ---------------------------------------------------------------------------------------------------
 	//image_proxy core
 	saveFileImageProxySv := imageProxySaveFileService.NewSaveFileService(factoryRepo.FilesRepository)
 	getFileImageProxySv := imageProxyGetFileService.NewGetFileService(factoryRepo.FilesRepository)
-	getByCasesUidImageProxySv := imageProxyGetByCasesUidService.NewGetByCaseUidService(factoryRepo.CasesRepository, factoryRepo.FilesRepository, factoryRepo.MomRepository)
+	getByCasesUidImageProxySv := imageProxyGetByCasesUidService.NewGetByCaseUidService(factoryRepo.CasesRepository, factoryRepo.ChildrenRepository, factoryRepo.FilesRepository, factoryRepo.MomRepository, factoryRepo.MemberRepository)
 	imageProxyFactory := imageProxyCore.NewImageProxyService(saveFileImageProxySv, getFileImageProxySv, getByCasesUidImageProxySv)
 
 	// mom core
@@ -114,11 +117,11 @@ func SetRouter(r *ctx.FiberRouter) {
 	)
 
 	// cases core
-	casesCreateSv := casesCreateService.NewCreateCaseService(factoryRepo.CasesRepository, factoryRepo.FilesRepository)
+	casesCreateSv := casesCreateService.NewCreateCaseService(factoryRepo.CasesRepository, factoryRepo.FilesRepository, factoryRepo.ChildrenRepository)
 	casesGetByUidSv := casesGetByUidService.NewGetByUidService(factoryRepo.CasesRepository)
 	casesListSv := casesListService.NewListCaseService(factoryRepo.CasesRepository)
-	casesUpdateByUidSv := casesUpdateByUidService.NewUpdateCaseService(factoryRepo.CasesRepository)
-	casesDeleteSv := casesDeleteService.NewDeleteCaseService(factoryRepo.CasesRepository)
+	casesUpdateByUidSv := casesUpdateByUidService.NewUpdateCaseService(factoryRepo.CasesRepository, factoryRepo.ChildrenRepository)
+	casesDeleteSv := casesDeleteService.NewDeleteCaseService(factoryRepo.CasesRepository, factoryRepo.ChildrenRepository)
 	casesFactory := casesFactoryService.NewCaseService(
 		casesCreateSv,
 		casesGetByUidSv,

@@ -50,5 +50,8 @@ func (repo *ChildrenRepository) CountList(filter models.Children, search string)
 			searchValue, searchValue, searchValue)
 	}
 
-	return int(count), query.Count(&count).Error
+	if err := query.Count(&count).Error; err != nil {
+		return int(count), err
+	}
+	return int(count), nil
 }

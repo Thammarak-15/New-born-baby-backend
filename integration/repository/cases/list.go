@@ -15,18 +15,20 @@ type ListCasesRequestOptions struct {
 }
 
 type ListCasesResponse struct {
-	CasesUid    string     `json:"cases_uid"`
-	MomUid      string     `json:"mom_uid"`
-	Hn          string     `json:"hn"`
-	NationalId  string     `json:"national_id"`
-	Firstname   string     `json:"firstname"`
-	Lastname    string     `json:"lastname"`
-	MobilePhone string     `json:"mobile_phone"`
-	Email       string     `json:"email"`
-	DOTBaby     string     `json:"dot_baby"`
-	Status      string     `json:"status"`
-	StatusDesc  string     `json:"status_desc"`
-	CreatedAt   *time.Time `json:"created_at"`
+	CasesUid       string     `json:"cases_uid"`
+	MomUid         string     `json:"mom_uid"`
+	Hn             string     `json:"hn"`
+	NationalId     string     `json:"national_id"`
+	Firstname      string     `json:"firstname"`
+	Lastname       string     `json:"lastname"`
+	MobilePhone    string     `json:"mobile_phone"`
+	Email          string     `json:"email"`
+	DOTBaby        string     `json:"dot_baby"`
+	ExpireDateType string     `json:"expire_date_type"`
+	ExpireDate     *time.Time `json:"expire_date"`
+	Status         string     `json:"status"`
+	StatusDesc     string     `json:"status_desc"`
+	CreatedAt      *time.Time `json:"created_at"`
 }
 
 func (repo *CasesRepository) List(filter ListCasesRequest, options ListCasesRequestOptions, limit, offset int) ([]ListCasesResponse, error) {
@@ -34,7 +36,7 @@ func (repo *CasesRepository) List(filter ListCasesRequest, options ListCasesRequ
 
 	query := repo.DB.Model(&models.Cases{}).
 		Joins("LEFT JOIN moms ON moms.uid = cases.mom_uid").
-		Joins("LEFT JOIN childrens ON childrens.case_uid = cases.uid").
+		Joins("LEFT JOIN childrens ON childrens.cases_uid = cases.uid").
 		Select(`
 			cases.uid AS cases_uid,
 			moms.uid AS mom_uid,
@@ -45,6 +47,8 @@ func (repo *CasesRepository) List(filter ListCasesRequest, options ListCasesRequ
 			(moms.firstname || ' ' || moms.lastname) AS fullname,
 			moms.mobile_phone AS mobile_phone,
 			moms.email AS email,
+			cases.expire_date_type AS expire_date_type,
+			cases.expire_date AS expire_date,
 			cases.status AS status,
 			cases.status_desc AS status_desc,
 			cases.created_at AS created_at,
@@ -57,9 +61,10 @@ func (repo *CasesRepository) List(filter ListCasesRequest, options ListCasesRequ
 			moms.national_id,
 			moms.firstname,
 			moms.lastname,
-			fullname,
 			moms.mobile_phone,
 			moms.email,
+			cases.expire_date_type,
+			cases.expire_date,
 			cases.status,
 			cases.status_desc,
 			cases.created_at
@@ -99,7 +104,7 @@ func (repo *CasesRepository) CountList(filter ListCasesRequest) (int, error) {
 
 	query := repo.DB.Model(&models.Cases{}).
 		Joins("LEFT JOIN moms ON moms.uid = cases.mom_uid").
-		Joins("LEFT JOIN childrens ON childrens.case_uid = cases.uid").
+		Joins("LEFT JOIN childrens ON childrens.cases_uid = cases.uid").
 		Select(`
 			cases.uid AS cases_uid,
 			moms.uid AS mom_uid,
@@ -122,9 +127,10 @@ func (repo *CasesRepository) CountList(filter ListCasesRequest) (int, error) {
 			moms.national_id,
 			moms.firstname,
 			moms.lastname,
-			fullname,
 			moms.mobile_phone,
 			moms.email,
+			cases.expire_date_type,
+			cases.expire_date,
 			cases.status,
 			cases.status_desc,
 			cases.created_at

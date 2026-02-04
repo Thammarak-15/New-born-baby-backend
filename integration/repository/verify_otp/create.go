@@ -1,12 +1,11 @@
 package verify_otp
 
 import (
-	"context"
-
+	ctx "new-born-baby-backend/framework/fiber"
 	models "new-born-baby-backend/integration/entities_model"
 )
 
-func (repo *VerifyOTPRepository) Create(ctx context.Context, model *models.VerifyOTP) (*string, error) {
+func (repo *VerifyOTPRepository) Create(ctx ctx.Context, model *models.VerifyOTP) (*string, error) {
 	if err := repo.DB.Create(&model).Error; err != nil {
 		return nil, err
 	}

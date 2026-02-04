@@ -8,7 +8,7 @@ import (
 func (service *DeleteCaseService) Handler(c ctx.Context, uid string) (responseApi.Result, error) {
 	result := responseApi.Result{}
 
-	getCase, err := service.CasesRepo.GetByUid(uid)
+	getCase, err := service.CasesRepository.GetByUid(uid)
 	if err != nil {
 		result.SetInternalServerError()
 		return result, err
@@ -18,7 +18,7 @@ func (service *DeleteCaseService) Handler(c ctx.Context, uid string) (responseAp
 		return result, nil
 	}
 
-	if err := service.CasesRepo.DeleteByUid(uid); err != nil {
+	if err := service.CasesRepository.DeleteByUid(uid); err != nil {
 		result.SetInternalServerError()
 		return result, err
 	}

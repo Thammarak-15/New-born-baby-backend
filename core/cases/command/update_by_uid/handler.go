@@ -31,15 +31,16 @@ func (service *UpdateCaseService) Handler(c ctx.Context, uid string, request Req
 		return result, err
 	}
 
-	updateCase, err := service.CasesRepo.GetByUid(uid)
+	UpdateCase, _ := service.CasesRepo.GetByUid(uid)
 
 	resultData := ResultModel{
-		Uid:          updateCase.Uid.String(),
-		PatientUid:   updateCase.MomUid.String(),
-		Status:       updateCase.Status,
-		StatusDesc:   updateCase.StatusDesc,
-		UpdatedAt:    &updateCase.UpdatedAt,
-		UpdatedAtStr: updateCase.UpdatedAt.Format("2006-01-02 15:04"),
+		Uid:          UpdateCase.Uid.String(),
+		MomUid:       UpdateCase.MomUid.String(),
+		DOTBabyStr:   UpdateCase.DOTBaby.Format("2006-01-02"),
+		Status:       UpdateCase.Status,
+		StatusDesc:   UpdateCase.StatusDesc,
+		UpdatedAt:    &UpdateCase.UpdatedAt,
+		UpdatedAtStr: UpdateCase.UpdatedAt.Format("2006-01-02 15:04"),
 	}
 
 	//ส่งอีเมลแจ้งเตือนสถานะเคส

@@ -8,16 +8,16 @@ import (
 func (service *UpdateByUidService) Handler(c ctx.Context, uid string, request RequestModel) (responseApi.Result, error) {
 	result := responseApi.Result{}
 
-	checkPatient, _ := service.MomRepository.GetByUid(uid)
-	if checkPatient == nil {
-		result.SetNotFound("Patient not found")
+	checkMom, _ := service.MomRepository.GetByUid(uid)
+	if checkMom == nil {
+		result.SetNotFound("Mom")
 		return result, nil
 	}
 
-	if request.NationalId != "" && request.NationalId != checkPatient.NationalId {
+	if request.NationalId != "" && request.NationalId != checkMom.NationalId {
 		duplicate, _ := service.MomRepository.GetCheckNationalIdDuplicate(uid, request.NationalId)
 		if duplicate != nil {
-			result.SetRequestAlreadyExist("National ID already exists")
+			result.SetRequestAlreadyExist("National ID")
 			return result, nil
 		}
 	}
@@ -33,20 +33,19 @@ func (service *UpdateByUidService) Handler(c ctx.Context, uid string, request Re
 		return result, err
 	}
 
-	updatedPatient, _ := service.MomRepository.GetByUid(uid)
+	getDetail, _ := service.MomRepository.GetByUid(uid)
 
 	resultData := ResultModel{
-		Hn:           updatedPatient.Hn,
-		NationalId:   updatedPatient.NationalId,
-		Firstname:    updatedPatient.Firstname,
-		Lastname:     updatedPatient.Lastname,
-		MobilePhone:  updatedPatient.MobilePhone,
-		Email:        updatedPatient.Email,
-		CreatedAt:    &updatedPatient.CreatedAt,
-		CreatedAtStr: updatedPatient.CreatedAt.Format("2006-01-02 15:04"),
+		Hn:           getDetail.Hn,
+		NationalId:   getDetail.NationalId,
+		Firstname:    getDetail.Firstname,
+		Lastname:     getDetail.Lastname,
+		MobilePhone:  getDetail.MobilePhone,
+		Email:        getDetail.Email,
+		CreatedAt:    &getDetail.CreatedAt,
+		CreatedAtStr: getDetail.CreatedAt.Format("2006-01-02 15:04"),
 	}
 
 	result.SetOK(resultData)
-
 	return result, nil
 }

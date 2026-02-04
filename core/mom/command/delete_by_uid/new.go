@@ -5,13 +5,13 @@ import (
 )
 
 type DeleteByUidService struct {
-	MomRepository momRepository.MomRepository
+	MomRepository *momRepository.MomRepository
 }
 
 func NewDeleteByUidService(
 	momRepository *momRepository.MomRepository,
 ) *DeleteByUidService {
 	return &DeleteByUidService{
-		MomRepository: *momRepository,
+		MomRepository: momRepository,
 	}
 }

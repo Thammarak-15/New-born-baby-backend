@@ -5,13 +5,13 @@ import (
 )
 
 type CreateService struct {
-	MomRepository momRepository.MomRepository
+	MomRepository *momRepository.MomRepository
 }
 
 func NewCreateService(
 	momRepository *momRepository.MomRepository,
 ) *CreateService {
 	return &CreateService{
-		MomRepository: *momRepository,
+		MomRepository: momRepository,
 	}
 }

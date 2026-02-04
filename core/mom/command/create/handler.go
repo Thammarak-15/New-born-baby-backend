@@ -9,8 +9,8 @@ import (
 func (service *CreateService) Handler(c ctx.Context, request RequestModel) (responseapi.Result, error) {
 	result := responseapi.Result{}
 
-	checkPatient, _ := service.MomRepository.GetByNationalId(request.NationalId)
-	if checkPatient != nil {
+	checkMom, _ := service.MomRepository.GetByNationalId(request.NationalId)
+	if checkMom != nil {
 		result.SetRequestAlreadyExist("National ID")
 		return result, nil
 	}
@@ -29,22 +29,21 @@ func (service *CreateService) Handler(c ctx.Context, request RequestModel) (resp
 		return result, err
 	}
 
-	getPatient, _ := service.MomRepository.GetByNationalId(createData.NationalId)
-
-	if getPatient == nil {
+	getMom, _ := service.MomRepository.GetByNationalId(createData.NationalId)
+	if getMom == nil {
 		result.SetInternalServerError()
 		return result, nil
 	}
 
 	resultData := ResultModel{
-		Hn:           getPatient.Hn,
-		NationalId:   getPatient.NationalId,
-		Firstname:    getPatient.Firstname,
-		Lastname:     getPatient.Lastname,
-		MobilePhone:  getPatient.MobilePhone,
-		Email:        getPatient.Email,
-		CreatedAt:    &getPatient.CreatedAt,
-		CreatedAtStr: getPatient.CreatedAt.Format("2006-01-02 15:04"),
+		Hn:           getMom.Hn,
+		NationalId:   getMom.NationalId,
+		Firstname:    getMom.Firstname,
+		Lastname:     getMom.Lastname,
+		MobilePhone:  getMom.MobilePhone,
+		Email:        getMom.Email,
+		CreatedAt:    &getMom.CreatedAt,
+		CreatedAtStr: getMom.CreatedAt.Format("2006-01-02 15:04"),
 	}
 
 	result.SetOK(resultData)

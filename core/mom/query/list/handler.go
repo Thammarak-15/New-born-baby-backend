@@ -14,27 +14,26 @@ func (service *ListService) Handler(c ctx.Context, request RequestModel, limit, 
 
 	convertPagination := helperPagination.ConvertPagination(limit, page)
 
-	getList, err := service.MomPepo.List(setFilter, request.Search, convertPagination.IntLimit, convertPagination.IntPage)
-	if err != nil {
-		return result, err
-	}
+	getList, _ := service.MomRepository.List(setFilter, request.Search, convertPagination.IntLimit, convertPagination.IntPage)
 
 	resultData := make([]ResultModel, 0)
-	for _, row := range getList {
-		setData := ResultModel{
-			Hn:           row.Hn,
-			NationalId:   row.NationalId,
-			Firstname:    row.Firstname,
-			Lastname:     row.Lastname,
-			MobilePhone:  row.MobilePhone,
-			Email:        row.Email,
-			CreatedAt:    &row.CreatedAt,
-			CreatedAtStr: row.CreatedAt.Format("2006-01-02 15:04"),
+	if len(getList) > 0 {
+		for _, row := range getList {
+			setData := ResultModel{
+				Hn:           row.Hn,
+				NationalId:   row.NationalId,
+				Firstname:    row.Firstname,
+				Lastname:     row.Lastname,
+				MobilePhone:  row.MobilePhone,
+				Email:        row.Email,
+				CreatedAt:    &row.CreatedAt,
+				CreatedAtStr: row.CreatedAt.Format("2006-01-02 15:04"),
+			}
+			resultData = append(resultData, setData)
 		}
-		resultData = append(resultData, setData)
 	}
 
-	count, _ := service.MomPepo.CountList(setFilter, request.Search)
+	count, _ := service.MomRepository.CountList(setFilter, request.Search)
 
 	resultPagination := responseApi.Pagination{
 		TotalCount: count,

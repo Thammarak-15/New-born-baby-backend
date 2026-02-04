@@ -8,12 +8,7 @@ import (
 func (service *GetByUidService) Handler(c ctx.Context, uid string) (responseApi.Result, error) {
 	result := responseApi.Result{}
 
-	getCase, err := service.CasesRepo.GetByUid(uid)
-	if err != nil {
-		result.SetInternalServerError()
-		return result, err
-	}
-
+	getCase, _ := service.CasesRepository.GetByUid(uid)
 	if getCase == nil {
 		result.SetNotFound("Case")
 		return result, nil
@@ -21,7 +16,7 @@ func (service *GetByUidService) Handler(c ctx.Context, uid string) (responseApi.
 
 	resultData := ResultModel{
 		Uid:          getCase.Uid.String(),
-		PatientUid:   getCase.MomUid.String(),
+		MomUid:       getCase.MomUid.String(),
 		DOTBaby:      getCase.DOTBaby,
 		DOTBabyStr:   getCase.DOTBaby.Format("2006-01-02"),
 		Status:       getCase.Status,

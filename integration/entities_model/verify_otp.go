@@ -8,7 +8,7 @@ import (
 
 type VerifyOTP struct {
 	Model
-	MemberUid *uuid.UUID `json:"member_uid"`
+	MomUid    *uuid.UUID `json:"mom_uid"`
 	TypeOTP   string     `json:"type_otp"`
 	OTPHash   string     `json:"otp_hash"`
 	RefCode   string     `json:"ref_code"`

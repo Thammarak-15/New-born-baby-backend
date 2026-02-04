@@ -31,7 +31,6 @@ func (service *CreateCaseService) Handler(c ctx.Context, request RequestModel) (
 		return result, nil
 	}
 
-	// เตรียมข้อมูลสำหรับบันทึกเคส
 	createData := models.Cases{
 		MomUid:     &request.MomUid,
 		DOTBaby:    &dotBaby,

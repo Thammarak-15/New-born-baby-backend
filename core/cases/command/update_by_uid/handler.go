@@ -1,14 +1,16 @@
 package update
 
 import (
+	// "fmt"
 	ctx "new-born-baby-backend/framework/fiber"
+	helpers "new-born-baby-backend/helpers/email"
 	responseApi "new-born-baby-backend/helpers/models/response_api"
 )
 
 func (service *UpdateCaseService) Handler(c ctx.Context, uid string, request RequestModel) (responseApi.Result, error) {
 	result := responseApi.Result{}
 
-	getCase, err := service.CasesRepository.GetByUid(uid)
+	getCase, err := service.CasesRepo.GetByUid(uid)
 	if err != nil {
 		result.SetInternalServerError()
 		return result, err
@@ -18,17 +20,20 @@ func (service *UpdateCaseService) Handler(c ctx.Context, uid string, request Req
 		return result, nil
 	}
 
-	getCase.Status = request.Status
-	getCase.StatusDesc = request.StatusDesc
+	updateData, err := Validate(request)
+	if err != nil {
+		result.SetBadRequest(err.Error(), err.Error())
+		return result, err
+	}
 
-	if err := service.CasesRepository.Update(getCase); err != nil {
+	if err := service.CasesRepo.UpdateByUid(uid, updateData); err != nil {
 		result.SetInternalServerError()
 		return result, err
 	}
 
-	UpdateCase, _ := service.CasesRepository.GetByUid(uid)
+	UpdateCase, _ := service.CasesRepo.GetByUid(uid)
 
-	resultdata := ResultModel{
+	resultData := ResultModel{
 		Uid:          UpdateCase.Uid.String(),
 		MomUid:       UpdateCase.MomUid.String(),
 		DOTBabyStr:   UpdateCase.DOTBaby.Format("2006-01-02"),
@@ -38,6 +43,23 @@ func (service *UpdateCaseService) Handler(c ctx.Context, uid string, request Req
 		UpdatedAtStr: UpdateCase.UpdatedAt.Format("2006-01-02 15:04"),
 	}
 
-	result.SetOK(resultdata)
+	//ส่งอีเมลแจ้งเตือนสถานะเคส
+
+	detailMom, err := service.MomRepo.GetByUid(uid)
+	if err != nil {
+		result.SetInternalServerError()
+		return result, err
+	}
+	notificationEmail := helpers.RequestSendMailTemplateDefualtModel{
+		TemplateType:  "case",
+		Firstname:     detailMom.Firstname,
+		Lastname:      detailMom.Lastname,
+		ReceiverEmail: detailMom.Email,
+		SubjectEmail:  "ขอแสดงความยินดีคุณแม่มือใหม่ยินดีด้วยค่ะ รูปภาพลูกน้อยของคุณแม่จากโรงพยาบาลพญาไท",
+	}
+
+	helpers.SendMailTemplateDefualt(notificationEmail)
+
+	result.SetOK(resultData)
 	return result, nil
 }

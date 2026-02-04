@@ -1,7 +1,9 @@
 package update
 
 import (
+	// "fmt"
 	ctx "new-born-baby-backend/framework/fiber"
+	helpers "new-born-baby-backend/helpers/email"
 	responseApi "new-born-baby-backend/helpers/models/response_api"
 )
 
@@ -18,26 +20,45 @@ func (service *UpdateCaseService) Handler(c ctx.Context, uid string, request Req
 		return result, nil
 	}
 
-	getCase.Status = request.Status
-	getCase.StatusDesc = request.StatusDesc
+	updateData, err := Validate(request)
+	if err != nil {
+		result.SetBadRequest(err.Error(), err.Error())
+		return result, err
+	}
 
-	if err := service.CasesRepo.Update(getCase); err != nil {
+	if err := service.CasesRepo.UpdateByUid(uid, updateData); err != nil {
 		result.SetInternalServerError()
 		return result, err
 	}
 
-	UpdateCase, _ := service.CasesRepo.GetByUid(uid)
+	updateCase, err := service.CasesRepo.GetByUid(uid)
 
-	resultdata := ResultModel{
-		Uid:          UpdateCase.Uid.String(),
-		PatientUid:   UpdateCase.MomUid.String(),
-		DOTBabyStr:   UpdateCase.DOTBaby.Format("2006-01-02"),
-		Status:       UpdateCase.Status,
-		StatusDesc:   UpdateCase.StatusDesc,
-		UpdatedAt:    &UpdateCase.UpdatedAt,
-		UpdatedAtStr: UpdateCase.UpdatedAt.Format("2006-01-02 15:04"),
+	resultData := ResultModel{
+		Uid:          updateCase.Uid.String(),
+		PatientUid:   updateCase.MomUid.String(),
+		Status:       updateCase.Status,
+		StatusDesc:   updateCase.StatusDesc,
+		UpdatedAt:    &updateCase.UpdatedAt,
+		UpdatedAtStr: updateCase.UpdatedAt.Format("2006-01-02 15:04"),
 	}
 
-	result.SetOK(resultdata)
+	//ส่งอีเมลแจ้งเตือนสถานะเคส
+
+	detailMom, err := service.MomRepo.GetByUid(uid)
+	if err != nil {
+		result.SetInternalServerError()
+		return result, err
+	}
+	notificationEmail := helpers.RequestSendMailTemplateDefualtModel{
+		TemplateType:  "case",
+		Firstname:     detailMom.Firstname,
+		Lastname:      detailMom.Lastname,
+		ReceiverEmail: detailMom.Email,
+		SubjectEmail:  "ขอแสดงความยินดีคุณแม่มือใหม่ยินดีด้วยค่ะ รูปภาพลูกน้อยของคุณแม่จากโรงพยาบาลพญาไท",
+	}
+
+	helpers.SendMailTemplateDefualt(notificationEmail)
+
+	result.SetOK(resultData)
 	return result, nil
 }

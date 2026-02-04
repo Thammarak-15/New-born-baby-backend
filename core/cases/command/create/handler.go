@@ -11,14 +11,12 @@ import (
 func (service *CreateCaseService) Handler(c ctx.Context, request RequestModel) (responseapi.Result, error) {
 	result := responseapi.Result{}
 
-	// แปลงวันที่จาก String เป็น time.Time
 	dotBaby, err := time.Parse("2006-01-02", request.DOTBabyStr)
 	if err != nil {
 		result.SetBadRequest("dot_baby_str", "Invalid date format (YYYY-MM-DD)")
 		return result, nil
 	}
 
-	// เตรียมข้อมูลสำหรับบันทึกเคส
 	createData := models.Cases{
 		MomUid:     &request.PatientUid,
 		DOTBaby:    &dotBaby,

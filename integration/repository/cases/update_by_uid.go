@@ -1,13 +1,15 @@
 package cases
 
 import (
-	entitiesmodel "new-born-baby-backend/integration/entities_model"
+	models "new-born-baby-backend/integration/entities_model"
 )
 
-func (repo *CasesRepository) Update(model *entitiesmodel.Cases) error {
+func (repo *CasesRepository) UpdateByUid(uid string, val map[string]interface{}) error {
+	update := repo.DB.Model(&models.Member{})
 
-	if err := repo.DB.Save(model).Error; err != nil {
+	if err := update.Where("uid = ?", uid).Updates(val).Error; err != nil {
 		return err
 	}
+
 	return nil
 }

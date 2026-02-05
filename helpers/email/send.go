@@ -11,6 +11,7 @@ type RequestSendMailTemplateDefualtModel struct {
 
 	Firstname string `json:"firstname"`
 	Lastname  string `json:"lastname"`
+	Link      string `json:"link"`
 
 	SubjectEmail    string `json:"subject_email"`
 	ReceiverEmail   string `json:"receiver_email"`
@@ -20,7 +21,8 @@ type RequestSendMailTemplateDefualtModel struct {
 	DescBoxEmail    string `json:"desc_box_email"`
 	DescFooterEmail string `json:"desc_footer_email"`
 
-	OTP string `json:"otp"`
+	OTP     string `json:"otp"`
+	RefCode string `json:"ref_code"`
 }
 
 func SendMailTemplateDefualt(data RequestSendMailTemplateDefualtModel) {
@@ -39,8 +41,9 @@ func SendMailTemplateDefualt(data RequestSendMailTemplateDefualtModel) {
 		smtpHost := configEnv.GetCfg().Mail.Host
 
 		// TemplateType case
-		contentEmail = strings.ReplaceAll(contentEmail, "{{Firstname}}", data.Firstname)
-		contentEmail = strings.ReplaceAll(contentEmail, "{{Lastname}}", data.Lastname)
+		contentEmail = strings.ReplaceAll(contentEmail, "{{FIRSTNAME}}", data.Firstname)
+		contentEmail = strings.ReplaceAll(contentEmail, "{{LASTNAME}}", data.Lastname)
+		contentEmail = strings.ReplaceAll(contentEmail, "{{LINK}}", data.Link)
 
 		contentEmail = strings.ReplaceAll(contentEmail, "{{TITLE}}", data.TitleEmail)
 		contentEmail = strings.ReplaceAll(contentEmail, "{{HEADER}}", data.HeaderEmail)
@@ -50,6 +53,7 @@ func SendMailTemplateDefualt(data RequestSendMailTemplateDefualtModel) {
 
 		// TemplateType otp
 		contentEmail = strings.ReplaceAll(contentEmail, "{{OTP}}", data.OTP)
+		contentEmail = strings.ReplaceAll(contentEmail, "{{REF_CODE}}", data.RefCode)
 
 		err := SendMailByTemplate(receiverEmails, senderEmail, contentEmail, subjectEmail, "", "", smtpHost)
 		if err != nil {

@@ -9,6 +9,5 @@ func (repo *ChildrenRepository) UpdateByUid(uid string, val map[string]interface
 	if err := update.Where("uid = ?", uid).Updates(val).Error; err != nil {
 		return err
 	}
-
 	return nil
 }

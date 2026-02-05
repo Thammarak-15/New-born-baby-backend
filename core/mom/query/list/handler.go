@@ -20,6 +20,7 @@ func (service *ListService) Handler(c ctx.Context, request RequestModel, limit, 
 	if len(getList) > 0 {
 		for _, row := range getList {
 			setData := ResultModel{
+				Uid:          row.Uid.String(),
 				Hn:           row.Hn,
 				NationalId:   row.NationalId,
 				Firstname:    row.Firstname,

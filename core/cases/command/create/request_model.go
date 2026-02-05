@@ -1,11 +1,18 @@
 package create
 
-import uuid "github.com/satori/go.uuid"
-
 type RequestModel struct {
-	MomUid     uuid.UUID `json:"mom_uid"`
-	DOTBaby    string    `json:"dot_baby"`
-	Status     string    `json:"status"`
-	StatusDesc string    `json:"status_desc"`
-	FileUids   []string  `json:"file_uids"`
+	MomUid    string     `json:"mom_uid"`
+	Childrens []Children `json:"childrens"`
+	FileUids  []string   `json:"file_uids"`
+}
+
+type Children struct {
+	Firstname string `json:"firstname"`
+	Lastname  string `json:"lastname"`
+	Hn        string `json:"hn"`
+	DOT       string `json:"dot"`
+	DOTStr    string `json:"dot_str"`
+	Weight    string `json:"weight"`
+	Height    string `json:"height"`
+	Sex       string `json:"sex"`
 }

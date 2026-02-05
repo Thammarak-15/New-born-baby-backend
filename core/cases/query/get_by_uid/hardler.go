@@ -15,10 +15,10 @@ func (service *GetByUidService) Handler(c ctx.Context, uid string) (responseApi.
 	}
 
 	resultData := ResultModel{
-		Uid:          getCase.Uid.String(),
-		MomUid:       getCase.MomUid.String(),
-		DOTBaby:      getCase.DOTBaby,
-		DOTBabyStr:   getCase.DOTBaby.Format("2006-01-02"),
+		Uid:    getCase.Uid.String(),
+		MomUid: getCase.MomUid.String(),
+		// DOTBaby:      getCase.DOTBaby,
+		// DOTBabyStr:   getCase.DOTBaby.Format("2006-01-02"),
 		Status:       getCase.Status,
 		StatusDesc:   getCase.StatusDesc,
 		CreatedAt:    &getCase.CreatedAt,

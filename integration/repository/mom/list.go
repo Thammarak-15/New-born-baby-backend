@@ -32,5 +32,20 @@ func (repo *MomRepository) CountList(filter models.Mom, search string) (int, err
 		query = query.Where("firstname LIKE ? OR lastname LIKE ? OR national_id LIKE ? OR hn LIKE ?",
 			searchValue, searchValue, searchValue, searchValue)
 	}
-	return int(count), query.Count(&count).Error
+
+	if err := query.Count(&count).Error; err != nil {
+		return int(count), err
+	}
+	return int(count), nil
+}
+
+func (repo *MomRepository) ListUnlimit(uids []string) ([]models.Mom, error) {
+	var result []models.Mom = make([]models.Mom, 0)
+
+	query := repo.DB.Model(&models.Mom{})
+	if err := query.Where("uid IN (?)", uids).Find(&result).Error; err != nil {
+		return nil, err
+	}
+
+	return result, nil
 }

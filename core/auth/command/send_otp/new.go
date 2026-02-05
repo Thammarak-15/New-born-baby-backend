@@ -1,20 +1,24 @@
 package send_otp
 
 import (
-	MomRepository "new-born-baby-backend/integration/repository/mom"
+	casesRepository "new-born-baby-backend/integration/repository/cases"
+	momRepository "new-born-baby-backend/integration/repository/mom"
 	verifyOTPRepository "new-born-baby-backend/integration/repository/verify_otp"
 )
 
 type SendOTPService struct {
-	MomRepository       *MomRepository.MomRepository
+	CasesRepository     *casesRepository.CasesRepository
+	MomRepository       *momRepository.MomRepository
 	VerifyOTPRepository *verifyOTPRepository.VerifyOTPRepository
 }
 
 func NewSendOTPService(
-	memberRepository *MomRepository.MomRepository,
+	casesRepository *casesRepository.CasesRepository,
+	memberRepository *momRepository.MomRepository,
 	verifyOTPRepository *verifyOTPRepository.VerifyOTPRepository,
 ) *SendOTPService {
 	return &SendOTPService{
+		CasesRepository:     casesRepository,
 		MomRepository:       memberRepository,
 		VerifyOTPRepository: verifyOTPRepository,
 	}

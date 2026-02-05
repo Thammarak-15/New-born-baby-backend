@@ -15,6 +15,7 @@ func (service *GetByUidService) Handler(c ctx.Context, uid string) (responseApi.
 	}
 
 	resultData := ResultModel{
+		Uid:          getDetail.Uid.String(),
 		Hn:           getDetail.Hn,
 		NationalId:   getDetail.NationalId,
 		Firstname:    getDetail.Firstname,

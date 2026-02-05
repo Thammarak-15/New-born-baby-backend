@@ -3,7 +3,7 @@ package getbycaseuid
 import "time"
 
 type ResultModel struct {
-	CaseUid      string     `json:"case_uid"`
+	CasesUid     string     `json:"cases_uid"`
 	MomUid       string     `json:"mom_uid"`
 	Firstname    string     `json:"firstname"`
 	Lastname     string     `json:"lastname"`
@@ -26,7 +26,7 @@ type ResultModel struct {
 }
 
 type File struct {
-	Uid string `json:"uid`
+	Uid string `json:"uid"`
 	Url string `json:"url"`
 }
 

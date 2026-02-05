@@ -163,3 +163,14 @@ func (repo *CasesRepository) CountList(filter ListCasesRequest) (int, error) {
 	}
 	return int(count), nil
 }
+
+func (repo *CasesRepository) ListUnlimit(uids []string) ([]models.Cases, error) {
+	var result []models.Cases = make([]models.Cases, 0)
+
+	query := repo.DB.Model(&models.Cases{})
+	if err := query.Where("uid IN (?)", uids).Find(&result).Error; err != nil {
+		return nil, err
+	}
+
+	return result, nil
+}

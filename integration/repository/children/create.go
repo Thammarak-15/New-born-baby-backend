@@ -15,6 +15,5 @@ func (repo *ChildrenRepository) CreateBulk(models []models.Children) error {
 	if err := repo.DB.Create(&models).Error; err != nil {
 		return err
 	}
-
 	return nil
 }

@@ -33,6 +33,7 @@ import (
 	casesCreateService "new-born-baby-backend/core/cases/command/create"
 	casesDeleteService "new-born-baby-backend/core/cases/command/delete_by_uid"
 	casesUpdateByUidService "new-born-baby-backend/core/cases/command/update_by_uid"
+	casesUpdateBulkService "new-born-baby-backend/core/cases/command/update_by_uids"
 	casesGetByUidService "new-born-baby-backend/core/cases/query/get_by_uid"
 	casesListService "new-born-baby-backend/core/cases/query/list"
 
@@ -123,19 +124,21 @@ func SetRouter(r *ctx.FiberRouter) {
 	casesListSv := casesListService.NewListCaseService(factoryRepo.CasesRepository)
 	casesUpdateByUidSv := casesUpdateByUidService.NewUpdateCaseService(factoryRepo.CasesRepository, factoryRepo.ChildrenRepository, factoryRepo.MomRepository)
 	casesDeleteSv := casesDeleteService.NewDeleteCaseService(factoryRepo.CasesRepository, factoryRepo.ChildrenRepository)
+	casesUpdateBulkSv := casesUpdateBulkService.NewUpdateBulkService(factoryRepo.CasesRepository, factoryRepo.ChildrenRepository, factoryRepo.MomRepository)
 	casesFactory := casesFactoryService.NewCaseService(
 		casesCreateSv,
 		casesGetByUidSv,
 		casesListSv,
 		casesUpdateByUidSv,
 		casesDeleteSv,
+		casesUpdateBulkSv,
 	)
 
 	// auth service
 	authLoginSv := authLoginService.NewLoginService(factoryRepo.MemberRepository)
 	authLogoutSv := authLogoutService.NewLogoutService(factoryRepo.MemberRepository)
 	authVerifyOTPSv := authVerifyOTPService.NewVerifyOTPService(factoryRepo.MemberRepository, factoryRepo.VerifyOTPRepository)
-	authSendOTPSv := authSendOTPService.NewSendOTPService(factoryRepo.MomRepository, factoryRepo.VerifyOTPRepository)
+	authSendOTPSv := authSendOTPService.NewSendOTPService(factoryRepo.CasesRepository, factoryRepo.MomRepository, factoryRepo.VerifyOTPRepository)
 	authFactory := authFactoryService.NewAuthService(
 		authLoginSv,
 		authLogoutSv,
@@ -218,12 +221,13 @@ func SetRouter(r *ctx.FiberRouter) {
 	groupCasesApi.Post("/", middleware.AuthMember(), ctx.NewFiberHandler(controllerFactory.CasesController.Create))
 	groupCasesApi.Get("/detail/:uid", ctx.NewFiberHandler(controllerFactory.CasesController.GetByUid))
 	groupCasesApi.Get("/list", ctx.NewFiberHandler(controllerFactory.CasesController.List))
+	groupCasesApi.Put("/multiple", middleware.AuthMember(), ctx.NewFiberHandler(controllerFactory.CasesController.UpdateBulk))
 	groupCasesApi.Put("/:uid", middleware.AuthMember(), ctx.NewFiberHandler(controllerFactory.CasesController.Update))
 	groupCasesApi.Delete("/:uid", ctx.NewFiberHandler(controllerFactory.CasesController.DeleteByUid))
 
 	groupMemberApi := v1.Group("/member", middleware.AuthMember())
 	groupMemberApi.Get("/detail/:uid", ctx.NewFiberHandler(controllerFactory.MemberController.GetByUid))
-	groupMemberApi.Get("/list_member", ctx.NewFiberHandler(controllerFactory.MemberController.List))
+	groupMemberApi.Get("/list", ctx.NewFiberHandler(controllerFactory.MemberController.List))
 	groupMemberApi.Post("/", ctx.NewFiberHandler(controllerFactory.MemberController.Create))
 	groupMemberApi.Put("/:uid", ctx.NewFiberHandler(controllerFactory.MemberController.UpdateByUid))
 	groupMemberApi.Delete("/:uid", ctx.NewFiberHandler(controllerFactory.MemberController.DeleteByUid))
@@ -231,7 +235,7 @@ func SetRouter(r *ctx.FiberRouter) {
 	groupRoleApi := v1.Group("/role", middleware.AuthMember())
 	groupRoleApi.Get("/detail-role-id/:role_id", ctx.NewFiberHandler(controllerFactory.RoleController.GetByRoleId))
 	groupRoleApi.Get("/detail/:uid", ctx.NewFiberHandler(controllerFactory.RoleController.GetByUid))
-	groupRoleApi.Get("/list_roles", ctx.NewFiberHandler(controllerFactory.RoleController.List))
+	groupRoleApi.Get("/list", ctx.NewFiberHandler(controllerFactory.RoleController.List))
 	groupRoleApi.Post("/", ctx.NewFiberHandler(controllerFactory.RoleController.Create))
 	groupRoleApi.Put("/:uid", ctx.NewFiberHandler(controllerFactory.RoleController.UpdateByUid))
 	groupRoleApi.Delete("/:uid", ctx.NewFiberHandler(controllerFactory.RoleController.DeleteByUid))

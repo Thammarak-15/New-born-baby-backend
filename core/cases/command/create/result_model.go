@@ -3,7 +3,7 @@ package create
 import "time"
 
 type ResultModel struct {
-	CaseUid      string     `json:"case_uid"`
+	CasesUid     string     `json:"cases_uid"`
 	MomUid       string     `json:"mom_uid"`
 	Status       string     `json:"status"`
 	StatusDesc   string     `json:"status_desc"`

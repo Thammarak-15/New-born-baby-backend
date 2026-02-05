@@ -106,7 +106,7 @@ func (service *GetByCaseUidService) Handler(c ctx.Context, request RequestModel)
 	}
 
 	resultData := ResultModel{
-		CaseUid:      getCase.Uid.String(),
+		CasesUid:     getCase.Uid.String(),
 		MomUid:       getCase.MomUid.String(),
 		Firstname:    getMom.Firstname,
 		Lastname:     getMom.Lastname,

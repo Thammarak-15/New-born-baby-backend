@@ -45,7 +45,7 @@ func (service *ListCaseService) Handler(c ctx.Context, request RequestModel, lim
 	for _, row := range getList {
 
 		isExpire := false
-		if row.ExpireDateType != "no_expire" && row.ExpireDate.After(time.Now()) {
+		if row.ExpireDateType != "no_expire" && row.ExpireDate.Before(time.Now()) {
 			isExpire = true
 		}
 

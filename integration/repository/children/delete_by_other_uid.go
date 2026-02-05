@@ -12,7 +12,7 @@ func (repo *ChildrenRepository) DeleteByOtherUid(uid, caseUid, momUid string) er
 	}
 
 	if caseUid != "" {
-		delete = delete.Where("case_uid = ?", caseUid)
+		delete = delete.Where("cases_uid = ?", caseUid)
 	}
 
 	if momUid != "" {
@@ -22,6 +22,5 @@ func (repo *ChildrenRepository) DeleteByOtherUid(uid, caseUid, momUid string) er
 	if err := delete.Delete(&models.Children{}).Error; err != nil {
 		return err
 	}
-
 	return nil
 }

@@ -2,17 +2,34 @@ package update
 
 import (
 	// "fmt"
+	countStatus "new-born-baby-backend/const/status"
 	ctx "new-born-baby-backend/framework/fiber"
 	helpers "new-born-baby-backend/helpers/email"
 	responseApi "new-born-baby-backend/helpers/models/response_api"
+	"strings"
+
+	"github.com/golang-jwt/jwt/v4"
+	uuid "github.com/satori/go.uuid"
 )
 
 func (service *UpdateCaseService) Handler(c ctx.Context, uid string, request RequestModel) (responseApi.Result, error) {
+	claimJwt := c.GetJWT()
+	claims := claimJwt.Claims.(jwt.MapClaims)
+	memberUid := claims["uid"].(string)
+
 	result := responseApi.Result{}
+
+	memberUUid, err := uuid.FromString(memberUid)
+	if err != nil {
+		result.SetInternalServerError()
+		return result, err
+	}
+
+	request.ApproveBy = memberUUid.String()
 
 	getCase, _ := service.CasesRepository.GetByUid(uid)
 	if getCase == nil {
-		result.SetNotFound("Case is not found")
+		result.SetNotFound("Case")
 		return result, nil
 	}
 
@@ -22,38 +39,39 @@ func (service *UpdateCaseService) Handler(c ctx.Context, uid string, request Req
 		return result, err
 	}
 
-	if err := service.CasesRepository.UpdateByUid(uid, updateData); err != nil {
+	if err := service.CasesRepository.UpdateByUid(getCase.Uid.String(), updateData); err != nil {
 		result.SetInternalServerError()
 		return result, err
 	}
 
-	UpdateCase, _ := service.CasesRepository.GetByUid(uid)
+	getAfterUpdate, _ := service.CasesRepository.GetByUid(getCase.Uid.String())
 
 	resultData := ResultModel{
-		Uid:          UpdateCase.Uid.String(),
-		MomUid:       UpdateCase.MomUid.String(),
-		Status:       UpdateCase.Status,
-		StatusDesc:   UpdateCase.StatusDesc,
-		UpdatedAt:    &UpdateCase.UpdatedAt,
-		UpdatedAtStr: UpdateCase.UpdatedAt.Format("2006-01-02 15:04"),
+		Uid:          getAfterUpdate.Uid.String(),
+		MomUid:       getAfterUpdate.MomUid.String(),
+		Status:       getAfterUpdate.Status,
+		StatusDesc:   getAfterUpdate.StatusDesc,
+		UpdatedAt:    &getAfterUpdate.UpdatedAt,
+		UpdatedAtStr: getAfterUpdate.UpdatedAt.Format("2006-01-02 15:04"),
 	}
 
 	//ส่งอีเมลแจ้งเตือนสถานะเคส
-
-	detailMom, err := service.MomRepository.GetByUid(uid)
-	if err != nil {
-		result.SetInternalServerError()
-		return result, err
+	if strings.ToLower(request.Status) == strings.ToLower(countStatus.Approve) {
+		getMom, _ := service.MomRepository.GetByUid(getCase.MomUid.String())
+		if getMom == nil {
+			result.SetNotFound("Mom")
+			return result, err
+		}
+		notificationEmail := helpers.RequestSendMailTemplateDefualtModel{
+			TemplateType:  "case",
+			Firstname:     getMom.Firstname,
+			Lastname:      getMom.Lastname,
+			Link:          "/",
+			ReceiverEmail: getMom.Email,
+			SubjectEmail:  "ขอแสดงความยินดีคุณแม่มือใหม่ยินดีด้วยค่ะ รูปภาพลูกน้อยของคุณแม่จากโรงพยาบาลพญาไท",
+		}
+		helpers.SendMailTemplateDefualt(notificationEmail)
 	}
-	notificationEmail := helpers.RequestSendMailTemplateDefualtModel{
-		TemplateType:  "case",
-		Firstname:     detailMom.Firstname,
-		Lastname:      detailMom.Lastname,
-		ReceiverEmail: detailMom.Email,
-		SubjectEmail:  "ขอแสดงความยินดีคุณแม่มือใหม่ยินดีด้วยค่ะ รูปภาพลูกน้อยของคุณแม่จากโรงพยาบาลพญาไท",
-	}
-
-	helpers.SendMailTemplateDefualt(notificationEmail)
 
 	result.SetOK(resultData)
 	return result, nil

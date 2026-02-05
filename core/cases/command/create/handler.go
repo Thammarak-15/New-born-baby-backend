@@ -86,7 +86,7 @@ func (service *CreateCaseService) Handler(c ctx.Context, request RequestModel) (
 	}
 
 	resultData := ResultModel{
-		CaseUid:      createCase.Uid.String(),
+		CasesUid:     createCase.Uid.String(),
 		MomUid:       createCase.MomUid.String(),
 		Status:       createCase.Status,
 		StatusDesc:   createCase.StatusDesc,

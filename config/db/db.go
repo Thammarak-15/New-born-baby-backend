@@ -3,6 +3,7 @@ package db
 import (
 	"fmt"
 	configEnv "new-born-baby-backend/config/env"
+	models "new-born-baby-backend/integration/entities_model"
 
 	"github.com/sirupsen/logrus"
 	"gorm.io/driver/postgres"
@@ -41,7 +42,15 @@ func InitDatabase() error {
 		return err
 	}
 
-	DBConn.AutoMigrate()
+	DBConn.AutoMigrate(
+		&models.Cases{},
+		&models.Children{},
+		&models.Files{},
+		&models.Member{},
+		&models.Mom{},
+		&models.Role{},
+		&models.VerifyOTP{},
+	)
 
 	return nil
 }

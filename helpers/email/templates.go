@@ -31,7 +31,7 @@ func TemplateEmailCase() string {
 							<!-- Content -->
 							<tr>
 								<td style="padding:30px;color:#333333;font-size:15px;line-height:1.7;">
-									<p style="font-weight:bold;">เรียนคุณแม่ {{Firstname}} {{Lastname}}</p>
+									<p style="font-weight:bold;">เรียนคุณแม่ {{FIRSTNAME}} {{LASTNAME}}</p>
 
 									<p>
 										โรงพยาบาลพญาไทขอร่วมแสดงความยินดีกับสมาชิกใหม่ของครอบครัวท่านขณะนี้เจ้าหน้าที่พยาบาลได้ดำเนินการอัปโหลดรูปภาพแรกเกิดของลูกน้อยเข้าสู่ระบบเรียบร้อยแล้ว
@@ -42,7 +42,7 @@ func TemplateEmailCase() string {
 									</p>
 
 									<p style="word-break:break-all;">
-										<a href="https://phyathai.com/baby-gallery/photo/?fbid=1278439980980480&set=pcb.1278440030980475" style="color:#0a7cff;text-decoration:none;font-weight:bold;">
+										<a href="{{LINK}}" style="color:#0a7cff;text-decoration:none;font-weight:bold;">
 											คลิกเพื่อดูรูปภาพลูกน้อย
 										</a>
 									</p>
@@ -141,6 +141,9 @@ func TemplateEmailOTP() string {
 										{{OTP}}
 									</div>
 
+									<p style="color:#F74343;font-size:20px;">
+										Ref Code: <strong>{{REF_CODE}}</strong>
+									</p>
 									<p style="color:#666;font-size:14px;">
 										รหัสนี้มีอายุการใช้งานภายใน <strong>5 นาที</strong>
 									</p>

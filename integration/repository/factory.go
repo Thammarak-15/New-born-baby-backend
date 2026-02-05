@@ -2,6 +2,7 @@ package repository
 
 import (
 	casesRepo "new-born-baby-backend/integration/repository/cases"
+	childrenRepo "new-born-baby-backend/integration/repository/children"
 	filesRepo "new-born-baby-backend/integration/repository/files"
 	memberRepo "new-born-baby-backend/integration/repository/member"
 	momRepo "new-born-baby-backend/integration/repository/mom"
@@ -16,6 +17,7 @@ type Repository struct {
 	MemberRepository    *memberRepo.MemberRepository
 	RoleRepository      *roleRepo.RoleRepository
 	VerifyOTPRepository *verifyOTPRepo.VerifyOTPRepository
+	ChildrenRepository  *childrenRepo.ChildrenRepository
 }
 
 func New(
@@ -25,6 +27,7 @@ func New(
 	memberRepository *memberRepo.MemberRepository,
 	roleRepository *roleRepo.RoleRepository,
 	verifyOTPRepository *verifyOTPRepo.VerifyOTPRepository,
+	childrenRepository *childrenRepo.ChildrenRepository,
 ) *Repository {
 	return &Repository{
 		CasesRepository:     casesRepository,
@@ -33,5 +36,6 @@ func New(
 		MemberRepository:    memberRepository,
 		RoleRepository:      roleRepository,
 		VerifyOTPRepository: verifyOTPRepository,
+		ChildrenRepository:  childrenRepository,
 	}
 }

@@ -12,6 +12,7 @@ type ResultModel struct {
 	MobilePhone  string     `json:"mobile_phone"`
 	Email        string     `json:"email"`
 	DOTBaby      string     `json:"dot_baby"`
+	IsExpire     bool       `json:"is_expire"`
 	Status       string     `json:"status"`
 	StatusDesc   string     `json:"status_desc"`
 	CreatedBy    string     `json:"created_by"`

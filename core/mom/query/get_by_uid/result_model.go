@@ -3,6 +3,7 @@ package get_by_uid
 import "time"
 
 type ResultModel struct {
+	Uid          string     `json:"uid"`
 	Hn           string     `json:"hn"`
 	NationalId   string     `json:"national_id"`
 	Firstname    string     `json:"firstname"`

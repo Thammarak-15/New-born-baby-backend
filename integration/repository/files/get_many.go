@@ -1,13 +1,35 @@
 package files
 
 import (
-	entitiesmodel "new-born-baby-backend/integration/entities_model"
+	models "new-born-baby-backend/integration/entities_model"
 )
 
-func (repo *FilesReposiory) GetManyByCaseUid(uid string) ([]entitiesmodel.Files, error) {
-	var model []entitiesmodel.Files
-	if err := repo.DB.Model(&entitiesmodel.Files{}).Where("cases_uid = ?", uid).Find(&model).Error; err != nil {
+func (repo *FilesReposiory) GetManyByFilter(filter models.Files) ([]models.Files, error) {
+	var model []models.Files
+
+	query := repo.DB.Model(&models.Files{})
+
+	if filter.Type != "" {
+		query = query.Where("type = ?", filter.Type)
+	}
+
+	if err := query.Where("cases_uid = ?", filter.CasesUid).Find(&model).Error; err != nil {
 		return nil, err
 	}
 	return model, nil
+}
+
+func (repo *FilesReposiory) CountManyByFilter(filter models.Files) (int, error) {
+	var count int64
+
+	query := repo.DB.Model(&models.Files{})
+
+	if filter.Type != "" {
+		query = query.Where("type = ?", filter.Type)
+	}
+
+	if err := query.Where("cases_uid = ?", filter.CasesUid).Count(&count).Error; err != nil {
+		return int(count), err
+	}
+	return int(count), nil
 }

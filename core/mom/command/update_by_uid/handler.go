@@ -36,6 +36,7 @@ func (service *UpdateByUidService) Handler(c ctx.Context, uid string, request Re
 	getDetail, _ := service.MomRepository.GetByUid(uid)
 
 	resultData := ResultModel{
+		Uid:          getDetail.Uid.String(),
 		Hn:           getDetail.Hn,
 		NationalId:   getDetail.NationalId,
 		Firstname:    getDetail.Firstname,

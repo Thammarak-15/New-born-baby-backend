@@ -36,6 +36,7 @@ func (service *CreateService) Handler(c ctx.Context, request RequestModel) (resp
 	}
 
 	resultData := ResultModel{
+		Uid:          getMom.Uid.String(),
 		Hn:           getMom.Hn,
 		NationalId:   getMom.NationalId,
 		Firstname:    getMom.Firstname,

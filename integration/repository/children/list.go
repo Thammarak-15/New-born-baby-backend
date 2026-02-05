@@ -27,7 +27,6 @@ func (repo *ChildrenRepository) List(filter models.Children, search string, limi
 	if err := query.Order("created_at DESC").Offset(offset).Limit(limit).Find(&result).Error; err != nil {
 		return nil, err
 	}
-
 	return result, nil
 }
 
@@ -50,5 +49,8 @@ func (repo *ChildrenRepository) CountList(filter models.Children, search string)
 			searchValue, searchValue, searchValue)
 	}
 
-	return int(count), query.Count(&count).Error
+	if err := query.Count(&count).Error; err != nil {
+		return int(count), err
+	}
+	return int(count), nil
 }

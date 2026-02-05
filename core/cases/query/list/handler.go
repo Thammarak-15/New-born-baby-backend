@@ -5,6 +5,7 @@ import (
 	responseApi "new-born-baby-backend/helpers/models/response_api"
 	helperPagination "new-born-baby-backend/helpers/pagination"
 	casesRepo "new-born-baby-backend/integration/repository/cases"
+	"time"
 )
 
 func (service *ListCaseService) Handler(c ctx.Context, request RequestModel, limit, page string) (responseApi.Result, error) {
@@ -42,6 +43,12 @@ func (service *ListCaseService) Handler(c ctx.Context, request RequestModel, lim
 
 	resultData := make([]ResultModel, 0)
 	for _, row := range getList {
+
+		isExpire := false
+		if row.ExpireDateType != "no_expire" && row.ExpireDate.Before(time.Now()) {
+			isExpire = true
+		}
+
 		setData := ResultModel{
 			CasesUid:     row.CasesUid,
 			MomUid:       row.MomUid,
@@ -52,6 +59,7 @@ func (service *ListCaseService) Handler(c ctx.Context, request RequestModel, lim
 			MobilePhone:  row.MobilePhone,
 			Email:        row.Email,
 			DOTBaby:      row.DOTBaby,
+			IsExpire:     isExpire,
 			Status:       row.Status,
 			StatusDesc:   row.StatusDesc,
 			CreatedAt:    row.CreatedAt,

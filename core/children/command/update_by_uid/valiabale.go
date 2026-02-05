@@ -1,0 +1,37 @@
+package update_by_uid
+
+func Validate(request RequestModel) (map[string]interface{}, error) {
+	setData := map[string]interface{}{}
+
+	// --- 1. ข้อมูลระบุตัวตน (Identity) ---
+	if request.CasesUid != nil {
+		setData["cases_uid"] = request.CasesUid
+	}
+
+	if request.MomUid != nil {
+		setData["mom_uid"] = request.MomUid
+	}
+
+	// --- 2. ข้อมูลส่วนตัว (Personal Info) ---
+	if request.Firstname != "" {
+		setData["firstname"] = request.Firstname
+	}
+
+	if request.Lastname != "" {
+		setData["lastname"] = request.Lastname
+	}
+
+	// --- 3. ข้อมูลการติดต่อ (Contact) ---
+	if request.Hn != "" {
+		setData["hn"] = request.Hn
+	}
+
+	if request.DOT != nil {
+		setData["dot"] = request.DOT
+	}
+
+	// หมายเหตุ: CreatedAt มักจะไม่ให้แก้ไขผ่านหน้า Update
+	// เพื่อความปลอดภัยของประวัติข้อมูล (Data Audit)
+
+	return setData, nil
+}

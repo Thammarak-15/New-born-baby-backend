@@ -9,6 +9,6 @@ type ResultModel struct {
 	Lastname     string     `json:"lastname"`
 	MobilePhone  string     `json:"mobile_phone"`
 	Email        string     `json:"email"`
-	CreatedAt    *time.Time `json:"created_at,omitempty"`
-	CreatedAtStr string     `json:"created_at_str,omitempty"`
+	UpdatedAt    *time.Time `json:"updated_at,omitempty"`
+	UpdatedAtStr string     `json:"updated_at_str,omitempty"`
 }

@@ -1,0 +1,30 @@
+package get_by_uid
+
+import (
+	ctx "new-born-baby-backend/framework/fiber"
+	responseApi "new-born-baby-backend/helpers/models/response_api"
+)
+
+func (service *GetByUidService) Handler(c ctx.Context, uid string) (responseApi.Result, error) {
+	result := responseApi.Result{}
+
+	getDetail, _ := service.ChilderRepository.GetByUid(uid)
+	if getDetail == nil {
+		result.SetNotFound("Not Found UID")
+		return result, nil
+	}
+
+	resultData := ResultModel{
+		Firstname: getDetail.Firstname,
+		Lastname:  getDetail.Lastname,
+		Hn:        getDetail.Hn,
+		DOTStr:    getDetail.DOTStr,
+		Weight:    getDetail.Weight,
+		Height:    getDetail.Height,
+		Sex:       getDetail.Sex,
+	}
+
+	result.SetOK(resultData)
+
+	return result, nil
+}

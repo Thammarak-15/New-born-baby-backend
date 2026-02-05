@@ -4,6 +4,10 @@ import (
 	db "new-born-baby-backend/config/db"
 	ctx "new-born-baby-backend/framework/fiber"
 
+	// script
+	filesScriptController "new-born-baby-backend/controller/script/files"
+	momScriptController "new-born-baby-backend/controller/script/mom"
+
 	//controller
 	controllerFactory "new-born-baby-backend/controller"
 	authController "new-born-baby-backend/controller/auth"
@@ -239,4 +243,8 @@ func SetRouter(r *ctx.FiberRouter) {
 	groupRoleApi.Post("/", ctx.NewFiberHandler(controllerFactory.RoleController.Create))
 	groupRoleApi.Put("/:uid", ctx.NewFiberHandler(controllerFactory.RoleController.UpdateByUid))
 	groupRoleApi.Delete("/:uid", ctx.NewFiberHandler(controllerFactory.RoleController.DeleteByUid))
+
+	groupScriptApi := v1.Group("/script")
+	groupScriptApi.Get("/load-mom", ctx.NewFiberHandler(momScriptController.LoadMom))
+	groupScriptApi.Get("/delete-file-temp", ctx.NewFiberHandler(filesScriptController.DeleteFileTemp))
 }

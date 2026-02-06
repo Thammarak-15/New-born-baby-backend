@@ -8,7 +8,7 @@ type GetByUidService struct {
 	ChilderRepository *ChilderRepository.ChildrenRepository
 }
 
-func NewUpdateByUidService(
+func NewGetByUidService(
 	ChilderRepository *ChilderRepository.ChildrenRepository,
 ) *GetByUidService {
 	return &GetByUidService{

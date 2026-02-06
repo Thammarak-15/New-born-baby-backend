@@ -8,13 +8,13 @@ import (
 
 type CreateCaseService struct {
 	CasesRepository    *casesRepository.CasesRepository
-	FilesRepository    *filesRepository.FilesReposiory
+	FilesRepository    *filesRepository.FilesRepository
 	ChildrenRepository *childrenRepository.ChildrenRepository
 }
 
 func NewCreateCaseService(
 	casesRepository *casesRepository.CasesRepository,
-	filesRepository *filesRepository.FilesReposiory,
+	filesRepository *filesRepository.FilesRepository,
 	childrenRepository *childrenRepository.ChildrenRepository,
 ) *CreateCaseService {
 	return &CreateCaseService{

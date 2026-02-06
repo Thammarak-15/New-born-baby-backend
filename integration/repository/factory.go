@@ -12,7 +12,7 @@ import (
 
 type Repository struct {
 	CasesRepository     *casesRepo.CasesRepository
-	FilesRepository     *filesRepo.FilesReposiory
+	FilesRepository     *filesRepo.FilesRepository
 	MomRepository       *momRepo.MomRepository
 	MemberRepository    *memberRepo.MemberRepository
 	RoleRepository      *roleRepo.RoleRepository
@@ -22,7 +22,7 @@ type Repository struct {
 
 func New(
 	casesRepository *casesRepo.CasesRepository,
-	filesRepository *filesRepo.FilesReposiory,
+	filesRepository *filesRepo.FilesRepository,
 	momRepository *momRepo.MomRepository,
 	memberRepository *memberRepo.MemberRepository,
 	roleRepository *roleRepo.RoleRepository,

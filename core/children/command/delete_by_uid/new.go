@@ -8,7 +8,7 @@ type DeleteByUidService struct {
 	ChilderRepository *ChilderRepository.ChildrenRepository
 }
 
-func NewUpdateByUidService(
+func NewDeleteByUidService(
 	ChilderRepository *ChilderRepository.ChildrenRepository,
 ) *DeleteByUidService {
 	return &DeleteByUidService{

@@ -6,7 +6,7 @@ type RequestModel struct {
 	Firstname string `json:"firstname"`
 	Lastname  string `json:"lastname"`
 	Hn        string `json:"hn"`
-	DOTStr    string `json:"dot_str"`
+	DOT       string `json:"dot"`
 	Weight    string `json:"weight"`
 	Height    string `json:"height"`
 	Sex       string `json:"sex"`

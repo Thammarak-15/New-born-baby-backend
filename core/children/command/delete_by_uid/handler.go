@@ -14,7 +14,7 @@ func (service *DeleteByUidService) Handler(c ctx.Context, uid string) (responseA
 		return result, nil
 	}
 
-	if err := service.ChilderRepository.DeleteByUid(uid); err != nil {
+	if err := service.ChilderRepository.DeleteByOtherUid(uid, "", ""); err != nil {
 		result.SetInternalServerError()
 		return result, err
 	}

@@ -55,7 +55,6 @@ func (service *UpdateCaseService) Handler(c ctx.Context, uid string, request Req
 		UpdatedAtStr: getAfterUpdate.UpdatedAt.Format("2006-01-02 15:04"),
 	}
 
-	//ส่งอีเมลแจ้งเตือนสถานะเคส
 	if strings.ToLower(request.Status) == strings.ToLower(countStatus.Approve) {
 		getMom, _ := service.MomRepository.GetByUid(getCase.MomUid.String())
 		if getMom == nil {

@@ -5,11 +5,11 @@ import (
 )
 
 type SaveFileService struct {
-	FilesRepository *filesRepo.FilesReposiory
+	FilesRepository *filesRepo.FilesRepository
 }
 
 func NewSaveFileService(
-	filesRepository *filesRepo.FilesReposiory,
+	filesRepository *filesRepo.FilesRepository,
 ) *SaveFileService {
 	return &SaveFileService{
 		FilesRepository: filesRepository,

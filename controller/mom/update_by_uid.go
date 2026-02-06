@@ -8,7 +8,6 @@ import (
 
 func (sv *MomController) Update(c ctx.Context) (responseapi.Result, error) {
 	uid := c.Params("uid")
-
 	request := new(service.RequestModel)
 	if err := c.BodyParser(request); err != nil {
 		return responseapi.Result{}, err

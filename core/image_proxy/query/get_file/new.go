@@ -5,11 +5,11 @@ import (
 )
 
 type GetFileService struct {
-	FilesRepository *filesRepo.FilesReposiory
+	FilesRepository *filesRepo.FilesRepository
 }
 
 func NewGetFileService(
-	filesRepository *filesRepo.FilesReposiory,
+	filesRepository *filesRepo.FilesRepository,
 ) *GetFileService {
 	return &GetFileService{
 		FilesRepository: filesRepository,

@@ -11,7 +11,7 @@ import (
 type GetByCaseUidService struct {
 	CasesRepository    *casesRepository.CasesRepository
 	ChildrenRepository *childrenRepository.ChildrenRepository
-	FilesRepository    *filesRepository.FilesReposiory
+	FilesRepository    *filesRepository.FilesRepository
 	MomRepository      *momRepository.MomRepository
 	MemberRepository   *memberRepository.MemberRepository
 }
@@ -19,7 +19,7 @@ type GetByCaseUidService struct {
 func NewGetByCaseUidService(
 	casesRepository *casesRepository.CasesRepository,
 	childrenRepository *childrenRepository.ChildrenRepository,
-	filesRepository *filesRepository.FilesReposiory,
+	filesRepository *filesRepository.FilesRepository,
 	momRepository *momRepository.MomRepository,
 	memberRepository *memberRepository.MemberRepository,
 ) *GetByCaseUidService {

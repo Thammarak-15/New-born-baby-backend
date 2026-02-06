@@ -5,6 +5,7 @@ import (
 	deleteByUidService "new-born-baby-backend/core/children/command/delete_by_uid"
 	updateByUidService "new-born-baby-backend/core/children/command/update_by_uid"
 	getByUidService "new-born-baby-backend/core/children/query/get_by_uid"
+	list "new-born-baby-backend/core/children/query/list"
 )
 
 type ChildrenService struct {
@@ -12,6 +13,7 @@ type ChildrenService struct {
 	UpdateByUidService *updateByUidService.UpdateByUidService
 	DeleteByUidService *deleteByUidService.DeleteByUidService
 	GetByUidService    *getByUidService.GetByUidService
+	ListService        *list.ListService
 }
 
 func NewChildrenService(
@@ -19,6 +21,7 @@ func NewChildrenService(
 	updateByUidService *updateByUidService.UpdateByUidService,
 	deleteByUidService *deleteByUidService.DeleteByUidService,
 	getByUidService *getByUidService.GetByUidService,
+	listService *list.ListService,
 
 ) *ChildrenService {
 	return &ChildrenService{
@@ -26,6 +29,7 @@ func NewChildrenService(
 		UpdateByUidService: updateByUidService,
 		DeleteByUidService: deleteByUidService,
 		GetByUidService:    getByUidService,
+		ListService:        listService,
 	}
 
 }

@@ -23,7 +23,7 @@ func (sv *SaveFileService) Handler(c ctx.Context, request RequestModel) (respons
 	reqSaveFile.File = request.File
 	// reqSaveFile.AccountId = getAccount.Result[0].AccountId
 	reqSaveFile.BizId = configEnv.GetCfg().BizId
-	reqSaveFile.FolderPath = "news-image"
+	reqSaveFile.FolderPath = "baby"
 	// reqSaveFile.UrlDownloads = "N"
 	reqSaveFile.NotCheckStorage = "Y"
 	reqSaveFile.OneIdUserId = getUser.OneId

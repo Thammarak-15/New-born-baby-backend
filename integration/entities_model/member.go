@@ -11,4 +11,5 @@ type Member struct {
 	RoleId    string `json:"role_id"` // เลข 1, 2, 3
 	IsActive  bool   `json:"is_active"`
 	IsOneId   bool   `json:"is_one_id"`
+	OneId     string `json:"one_id"`
 }

@@ -103,7 +103,7 @@ func SetRouter(r *ctx.FiberRouter) {
 
 	// core service ---------------------------------------------------------------------------------------------------
 	//image_proxy core
-	saveFileImageProxySv := imageProxySaveFileService.NewSaveFileService(factoryRepo.FilesRepository)
+	saveFileImageProxySv := imageProxySaveFileService.NewSaveFileService(factoryRepo.FilesRepository, factoryRepo.MemberRepository)
 	getFileImageProxySv := imageProxyGetFileService.NewGetFileService(factoryRepo.FilesRepository)
 	getByCasesUidImageProxySv := imageProxyGetByCasesUidService.NewGetByCaseUidService(factoryRepo.CasesRepository, factoryRepo.ChildrenRepository, factoryRepo.FilesRepository, factoryRepo.MomRepository, factoryRepo.MemberRepository)
 	imageProxyFactory := imageProxyCore.NewImageProxyService(saveFileImageProxySv, getFileImageProxySv, getByCasesUidImageProxySv)

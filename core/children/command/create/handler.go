@@ -6,23 +6,39 @@ import (
 	models "new-born-baby-backend/integration/entities_model"
 	"strconv"
 	"time"
+
+	uuid "github.com/satori/go.uuid"
 )
 
 func (service *CreateService) Handler(c ctx.Context, request RequestModel) (responseApi.Result, error) {
 	result := responseApi.Result{}
 
-	checkHn, err := service.ChilderRepository.GetByHn(request.Hn)
-	if checkHn != nil {
-		result.SetRequestAlreadyExist("Hn")
-		return result, err
+	parsedMomUid, err := uuid.FromString(request.MomUid)
+	if err != nil {
+		result.SetBadRequest("mom_uid", "Invalid UID format")
+		return result, nil
 	}
-
 	checkMom, err := service.MomRepository.GetByUid(request.MomUid)
 	if err != nil || checkMom == nil {
 		result.SetNotFound("Not Fround mom_uid")
 		return result, err
 	}
 
+	checkHn, err := service.ChilderRepository.GetByHn(request.Hn)
+	if err != nil && err.Error() != "record not found" {
+		result.SetInternalServerError()
+		return result, err
+	}
+	if checkHn != nil {
+		result.SetBadRequest("hn", "HN have Already")
+		return result, nil
+	}
+
+	parsedCasesUid, err := uuid.FromString(request.CasesUid)
+	if err != nil {
+		result.SetBadRequest("cases_uid", "รูปแบบ Case UID ไม่ถูกต้อง")
+		return result, nil
+	}
 	checkCase, err := service.CasesRepository.GetByUid(request.CasesUid)
 	if err != nil || checkCase == nil {
 		result.SetNotFound("Not Fround case_uid")
@@ -35,8 +51,8 @@ func (service *CreateService) Handler(c ctx.Context, request RequestModel) (resp
 	dotTime, err := time.Parse("2006-01-02 15:04", request.DOT)
 
 	createData := models.Children{
-		CasesUid:  &checkCase.Uid,
-		MomUid:    &checkMom.Uid,
+		CasesUid:  &parsedCasesUid,
+		MomUid:    &parsedMomUid,
 		Firstname: request.Firstname,
 		Lastname:  request.Lastname,
 		Hn:        request.Hn,
@@ -47,14 +63,16 @@ func (service *CreateService) Handler(c ctx.Context, request RequestModel) (resp
 		Sex:       request.Sex,
 	}
 
+	// 6. บันทึกลง Database
 	if err := service.ChilderRepository.Create(&createData); err != nil {
 		result.SetInternalServerError()
 		return result, err
 	}
 
-	getChildren, _ := service.ChilderRepository.GetByUid(createData.Uid.String())
-	if getChildren == nil {
-		result.SetNotFound("Children")
+	// 7. ดึงข้อมูลกลับมาเพื่อทำ Response
+	getChildren, err := service.ChilderRepository.GetByUid(createData.Uid.String())
+	if err != nil || getChildren == nil {
+		result.SetInternalServerError()
 		return result, err
 	}
 

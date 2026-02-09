@@ -9,7 +9,7 @@ func (service *DeleteByUidService) Handler(c ctx.Context, uid string) (responseA
 	result := responseApi.Result{}
 	getMom, _ := service.MomRepository.GetByUid(uid)
 	if getMom == nil {
-		result.SetNotFound("Mom")
+		result.SetNotFound("Uid mom id not found")
 		return result, nil
 	}
 

@@ -10,7 +10,7 @@ func (service *UpdateByUidService) Handler(c ctx.Context, uid string, request Re
 
 	checkMom, _ := service.MomRepository.GetByUid(uid)
 	if checkMom == nil {
-		result.SetNotFound("Mom")
+		result.SetNotFound("Uid mom is not found")
 		return result, nil
 	}
 

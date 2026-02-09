@@ -1,13 +1,13 @@
 package files
 
 import (
-	entitiesmodel "new-born-baby-backend/integration/entities_model"
+	models "new-born-baby-backend/integration/entities_model"
 )
 
-func (repo *FilesRepository) GetByUid(uid string) (*entitiesmodel.Files, error) {
-	var model entitiesmodel.Files
-	if err := repo.DB.Model(&entitiesmodel.Files{}).Where("uid = ?", uid).First(&model).Error; err != nil {
+func (repo *FilesRepository) GetByUid(uid string) (*models.Files, error) {
+	result := &models.Files{}
+	if err := repo.DB.Model(&models.Files{}).Where("uid = ?", uid).First(&result).Error; err != nil {
 		return nil, err
 	}
-	return &model, nil
+	return result, nil
 }

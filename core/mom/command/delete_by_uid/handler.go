@@ -10,7 +10,6 @@ func (service *DeleteByUidService) Handler(c ctx.Context, uid string) (responseA
 	getMom, _ := service.MomRepository.GetByUid(uid)
 	if getMom == nil {
 		result.SetNotFound("Mom")
-
 		return result, nil
 	}
 
@@ -18,6 +17,7 @@ func (service *DeleteByUidService) Handler(c ctx.Context, uid string) (responseA
 		result.SetInternalServerError()
 		return result, err
 	}
+
 	result.SetOK(nil)
 	return result, nil
 }

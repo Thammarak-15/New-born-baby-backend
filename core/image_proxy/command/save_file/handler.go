@@ -2,17 +2,16 @@ package savefile
 
 import (
 	"fmt"
-	entitiesmodel "new-born-baby-backend/integration/entities_model"
-
 	saveFileOnebox "new-born-baby-backend/application/onebox/upload_business"
 	configEnv "new-born-baby-backend/config/env"
 	ctx "new-born-baby-backend/framework/fiber"
 	helperFile "new-born-baby-backend/helpers/file"
-	responseapi "new-born-baby-backend/helpers/models/response_api"
+	responseApi "new-born-baby-backend/helpers/models/response_api"
+	models "new-born-baby-backend/integration/entities_model"
 )
 
-func (sv *SaveFileService) Handler(c ctx.Context, request RequestModel) (responseapi.Result, error) {
-	result := responseapi.Result{}
+func (sv *SaveFileService) Handler(c ctx.Context, request RequestModel) (responseApi.Result, error) {
+	result := responseApi.Result{}
 	getUser, err := sv.MemberRepository.GetByUsername(configEnv.GetCfg().OneId.Username)
 	if err != nil {
 		result.SetInternalServerError()
@@ -50,7 +49,7 @@ func (sv *SaveFileService) Handler(c ctx.Context, request RequestModel) (respons
 	typeFile, mime, err := helperFile.CheckFileType(request.File)
 	_ = mime
 
-	newsImage := entitiesmodel.Files{
+	newsImage := models.Files{
 		FileId: fileId,
 		Type:   typeFile,
 		IsTemp: true,
@@ -63,7 +62,7 @@ func (sv *SaveFileService) Handler(c ctx.Context, request RequestModel) (respons
 	// Generate Proxy URL
 	imageURL := fmt.Sprintf("%s/backend/api/v1/image-proxy/%s", configEnv.GetCfg().ServerConfig.Host, createImage.Uid)
 
-	if err := sv.FilesRepository.Update(createImage.Uid.String(), map[string]interface{}{"image_url": imageURL}); err != nil {
+	if err := sv.FilesRepository.UpdatByUid(createImage.Uid.String(), map[string]interface{}{"image_url": imageURL}); err != nil {
 		result.SetInternalServerError()
 		return result, err
 	}

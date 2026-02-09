@@ -9,7 +9,7 @@ import (
 	ctx "new-born-baby-backend/framework/fiber"
 	responseApi "new-born-baby-backend/helpers/models/response_api"
 	helperPassword "new-born-baby-backend/helpers/password"
-	entitiesmodel "new-born-baby-backend/integration/entities_model"
+	models "new-born-baby-backend/integration/entities_model"
 	jwtAuth "new-born-baby-backend/middleware/jwt"
 	"strings"
 	"time"
@@ -45,7 +45,7 @@ func (service *LoginService) Handler(c ctx.Context, request RequestModel) (respo
 			return result, err
 		}
 
-		memberModel := entitiesmodel.Member{}
+		memberModel := models.Member{}
 		memberModel.IsActive = true
 		memberModel.IsOneId = true
 		memberModel.Firstname = getProfile.FirstNameTh

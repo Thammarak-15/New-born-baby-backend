@@ -5,7 +5,7 @@ import (
 )
 
 type ResultModel struct {
-	Uid            string     `json:"uid"`              // ID ของเคส
+	CasesUid       string     `json:"cases_uid"`
 	MomUid         string     `json:"mom_uid"`          // ID ของแม่
 	Status         string     `json:"status"`           // สถานะล่าสุด
 	StatusDesc     string     `json:"status_desc"`      // คำอธิบายสถานะล่าสุด
@@ -14,9 +14,7 @@ type ResultModel struct {
 	ExpireDateStr  string     `json:"expire_date_str"`
 	Remark         string     `json:"remark"`
 	ApproveAt      *time.Time `json:"approve_at"`
-	ApproveStr     string     `json:"approve_str"`
-	ApproveBy      string     `json:"approve_by"`
-	CreatedBy      string     `json:"created_by"`
+	ApproveAtStr   string     `json:"approve_at_str"`
 	UpdatedAt      *time.Time `json:"updated_at"`     // เวลาที่แก้ไข
 	UpdatedAtStr   string     `json:"updated_at_str"` // เวลาที่แก้ไขแบบข้อความ
 

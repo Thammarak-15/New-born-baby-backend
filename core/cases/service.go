@@ -6,24 +6,24 @@ import (
 	updateByUidService "new-born-baby-backend/core/cases/command/update_by_uid"
 	updateBulkService "new-born-baby-backend/core/cases/command/update_by_uids"
 	getByUidService "new-born-baby-backend/core/cases/query/get_by_uid"
-	list "new-born-baby-backend/core/cases/query/list"
+	listService "new-born-baby-backend/core/cases/query/list"
 )
 
 type CasesService struct {
-	CreateService      *createService.CreateCaseService
+	CreateService      *createService.CreateService
 	GetByUidService    *getByUidService.GetByUidService
-	ListService        *list.ListCaseService
-	UpdateByUidService *updateByUidService.UpdateCaseService
-	DeleteByUidService *deleteByUidService.DeleteCaseService
+	ListService        *listService.ListCaseService
+	UpdateByUidService *updateByUidService.UpdateByUidService
+	DeleteByUidService *deleteByUidService.DeleteByUidService
 	UpdateBulkService  *updateBulkService.UpdateBulkService
 }
 
 func NewCaseService(
-	createService *createService.CreateCaseService,
+	createService *createService.CreateService,
 	getByUidService *getByUidService.GetByUidService,
-	listService *list.ListCaseService,
-	updateByUidService *updateByUidService.UpdateCaseService,
-	deleteByUidService *deleteByUidService.DeleteCaseService,
+	listService *listService.ListCaseService,
+	updateByUidService *updateByUidService.UpdateByUidService,
+	deleteByUidService *deleteByUidService.DeleteByUidService,
 	updateBulkService *updateBulkService.UpdateBulkService,
 ) *CasesService {
 	return &CasesService{

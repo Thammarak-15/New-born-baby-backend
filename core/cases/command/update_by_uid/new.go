@@ -6,18 +6,18 @@ import (
 	momRepository "new-born-baby-backend/integration/repository/mom"
 )
 
-type UpdateCaseService struct {
+type UpdateByUidService struct {
 	CasesRepository    *casesRepository.CasesRepository
 	ChildrenRepository *childrenRepository.ChildrenRepository
 	MomRepository      *momRepository.MomRepository
 }
 
-func NewUpdateCaseService(
+func NewUpdateByUidService(
 	casesRepository *casesRepository.CasesRepository,
 	childrenRepository *childrenRepository.ChildrenRepository,
 	momRepository *momRepository.MomRepository,
-) *UpdateCaseService {
-	return &UpdateCaseService{
+) *UpdateByUidService {
+	return &UpdateByUidService{
 		CasesRepository:    casesRepository,
 		ChildrenRepository: childrenRepository,
 		MomRepository:      momRepository,

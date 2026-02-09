@@ -4,15 +4,9 @@ import (
 	"fmt"
 	ctx "new-born-baby-backend/framework/fiber"
 	responseApi "new-born-baby-backend/helpers/models/response_api"
-	// "github.com/golang-jwt/jwt/v4"
 )
 
 func (service *GetByUidService) Handler(c ctx.Context, uid string) (responseApi.Result, error) {
-	// claimJwt := c.GetJWT()
-	// claims := claimJwt.Claims.(jwt.MapClaims)
-	// roleId := claims["role_id"].(string)
-	// _ = roleId
-
 	result := responseApi.Result{}
 
 	getMember, _ := service.MemberRepository.GetByUid(uid)

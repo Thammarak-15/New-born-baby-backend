@@ -36,10 +36,7 @@ func (service *ListCaseService) Handler(c ctx.Context, request RequestModel, lim
 		OrderColumn: orderColumn,
 	}
 	convertPagination := helperPagination.ConvertPagination(limit, page)
-	getList, err := service.CasesRepository.List(setFilter, setOption, convertPagination.IntLimit, convertPagination.IntPage)
-	if err != nil {
-		return result, err
-	}
+	getList, _ := service.CasesRepository.List(setFilter, setOption, convertPagination.IntLimit, convertPagination.IntPage)
 
 	resultData := make([]ResultModel, 0)
 	for _, row := range getList {

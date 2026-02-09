@@ -4,9 +4,45 @@ import "time"
 
 type ResultModel struct {
 	CasesUid     string     `json:"cases_uid"`
-	MomUid       string     `json:"mom_uid"`        // ID ของคุณแม่ (เจ้าของเคส)
-	Status       string     `json:"status"`         // รหัสสถานะ (เช่น "ACT")
-	StatusDesc   string     `json:"status_desc"`    // คำอธิบายสถานะ (เช่น "Active")
-	CreatedAt    *time.Time `json:"created_at"`     // วันที่สร้างข้อมูล
-	CreatedAtStr string     `json:"created_at_str"` // วันที่สร้างแบบข้อความอ่านง่าย
+	MomUid       string     `json:"mom_uid"`
+	Firstname    string     `json:"firstname"`
+	Lastname     string     `json:"lastname"`
+	NationalId   string     `json:"national_id"`
+	Hn           string     `json:"hn"`
+	MobilePhone  string     `json:"mobile_phone"`
+	Email        string     `json:"email"`
+	Status       string     `json:"status"`
+	StatusDesc   string     `json:"status_desc"`
+	CreatedAt    *time.Time `json:"created_at"`
+	CreatedAtStr string     `json:"created_at_str"`
+	CreatedBy    string     `json:"created_by"`
+	ApproveAt    *time.Time `json:"approve_at"`
+	ApproveAtStr string     `json:"approve_at_str"`
+	ApproveBy    string     `json:"approve_by"`
+	Childrens    []Children `json:"childrens"`
+	Images       []File     `json:"images"`
+	Videos       []File     `json:"videos"`
+	Counts       Count      `json:"counts"`
+}
+
+type File struct {
+	Uid string `json:"uid"`
+	Url string `json:"url"`
+}
+
+type Count struct {
+	Image int `json:"image"`
+	Video int `json:"video"`
+}
+
+type Children struct {
+	Uid       string     `json:"uid"`
+	Firstname string     `json:"firstname"`
+	Lastname  string     `json:"lastname"`
+	Hn        string     `json:"hn"`
+	DOT       *time.Time `json:"dot"`
+	DOTStr    string     `json:"dot_str"`
+	Weight    string     `json:"weight"`
+	Height    string     `json:"height"`
+	Sex       string     `json:"sex"`
 }

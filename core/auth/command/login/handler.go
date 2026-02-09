@@ -108,7 +108,7 @@ func (service *LoginService) Handler(c ctx.Context, request RequestModel) (respo
 	// if configEnv.GetCfg().Env != "dev" {
 	if c.GetCookie("session") == "" {
 		sessionID := "session-new-born::" + strings.Replace(getDetail.Uid.String(), "-", "", -1)
-		duration := time.Until(time.Now().Add(8 * time.Hour))
+		duration := time.Until(time.Now().Add(24 * time.Hour))
 		cache.CachingCtx().Set(sessionID, createToken, duration)
 		c.SetCookiesLogin("session", sessionID)
 	}

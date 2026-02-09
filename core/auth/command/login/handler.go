@@ -105,26 +105,26 @@ func (service *LoginService) Handler(c ctx.Context, request RequestModel) (respo
 		return result, err
 	}
 
-	if configEnv.GetCfg().Env != "dev" {
-		if c.GetCookie("session") == "" {
-			sessionID := "session-new-born::" + strings.Replace(getDetail.Uid.String(), "-", "", -1)
-			duration := time.Until(time.Now().Add(8 * time.Hour))
-			cache.CachingCtx().Set(sessionID, createToken, duration)
-			c.SetCookiesLogin("session", sessionID)
-		}
+	// if configEnv.GetCfg().Env != "dev" {
+	if c.GetCookie("session") == "" {
+		sessionID := "session-new-born::" + strings.Replace(getDetail.Uid.String(), "-", "", -1)
+		duration := time.Until(time.Now().Add(8 * time.Hour))
+		cache.CachingCtx().Set(sessionID, createToken, duration)
+		c.SetCookiesLogin("session", sessionID)
 	}
+	// }
 
-	resultData := ResultModel{
-		Uid:         getDetail.Uid.String(),
-		Username:    getDetail.Username,
-		Firstname:   getDetail.Firstname,
-		Lastname:    getDetail.Lastname,
-		Email:       getDetail.Email,
-		Phone:       getDetail.Phone,
-		RoleId:      getDetail.RoleId,
-		AccessToken: createToken,
-	}
+	// resultData := ResultModel{
+	// 	Uid:         getDetail.Uid.String(),
+	// 	Username:    getDetail.Username,
+	// 	Firstname:   getDetail.Firstname,
+	// 	Lastname:    getDetail.Lastname,
+	// 	Email:       getDetail.Email,
+	// 	Phone:       getDetail.Phone,
+	// 	RoleId:      getDetail.RoleId,
+	// 	AccessToken: createToken,
+	// }
 
-	result.SetOK(resultData)
+	result.SetOK(nil)
 	return result, nil
 }

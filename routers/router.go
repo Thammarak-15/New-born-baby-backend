@@ -264,7 +264,7 @@ func SetRouter(r *ctx.FiberRouter) {
 	groupCasesApi.Put("/:uid", middleware.AuthMember(), ctx.NewFiberHandler(controllerFactory.CasesController.Update))
 	groupCasesApi.Delete("/:uid", ctx.NewFiberHandler(controllerFactory.CasesController.DeleteByUid))
 
-	groupMemberApi := v1.Group("/member")
+	groupMemberApi := v1.Group("/member", middleware.AuthMember())
 	groupMemberApi.Get("/detail/:uid", ctx.NewFiberHandler(controllerFactory.MemberController.GetByUid))
 	groupMemberApi.Get("/list", ctx.NewFiberHandler(controllerFactory.MemberController.List))
 	groupMemberApi.Post("/", ctx.NewFiberHandler(controllerFactory.MemberController.Create))

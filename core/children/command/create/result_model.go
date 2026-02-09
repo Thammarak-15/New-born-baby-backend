@@ -5,9 +5,9 @@ import (
 )
 
 type ResultModel struct {
+	Uid          string     `json:"uid"`
 	CasesUid     string     `json:"cases_uid"`
 	MomUid       string     `json:"mom_uid"`
-	Uid          string     `json:"uid"`
 	Firstname    string     `json:"firstname"`
 	Lastname     string     `json:"lastname"`
 	Hn           string     `json:"hn"`

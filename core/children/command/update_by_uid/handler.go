@@ -40,6 +40,9 @@ func (service *UpdateByUidService) Handler(c ctx.Context, request RequestModel) 
 
 	resultData := ResultModel{
 
+		Uid:          getDetail.Uid.String(),
+		CasesUid:     getDetail.CasesUid.String(),
+		MomUid:       getDetail.MomUid.String(),
 		Firstname:    getDetail.Firstname,
 		Lastname:     getDetail.Lastname,
 		Hn:           getDetail.Hn,

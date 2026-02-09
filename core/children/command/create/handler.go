@@ -13,7 +13,6 @@ import (
 func (service *CreateService) Handler(c ctx.Context, request RequestModel) (responseapi.Result, error) {
 	result := responseapi.Result{}
 
-	// 1. ตรวจสอบ MomUid
 	parsedMomUid, err := uuid.FromString(request.MomUid)
 	if err != nil {
 		result.SetBadRequest("mom_uid", "Invalid UID format")
@@ -79,9 +78,9 @@ func (service *CreateService) Handler(c ctx.Context, request RequestModel) (resp
 	}
 
 	resultData := ResultModel{
+		Uid:          getChildren.Uid.String(),
 		CasesUid:     getChildren.CasesUid.String(),
 		MomUid:       getChildren.MomUid.String(),
-		Uid:          getChildren.Uid.String(),
 		Firstname:    getChildren.Firstname,
 		Lastname:     getChildren.Lastname,
 		Hn:           getChildren.Hn,

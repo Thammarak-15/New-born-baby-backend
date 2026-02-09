@@ -9,7 +9,6 @@ import (
 
 func (service *ListService) Handler(c ctx.Context, request RequestModel, limit, page string) (responseApi.Result, error) {
 	result := responseApi.Result{}
-
 	setFilter := models.Children{}
 
 	convertPagination := helperPagination.ConvertPagination(limit, page)
@@ -20,6 +19,9 @@ func (service *ListService) Handler(c ctx.Context, request RequestModel, limit, 
 	if len(getList) > 0 {
 		for _, row := range getList {
 			setData := ResultModel{
+				Uid:       row.Uid.String(),
+				CasesUid:  row.CasesUid.String(),
+				MomUid:    row.MomUid.String(),
 				Firstname: row.Firstname,
 				Lastname:  row.Lastname,
 				Hn:        row.Hn,

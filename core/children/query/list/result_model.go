@@ -1,6 +1,9 @@
 package list
 
 type ResultModel struct {
+	Uid       string  `json:"uid"`
+	CasesUid  string  `json:"cases_uid"`
+	MomUid    string  `json:"mom_uid"`
 	Firstname string  `json:"firstname"`
 	Lastname  string  `json:"lastname"`
 	Hn        string  `json:"hn"`

@@ -19,7 +19,7 @@ func (repo *RoleRepository) List(filter models.Role, search string, limit, page 
 		query = query.Where("role_id LIKE ?", filter.RoleId)
 	}
 
-	if err := query.Order("created_at DESC").Offset(page).Limit(limit).Find(&result).Error; err != nil {
+	if err := query.Order("role_id ASC").Offset(page).Limit(limit).Find(&result).Error; err != nil {
 		return nil, err
 	}
 	return result, nil

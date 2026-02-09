@@ -150,7 +150,7 @@ func SetRouter(r *ctx.FiberRouter) {
 
 	// cases core
 	casesCreateSv := casesCreateService.NewCreateService(factoryRepo.CasesRepository, factoryRepo.FilesRepository, factoryRepo.ChildrenRepository)
-	casesGetByUidSv := casesGetByUidService.NewGetByUidService(factoryRepo.CasesRepository)
+	casesGetByUidSv := casesGetByUidService.NewGetByUidService(factoryRepo.CasesRepository, factoryRepo.ChildrenRepository, factoryRepo.FilesRepository, factoryRepo.MomRepository, factoryRepo.MemberRepository)
 	casesListSv := casesListService.NewListCaseService(factoryRepo.CasesRepository)
 	casesUpdateByUidSv := casesUpdateByUidService.NewUpdateByUidService(factoryRepo.CasesRepository, factoryRepo.ChildrenRepository, factoryRepo.MomRepository)
 	casesDeleteSv := casesDeleteService.NewDeleteByUidService(factoryRepo.CasesRepository, factoryRepo.ChildrenRepository, factoryRepo.FilesRepository, factoryRepo.MemberRepository)
@@ -213,7 +213,7 @@ func SetRouter(r *ctx.FiberRouter) {
 	authController := authController.NewAuthController(authFactory)
 	memberController := memberController.NewMemberController(memberFactory)
 	momController := momController.NewMomController(momFactory)
-	casesController := casesController.NewCasesController(casesFactory)
+	casesController := casesController.NewCasesController(casesFactory, imageProxyFactory)
 	roleController := roleController.NewRoleController(roleFactory)
 	childrenController := childrenController.NewChildrenController(childrenFactory)
 	controllerFactory := controllerFactory.NewController(

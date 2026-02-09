@@ -1,19 +1,21 @@
 package cases
 
 import (
-	// Import service factory ของ cases
 	casesService "new-born-baby-backend/core/cases"
+	imageProxyService "new-born-baby-backend/core/image_proxy"
 )
 
-// CasesController คือก้อนที่รวบรวม Service ทั้งหมดของ Case ไว้
 type CasesController struct {
-	CasesService *casesService.CasesService
+	CasesService      *casesService.CasesService
+	ImageProxyService *imageProxyService.ImageProxyService
 }
 
-// NewCasesController เป็นตัวสร้าง Controller เพื่อเอาไปใช้ใน Router
 func NewCasesController(
-	casesService *casesService.CasesService) *CasesController {
+	casesService *casesService.CasesService,
+	imageProxyService *imageProxyService.ImageProxyService,
+) *CasesController {
 	return &CasesController{
-		CasesService: casesService,
+		CasesService:      casesService,
+		ImageProxyService: imageProxyService,
 	}
 }

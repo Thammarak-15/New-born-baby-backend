@@ -6,18 +6,18 @@ import (
 	filesRepository "new-born-baby-backend/integration/repository/files"
 )
 
-type CreateCaseService struct {
+type CreateService struct {
 	CasesRepository    *casesRepository.CasesRepository
 	FilesRepository    *filesRepository.FilesRepository
 	ChildrenRepository *childrenRepository.ChildrenRepository
 }
 
-func NewCreateCaseService(
+func NewCreateService(
 	casesRepository *casesRepository.CasesRepository,
 	filesRepository *filesRepository.FilesRepository,
 	childrenRepository *childrenRepository.ChildrenRepository,
-) *CreateCaseService {
-	return &CreateCaseService{
+) *CreateService {
+	return &CreateService{
 		CasesRepository:    casesRepository,
 		FilesRepository:    filesRepository,
 		ChildrenRepository: childrenRepository,

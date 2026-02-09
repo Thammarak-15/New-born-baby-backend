@@ -2,12 +2,12 @@ package create
 
 import (
 	ctx "new-born-baby-backend/framework/fiber"
-	responseapi "new-born-baby-backend/helpers/models/response_api"
+	responseApi "new-born-baby-backend/helpers/models/response_api"
 	models "new-born-baby-backend/integration/entities_model"
 )
 
-func (service *CreateService) Handler(c ctx.Context, request RequestModel) (responseapi.Result, error) {
-	result := responseapi.Result{}
+func (service *CreateService) Handler(c ctx.Context, request RequestModel) (responseApi.Result, error) {
+	result := responseApi.Result{}
 
 	checkMom, _ := service.MomRepository.GetByNationalId(request.NationalId)
 	if checkMom != nil {

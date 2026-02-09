@@ -11,9 +11,7 @@ func (service *ListService) Handler(c ctx.Context, request RequestModel, limit, 
 	result := responseApi.Result{}
 
 	setFilter := models.Mom{}
-
 	convertPagination := helperPagination.ConvertPagination(limit, page)
-
 	getList, _ := service.MomRepository.List(setFilter, request.Search, convertPagination.IntLimit, convertPagination.IntPage)
 
 	resultData := make([]ResultModel, 0)

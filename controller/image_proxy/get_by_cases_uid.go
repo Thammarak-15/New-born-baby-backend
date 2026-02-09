@@ -3,11 +3,11 @@ package imageproxy
 import (
 	getByCasesUidCore "new-born-baby-backend/core/image_proxy/query/get_by_case_uid"
 	ctx "new-born-baby-backend/framework/fiber"
-	responseapi "new-born-baby-backend/helpers/models/response_api"
+	responseApi "new-born-baby-backend/helpers/models/response_api"
 )
 
-func (sv *ImageProxyController) GetByCasesUid(c ctx.Context) (responseapi.Result, error) {
-	result := responseapi.Result{}
+func (sv *ImageProxyController) GetByCasesUid(c ctx.Context) (responseApi.Result, error) {
+	result := responseApi.Result{}
 	caseUid := c.Query("uid")
 	dot := c.Query("dot")
 	if caseUid == "" {

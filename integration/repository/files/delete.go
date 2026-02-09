@@ -10,3 +10,10 @@ func (repo *FilesRepository) Delete(uid string) error {
 	}
 	return nil
 }
+
+func (repo *FilesRepository) DeleteByCaseUid(casesUid string) error {
+	if err := repo.DB.Model(&models.Files{}).Delete(&models.Files{}, "cases_uid = ?", casesUid).Error; err != nil {
+		return err
+	}
+	return nil
+}

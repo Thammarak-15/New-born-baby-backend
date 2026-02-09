@@ -9,10 +9,9 @@ import (
 
 func (service *ListService) Handler(c ctx.Context, request RequestModel, limit, page string) (responseApi.Result, error) {
 	result := responseApi.Result{}
+
 	setFilter := models.Children{}
-
 	convertPagination := helperPagination.ConvertPagination(limit, page)
-
 	getList, _ := service.ChildrenRepository.List(setFilter, request.Search, convertPagination.IntLimit, convertPagination.IntPage)
 
 	resultData := make([]ResultModel, 0)

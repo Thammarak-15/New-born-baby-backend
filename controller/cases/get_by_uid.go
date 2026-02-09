@@ -2,10 +2,10 @@ package cases
 
 import (
 	ctx "new-born-baby-backend/framework/fiber"
-	responseapi "new-born-baby-backend/helpers/models/response_api"
+	responseApi "new-born-baby-backend/helpers/models/response_api"
 )
 
-func (sv *CasesController) GetByUid(c ctx.Context) (responseapi.Result, error) {
+func (sv *CasesController) GetByUid(c ctx.Context) (responseApi.Result, error) {
 	uid := c.Params("uid")
 
 	result, err := sv.CasesService.GetByUidService.Handler(c, uid)

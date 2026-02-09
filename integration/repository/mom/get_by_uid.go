@@ -5,9 +5,9 @@ import (
 )
 
 func (repo *MomRepository) GetByUid(uid string) (*models.Mom, error) {
-	var model models.Mom
-	if err := repo.DB.Model(&models.Mom{}).Where("uid = ?", uid).First(&model).Error; err != nil {
+	result := &models.Mom{}
+	if err := repo.DB.Model(&models.Mom{}).Where("uid = ?", uid).First(&result).Error; err != nil {
 		return nil, err
 	}
-	return &model, nil
+	return result, nil
 }

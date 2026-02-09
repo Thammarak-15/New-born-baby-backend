@@ -5,15 +5,9 @@ import (
 	responseApi "new-born-baby-backend/helpers/models/response_api"
 	helperPagination "new-born-baby-backend/helpers/pagination"
 	models "new-born-baby-backend/integration/entities_model"
-	// "github.com/golang-jwt/jwt/v4"
 )
 
 func (service *ListService) Handler(c ctx.Context, request RequestModel, limit, page string) (responseApi.Result, error) {
-	// claimJwt := c.GetJWT()
-	// claims := claimJwt.Claims.(jwt.MapClaims)
-	// roleId := claims["role_id"].(string)
-	// _ = roleId
-
 	result := responseApi.Result{}
 
 	setFilter := models.Member{

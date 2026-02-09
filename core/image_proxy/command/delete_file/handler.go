@@ -4,11 +4,11 @@ import (
 	deleteFileOnebox "new-born-baby-backend/application/onebox/delete_file"
 	configEnv "new-born-baby-backend/config/env"
 	ctx "new-born-baby-backend/framework/fiber"
-	responseapi "new-born-baby-backend/helpers/models/response_api"
+	responseApi "new-born-baby-backend/helpers/models/response_api"
 )
 
-func (sv *DeleteFileService) Handle(c ctx.Context, request RequestModel) (responseapi.Result, error) {
-	result := responseapi.Result{}
+func (sv *DeleteFileService) Handle(c ctx.Context, request RequestModel) (responseApi.Result, error) {
+	result := responseApi.Result{}
 
 	newsImage, err := sv.FileRepository.GetByUid(request.Uid)
 	if err != nil {

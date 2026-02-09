@@ -1,20 +1,20 @@
 package delete_by_uid
 
 import (
-	// configEnv "new-born-baby-backend/config/env"
 	"fmt"
 	"new-born-baby-backend/config/cache"
 	ctx "new-born-baby-backend/framework/fiber"
 	responseApi "new-born-baby-backend/helpers/models/response_api"
 	"strings"
-	// "github.com/golang-jwt/jwt/v4"
+
+	"github.com/golang-jwt/jwt/v4"
 )
 
 func (service *DeleteByUidService) Handler(c ctx.Context, uid string) (responseApi.Result, error) {
-	// claimJwt := c.GetJWT()
-	// claims := claimJwt.Claims.(jwt.MapClaims)
-	// roleId := claims["role_id"].(string)
-	// _ = roleId
+	claimJwt := c.GetJWT()
+	claims := claimJwt.Claims.(jwt.MapClaims)
+	roleId := claims["role_id"].(string)
+	_ = roleId
 
 	result := responseApi.Result{}
 

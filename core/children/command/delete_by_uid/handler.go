@@ -7,10 +7,10 @@ import (
 
 func (service *DeleteByUidService) Handler(c ctx.Context, uid string) (responseApi.Result, error) {
 	result := responseApi.Result{}
+
 	getChildren, _ := service.ChilderRepository.GetByUid(uid)
 	if getChildren == nil {
 		result.SetNotFound("Not Found UID")
-
 		return result, nil
 	}
 
@@ -18,6 +18,7 @@ func (service *DeleteByUidService) Handler(c ctx.Context, uid string) (responseA
 		result.SetInternalServerError()
 		return result, err
 	}
+
 	result.SetOK(nil)
 	return result, nil
 }

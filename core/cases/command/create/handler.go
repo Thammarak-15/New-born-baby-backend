@@ -5,7 +5,7 @@ import (
 	constStatus "new-born-baby-backend/const/status"
 	ctx "new-born-baby-backend/framework/fiber"
 	helperConvert "new-born-baby-backend/helpers/convert"
-	responseapi "new-born-baby-backend/helpers/models/response_api"
+	responseApi "new-born-baby-backend/helpers/models/response_api"
 	models "new-born-baby-backend/integration/entities_model"
 	"time"
 
@@ -13,12 +13,12 @@ import (
 	uuid "github.com/satori/go.uuid"
 )
 
-func (service *CreateCaseService) Handler(c ctx.Context, request RequestModel) (responseapi.Result, error) {
+func (service *CreateService) Handler(c ctx.Context, request RequestModel) (responseApi.Result, error) {
 	claimJwt := c.GetJWT()
 	claims := claimJwt.Claims.(jwt.MapClaims)
 	memberUid := claims["uid"].(string)
 
-	result := responseapi.Result{}
+	result := responseApi.Result{}
 
 	memberUUid, err := uuid.FromString(memberUid)
 	if err != nil {
@@ -52,7 +52,7 @@ func (service *CreateCaseService) Handler(c ctx.Context, request RequestModel) (
 			layout := "2006-01-02 15:04"
 			dotTime, err := time.Parse(layout, row.DOT)
 			if err != nil {
-				result.SetBadRequest("Invalid dot date format (YYYY-MM-DD)", "Invalid dot date format (YYYY-MM-DD)")
+				result.SetBadRequest("Invalid format date", "Invalid format date")
 				return result, nil
 			}
 
@@ -80,7 +80,7 @@ func (service *CreateCaseService) Handler(c ctx.Context, request RequestModel) (
 			"cases_uid": createData.Uid,
 		}
 
-		if err := service.FilesRepository.UpdateStatusByUids(request.FileUids, updateData); err != nil {
+		if err := service.FilesRepository.UpdateByUids(request.FileUids, updateData); err != nil {
 			fmt.Printf("Warning: Failed to confirm files for case %s: %v\n", createData.Uid, err)
 		}
 	}

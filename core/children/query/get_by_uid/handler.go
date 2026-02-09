@@ -10,7 +10,7 @@ func (service *GetByUidService) Handler(c ctx.Context, uid string) (responseApi.
 
 	getDetail, _ := service.ChilderRepository.GetByUid(uid)
 	if getDetail == nil {
-		result.SetNotFound("Not Found UID")
+		result.SetNotFound("Children")
 		return result, nil
 	}
 
@@ -21,6 +21,7 @@ func (service *GetByUidService) Handler(c ctx.Context, uid string) (responseApi.
 		Firstname: getDetail.Firstname,
 		Lastname:  getDetail.Lastname,
 		Hn:        getDetail.Hn,
+		DOT:       getDetail.DOT,
 		DOTStr:    getDetail.DOTStr,
 		Weight:    getDetail.Weight,
 		Height:    getDetail.Height,
@@ -28,6 +29,5 @@ func (service *GetByUidService) Handler(c ctx.Context, uid string) (responseApi.
 	}
 
 	result.SetOK(resultData)
-
 	return result, nil
 }

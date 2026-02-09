@@ -27,6 +27,5 @@ func (service *GetByUidService) Handler(c ctx.Context, uid string) (responseApi.
 	}
 
 	result.SetOK(resultData)
-
 	return result, nil
 }

@@ -5,13 +5,13 @@ import (
 	"log"
 	"net/http"
 	ctx "new-born-baby-backend/framework/fiber"
-	responseapi "new-born-baby-backend/helpers/models/response_api"
+	responseApi "new-born-baby-backend/helpers/models/response_api"
 	"strconv"
 	"strings"
 )
 
 func (ctrl *ImageProxyController) GetFile(c ctx.Context) {
-	result := responseapi.Result{}
+	result := responseApi.Result{}
 
 	data, mime, err := ctrl.ImageProxyService.GetFile.Handler(c)
 	if err != nil {

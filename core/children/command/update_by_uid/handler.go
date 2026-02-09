@@ -9,37 +9,40 @@ import (
 func (service *UpdateByUidService) Handler(c ctx.Context, request RequestModel) (responseApi.Result, error) {
 	result := responseApi.Result{}
 
-	checkchildren, _ := service.ChilderRepository.GetByUid(request.Uid)
-	if checkchildren == nil {
-		result.SetNotFound("Child UID")
+	checkChildren, _ := service.ChilderRepository.GetByUid(request.Uid)
+	if checkChildren == nil {
+		result.SetNotFound("Children")
 		return result, nil
 	}
 
 	dotTime, err := time.Parse("2006-01-02 15:04", request.DOT)
+	if err != nil {
+		result.SetBadRequest("Invalid format date", "Invalid format date")
+		return result, nil
+	}
 
-	val := map[string]interface{}{}
+	updateData := map[string]interface{}{}
+	updateData["firstname"] = request.Firstname
+	updateData["lastname"] = request.Lastname
+	updateData["hn"] = request.Hn
+	updateData["weight"] = request.Weight
+	updateData["height"] = request.Height
+	updateData["sex"] = request.Sex
+	updateData["dot"] = dotTime
+	updateData["dot_Str"] = dotTime.Format("2006-01-02 15:04")
 
-	val["firstname"] = request.Firstname
-	val["lastname"] = request.Lastname
-	val["hn"] = request.Hn
-	val["weight"] = request.Weight
-	val["height"] = request.Height
-	val["sex"] = request.Sex
-	val["dot"] = dotTime
-	val["dot_Str"] = dotTime.Format("2006-01-02 15:04")
-
-	if err := service.ChilderRepository.UpdateByUid(request.Uid, val); err != nil {
+	if err := service.ChilderRepository.UpdateByUid(request.Uid, updateData); err != nil {
 		result.SetInternalServerError()
 		return result, err
 	}
 
 	getDetail, err := service.ChilderRepository.GetByUid(request.Uid)
 	if err != nil {
-		return responseApi.Result{}, err
+		result.SetNotFound("Children")
+		return result, nil
 	}
 
 	resultData := ResultModel{
-
 		Uid:          getDetail.Uid.String(),
 		CasesUid:     getDetail.CasesUid.String(),
 		MomUid:       getDetail.MomUid.String(),

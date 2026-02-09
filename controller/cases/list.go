@@ -3,10 +3,10 @@ package cases
 import (
 	list "new-born-baby-backend/core/cases/query/list"
 	ctx "new-born-baby-backend/framework/fiber"
-	responseapi "new-born-baby-backend/helpers/models/response_api"
+	responseApi "new-born-baby-backend/helpers/models/response_api"
 )
 
-func (sv *CasesController) List(c ctx.Context) (responseapi.Result, error) {
+func (sv *CasesController) List(c ctx.Context) (responseApi.Result, error) {
 	limit := c.Query("limit")
 	page := c.Query("page")
 	search := c.Query("search")

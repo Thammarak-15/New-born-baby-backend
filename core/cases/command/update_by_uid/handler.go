@@ -1,7 +1,6 @@
 package update
 
 import (
-	// "fmt"
 	countStatus "new-born-baby-backend/const/status"
 	ctx "new-born-baby-backend/framework/fiber"
 	helpers "new-born-baby-backend/helpers/email"
@@ -12,7 +11,7 @@ import (
 	uuid "github.com/satori/go.uuid"
 )
 
-func (service *UpdateCaseService) Handler(c ctx.Context, uid string, request RequestModel) (responseApi.Result, error) {
+func (service *UpdateByUidService) Handler(c ctx.Context, uid string, request RequestModel) (responseApi.Result, error) {
 	claimJwt := c.GetJWT()
 	claims := claimJwt.Claims.(jwt.MapClaims)
 	memberUid := claims["uid"].(string)
@@ -47,12 +46,18 @@ func (service *UpdateCaseService) Handler(c ctx.Context, uid string, request Req
 	getAfterUpdate, _ := service.CasesRepository.GetByUid(getCase.Uid.String())
 
 	resultData := ResultModel{
-		Uid:          getAfterUpdate.Uid.String(),
-		MomUid:       getAfterUpdate.MomUid.String(),
-		Status:       getAfterUpdate.Status,
-		StatusDesc:   getAfterUpdate.StatusDesc,
-		UpdatedAt:    &getAfterUpdate.UpdatedAt,
-		UpdatedAtStr: getAfterUpdate.UpdatedAt.Format("2006-01-02 15:04"),
+		CasesUid:       getAfterUpdate.Uid.String(),
+		MomUid:         getAfterUpdate.MomUid.String(),
+		Status:         getAfterUpdate.Status,
+		StatusDesc:     getAfterUpdate.StatusDesc,
+		ExpireDateType: getAfterUpdate.ExpireDateType,
+		ExpireDate:     getAfterUpdate.ExpireDate,
+		ExpireDateStr:  getAfterUpdate.ExpireDateStr,
+		Remark:         getAfterUpdate.Remark,
+		ApproveAt:      getAfterUpdate.ApproveAt,
+		ApproveAtStr:   getAfterUpdate.ApproveAtStr,
+		UpdatedAt:      &getAfterUpdate.UpdatedAt,
+		UpdatedAtStr:   getAfterUpdate.UpdatedAt.Format("2006-01-02 15:04"),
 	}
 
 	if strings.ToLower(request.Status) == strings.ToLower(countStatus.Approve) {

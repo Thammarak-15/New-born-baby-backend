@@ -3,7 +3,7 @@ package fiber
 import (
 	"fmt"
 	"net/http"
-	responseapi "new-born-baby-backend/helpers/models/response_api"
+	responseApi "new-born-baby-backend/helpers/models/response_api"
 	"os"
 	"strconv"
 
@@ -79,19 +79,19 @@ func NewFiberRouter() *FiberRouter {
 	return &FiberRouter{app}
 }
 
-func (f *FiberRouter) POST(path string, handler func(Context) (responseapi.Result, error)) {
+func (f *FiberRouter) POST(path string, handler func(Context) (responseApi.Result, error)) {
 	f.App.Post(path, NewFiberHandler(handler))
 }
 
-func (f *FiberRouter) GET(path string, handler func(Context) (responseapi.Result, error)) {
+func (f *FiberRouter) GET(path string, handler func(Context) (responseApi.Result, error)) {
 	f.App.Get(path, NewFiberHandler(handler))
 }
 
-func (f *FiberRouter) DELETE(path string, handler func(Context) (responseapi.Result, error)) {
+func (f *FiberRouter) DELETE(path string, handler func(Context) (responseApi.Result, error)) {
 	f.App.Delete(path, NewFiberHandler(handler))
 }
 
-func (f *FiberRouter) PUT(path string, handler func(Context) (responseapi.Result, error)) {
+func (f *FiberRouter) PUT(path string, handler func(Context) (responseApi.Result, error)) {
 	f.App.Put(path, NewFiberHandler(handler))
 }
 
@@ -109,7 +109,7 @@ func (f *FiberRouter) GROUP(path string, handler func(Context)) {
 	})
 }
 
-func NewFiberHandler(handler func(Context) (responseapi.Result, error)) fiber.Handler {
+func NewFiberHandler(handler func(Context) (responseApi.Result, error)) fiber.Handler {
 	return func(c *fiber.Ctx) error {
 		result, err := handler(NewFiberContext(c))
 		if err != nil {

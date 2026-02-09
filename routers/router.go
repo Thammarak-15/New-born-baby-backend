@@ -57,6 +57,7 @@ import (
 	authLogoutService "new-born-baby-backend/core/auth/command/logout"
 	authSendOTPService "new-born-baby-backend/core/auth/command/send_otp"
 	authVerifyOTPService "new-born-baby-backend/core/auth/command/verify_otp"
+	authGetCurrentUserService "new-born-baby-backend/core/auth/query/get_current_user"
 
 	// member sv
 	memberFactoryService "new-born-baby-backend/core/member"
@@ -168,11 +169,13 @@ func SetRouter(r *ctx.FiberRouter) {
 	authLogoutSv := authLogoutService.NewLogoutService(factoryRepo.MemberRepository)
 	authVerifyOTPSv := authVerifyOTPService.NewVerifyOTPService(factoryRepo.MemberRepository, factoryRepo.VerifyOTPRepository)
 	authSendOTPSv := authSendOTPService.NewSendOTPService(factoryRepo.CasesRepository, factoryRepo.MomRepository, factoryRepo.VerifyOTPRepository)
+	authGetCurrentUserSv := authGetCurrentUserService.NewGetCurrentUserService(factoryRepo.MemberRepository)
 	authFactory := authFactoryService.NewAuthService(
 		authLoginSv,
 		authLogoutSv,
 		authVerifyOTPSv,
 		authSendOTPSv,
+		authGetCurrentUserSv,
 	)
 
 	// member service
@@ -231,6 +234,7 @@ func SetRouter(r *ctx.FiberRouter) {
 	groupAuthApi := v1.Group("/auth")
 	groupAuthApi.Post("/login", ctx.NewFiberHandler(controllerFactory.AuthController.Login))
 	groupAuthApi.Post("/logout", ctx.NewFiberHandler(controllerFactory.AuthController.Logout))
+	groupAuthApi.Get("/me", ctx.NewFiberHandler(controllerFactory.AuthController.GetCurrentUser))
 	groupAuthApi.Post("/verify-otp", ctx.NewFiberHandler(controllerFactory.AuthController.VerifyOTP))
 	groupAuthApi.Post("/send-otp", ctx.NewFiberHandler(controllerFactory.AuthController.SendOTP))
 

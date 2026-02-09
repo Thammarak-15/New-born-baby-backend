@@ -5,13 +5,15 @@ import (
 	logoutService "new-born-baby-backend/core/auth/command/logout"
 	SendOTPService "new-born-baby-backend/core/auth/command/send_otp"
 	verifyOTPService "new-born-baby-backend/core/auth/command/verify_otp"
+	getCurrentUserService "new-born-baby-backend/core/auth/query/get_current_user"
 )
 
 type AuthService struct {
-	LoginService     *loginService.LoginService
-	LogoutService    *logoutService.LogoutService
-	VerifyOTPService *verifyOTPService.VerifyOTPService
-	SendOTPService   *SendOTPService.SendOTPService
+	LoginService          *loginService.LoginService
+	LogoutService         *logoutService.LogoutService
+	VerifyOTPService      *verifyOTPService.VerifyOTPService
+	SendOTPService        *SendOTPService.SendOTPService
+	GetCurrentUserService *getCurrentUserService.GetCurrentUserService
 }
 
 func NewAuthService(
@@ -19,11 +21,13 @@ func NewAuthService(
 	logoutService *logoutService.LogoutService,
 	verifyOTPService *verifyOTPService.VerifyOTPService,
 	SendOTPService *SendOTPService.SendOTPService,
+	getCurrentUserService *getCurrentUserService.GetCurrentUserService,
 ) *AuthService {
 	return &AuthService{
-		LoginService:     loginService,
-		LogoutService:    logoutService,
-		VerifyOTPService: verifyOTPService,
-		SendOTPService:   SendOTPService,
+		LoginService:          loginService,
+		LogoutService:         logoutService,
+		VerifyOTPService:      verifyOTPService,
+		SendOTPService:        SendOTPService,
+		GetCurrentUserService: getCurrentUserService,
 	}
 }

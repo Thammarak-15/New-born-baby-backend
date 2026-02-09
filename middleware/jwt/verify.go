@@ -10,7 +10,6 @@ import (
 	mssResponse "new-born-baby-backend/helpers/models/response_api"
 
 	"github.com/gofiber/fiber/v2"
-	jwtware "github.com/gofiber/jwt/v2"
 	"github.com/golang-jwt/jwt/v4"
 )
 
@@ -43,17 +42,9 @@ func CreateMemberToken(request JwtRequestModel) (string, error) {
 }
 
 func AuthMember() fiber.Handler {
-	if configEnv.GetCfg().Env == "dev" {
-		return jwtware.New(jwtware.Config{
-			SigningKey:     []byte(configEnv.GetCfg().JwtKey),
-			ErrorHandler:   jwtErrorMember,
-			SuccessHandler: SuccessHandler,
-		})
-	} else {
-		return CheckToken
-	}
-
+	return CheckToken
 }
+
 func jwtErrorMember(c *fiber.Ctx, err error) error {
 	result := mssResponse.Result{}
 	result.SetUnAuth()
@@ -110,5 +101,6 @@ func CheckToken(c *fiber.Ctx) error {
 		return c.Status(fiber.StatusUnauthorized).JSON(result)
 	}
 
+	c.Locals("user", token)
 	return c.Next()
 }

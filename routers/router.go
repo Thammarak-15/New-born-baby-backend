@@ -4,6 +4,10 @@ import (
 	db "new-born-baby-backend/config/db"
 	ctx "new-born-baby-backend/framework/fiber"
 
+	// script
+	filesScriptController "new-born-baby-backend/controller/script/files"
+	momScriptController "new-born-baby-backend/controller/script/mom"
+
 	//controller
 	controllerFactory "new-born-baby-backend/controller"
 	authController "new-born-baby-backend/controller/auth"
@@ -17,6 +21,7 @@ import (
 	//core service
 	// ImageProxy Sv
 	imageProxyCore "new-born-baby-backend/core/image_proxy"
+	imageProxyDeleteFileService "new-born-baby-backend/core/image_proxy/command/delete_file"
 	imageProxySaveFileService "new-born-baby-backend/core/image_proxy/command/save_file"
 	imageProxyGetByCasesUidService "new-born-baby-backend/core/image_proxy/query/get_by_case_uid"
 	imageProxyGetFileService "new-born-baby-backend/core/image_proxy/query/get_file"
@@ -108,10 +113,11 @@ func SetRouter(r *ctx.FiberRouter) {
 
 	// core service ---------------------------------------------------------------------------------------------------
 	//image_proxy core
-	saveFileImageProxySv := imageProxySaveFileService.NewSaveFileService(factoryRepo.FilesRepository)
+	saveFileImageProxySv := imageProxySaveFileService.NewSaveFileService(factoryRepo.FilesRepository, factoryRepo.MemberRepository)
 	getFileImageProxySv := imageProxyGetFileService.NewGetFileService(factoryRepo.FilesRepository)
 	getByCasesUidImageProxySv := imageProxyGetByCasesUidService.NewGetByCaseUidService(factoryRepo.CasesRepository, factoryRepo.ChildrenRepository, factoryRepo.FilesRepository, factoryRepo.MomRepository, factoryRepo.MemberRepository)
-	imageProxyFactory := imageProxyCore.NewImageProxyService(saveFileImageProxySv, getFileImageProxySv, getByCasesUidImageProxySv)
+	deleteFileImageProxySv := imageProxyDeleteFileService.NewDeleteFileService(factoryRepo.FilesRepository, factoryRepo.MemberRepository)
+	imageProxyFactory := imageProxyCore.NewImageProxyService(saveFileImageProxySv, getFileImageProxySv, getByCasesUidImageProxySv, deleteFileImageProxySv)
 
 	// mom core
 	momCreateSv := momCreateService.NewCreateService(factoryRepo.MomRepository)
@@ -231,6 +237,7 @@ func SetRouter(r *ctx.FiberRouter) {
 	imageProxy := v1.Group("image-proxy")
 	imageProxy.Post("/save-file", ctx.NewFiberHandler(controllerFactory.ImageProxyController.SaveFile))
 	imageProxy.Get("/:uid", ctx.NewFiberHandlerRaw(controllerFactory.ImageProxyController.GetFile))
+	imageProxy.Delete("/:uid", ctx.NewFiberHandler(controllerFactory.ImageProxyController.DeleteFile))
 
 	album := v1.Group("album")
 	album.Post("/", ctx.NewFiberHandler(controllerFactory.ImageProxyController.GetByCasesUid))
@@ -271,4 +278,8 @@ func SetRouter(r *ctx.FiberRouter) {
 	groupRoleApi.Post("/", ctx.NewFiberHandler(controllerFactory.RoleController.Create))
 	groupRoleApi.Put("/:uid", ctx.NewFiberHandler(controllerFactory.RoleController.UpdateByUid))
 	groupRoleApi.Delete("/:uid", ctx.NewFiberHandler(controllerFactory.RoleController.DeleteByUid))
+
+	groupScriptApi := v1.Group("/script")
+	groupScriptApi.Get("/load-mom", ctx.NewFiberHandler(momScriptController.LoadMom))
+	groupScriptApi.Get("/delete-file-temp", ctx.NewFiberHandler(filesScriptController.DeleteFileTemp))
 }

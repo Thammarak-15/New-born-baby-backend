@@ -26,6 +26,7 @@ func (service *LoginService) Handler(c ctx.Context, request RequestModel) (respo
 		loginModel.Password = request.Password
 		loginModel.ClientId = configEnv.GetCfg().OneId.ClientId
 		loginModel.ClientSecret = configEnv.GetCfg().OneId.ClientSecret
+		loginModel.GrantType = "password"
 
 		loginOneId, err := loginOneIdSv.Request(loginModel)
 		if err != nil {
@@ -50,6 +51,7 @@ func (service *LoginService) Handler(c ctx.Context, request RequestModel) (respo
 		memberModel.Firstname = getProfile.FirstNameTh
 		memberModel.Lastname = getProfile.LastNameTh
 		memberModel.Username = loginOneId.Username
+		memberModel.OneId = getProfile.ID
 
 		createMember, err := service.MemberRepository.FirstOrCreate(&memberModel)
 		if err != nil {
@@ -64,6 +66,31 @@ func (service *LoginService) Handler(c ctx.Context, request RequestModel) (respo
 				result.SetIsWrongResponse()
 				return result, fmt.Errorf("Password is wrong")
 			}
+		} else {
+			loginModel := loginOneIdSv.RequestModel{}
+			loginModel.Username = request.Username
+			loginModel.Password = request.Password
+			loginModel.ClientId = configEnv.GetCfg().OneId.ClientId
+			loginModel.ClientSecret = configEnv.GetCfg().OneId.ClientSecret
+			loginModel.GrantType = "password"
+
+			loginOneId, err := loginOneIdSv.Request(loginModel)
+			if err != nil {
+				result.SetNotFound("Not Found OneId")
+				return result, err
+			}
+			oneIdProfileModel := oneIdProfile.RequestModel{}
+			oneIdProfileModel.AccessToken = loginOneId.AccessToken
+			getProfile, err := oneIdProfile.Request(oneIdProfileModel)
+			if err != nil {
+				result.SetExternalServiceError(err.Error())
+				return result, err
+			}
+			updateValue := map[string]interface{}{}
+			updateValue["firstname"] = getProfile.FirstNameTh
+			updateValue["lastname"] = getProfile.LastNameTh
+			updateValue["one_id"] = getProfile.ID
+			service.MemberRepository.UpdateByUid(getDetail.Uid.String(), updateValue)
 		}
 	}
 	requestJwt := jwtAuth.JwtRequestModel{

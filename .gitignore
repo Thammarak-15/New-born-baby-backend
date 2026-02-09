@@ -2,3 +2,5 @@ config.yaml
 
 store/postgres_data
 store/redis_data
+
+.env

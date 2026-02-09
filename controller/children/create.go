@@ -8,8 +8,11 @@ import (
 
 func (sv *ChildrenController) Create(c ctx.Context) (responseapi.Result, error) {
 	request := new(service.RequestModel)
+	result := responseapi.Result{}
+
 	if err := c.BodyParser(request); err != nil {
-		return responseapi.Result{}, err
+		result.SetBadRequest("children uid", "Invalid UID format")
+		return result, err
 	}
 
 	return sv.ChildrenService.CreateService.Handler(c, *request)

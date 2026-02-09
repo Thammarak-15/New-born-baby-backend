@@ -11,7 +11,7 @@ func (sv *ChildrenController) Create(c ctx.Context) (responseapi.Result, error) 
 	result := responseapi.Result{}
 
 	if err := c.BodyParser(request); err != nil {
-		result.SetBadRequest("children uid", "Invalid UID format")
+		result.SetBadRequest("Invalid Data format", "รูปเเบบของข้อมูลไม่ถูกต้อง")
 		return result, err
 	}
 

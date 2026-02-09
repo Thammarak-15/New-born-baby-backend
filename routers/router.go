@@ -12,6 +12,7 @@ import (
 	controllerFactory "new-born-baby-backend/controller"
 	authController "new-born-baby-backend/controller/auth"
 	casesController "new-born-baby-backend/controller/cases"
+	childrenController "new-born-baby-backend/controller/children"
 	imageProxyController "new-born-baby-backend/controller/image_proxy"
 	memberController "new-born-baby-backend/controller/member"
 	momController "new-born-baby-backend/controller/mom"
@@ -32,6 +33,14 @@ import (
 	momUpdateService "new-born-baby-backend/core/mom/command/update_by_uid"
 	momGetByUidService "new-born-baby-backend/core/mom/query/get_by_uid"
 	momListService "new-born-baby-backend/core/mom/query/list"
+
+	//children Sv
+	childrenFactoryService "new-born-baby-backend/core/children"
+	childrenCreateService "new-born-baby-backend/core/children/command/create"
+	childrenDeleteService "new-born-baby-backend/core/children/command/delete_by_uid"
+	childrenUpdateService "new-born-baby-backend/core/children/command/update_by_uid"
+	childrenGetByUidService "new-born-baby-backend/core/children/query/get_by_uid"
+	childrenListService "new-born-baby-backend/core/children/query/list"
 
 	//cases Sv
 	casesFactoryService "new-born-baby-backend/core/cases"
@@ -124,6 +133,20 @@ func SetRouter(r *ctx.FiberRouter) {
 		momListSv,
 	)
 
+	//children core
+	childrenCreateSv := childrenCreateService.NewCreateService(factoryRepo.ChildrenRepository, factoryRepo.MomRepository, factoryRepo.CasesRepository)
+	childrenDeleteSv := childrenDeleteService.NewDeleteByUidService(factoryRepo.ChildrenRepository)
+	childrenUpdateSv := childrenUpdateService.NewUpdateByUidService(factoryRepo.ChildrenRepository)
+	childrenGetByUidSv := childrenGetByUidService.NewGetByUidService(factoryRepo.ChildrenRepository)
+	childrenListSv := childrenListService.NewListService(factoryRepo.ChildrenRepository)
+	childrenFactory := childrenFactoryService.NewChildrenService(
+		childrenCreateSv,
+		childrenUpdateSv,
+		childrenDeleteSv,
+		childrenGetByUidSv,
+		childrenListSv,
+	)
+
 	// cases core
 	casesCreateSv := casesCreateService.NewCreateCaseService(factoryRepo.CasesRepository, factoryRepo.FilesRepository, factoryRepo.ChildrenRepository)
 	casesGetByUidSv := casesGetByUidService.NewGetByUidService(factoryRepo.CasesRepository)
@@ -189,6 +212,7 @@ func SetRouter(r *ctx.FiberRouter) {
 	momController := momController.NewMomController(momFactory)
 	casesController := casesController.NewCasesController(casesFactory)
 	roleController := roleController.NewRoleController(roleFactory)
+	childrenController := childrenController.NewChildrenController(childrenFactory)
 	controllerFactory := controllerFactory.NewController(
 		imageProxyController,
 		momController,
@@ -196,6 +220,7 @@ func SetRouter(r *ctx.FiberRouter) {
 		authController,
 		memberController,
 		roleController,
+		childrenController,
 	)
 
 	// router ------------------------------------------------------------------------------------------------
@@ -223,6 +248,13 @@ func SetRouter(r *ctx.FiberRouter) {
 	groupMomApi.Get("/list", ctx.NewFiberHandler(controllerFactory.MomController.List))
 	groupMomApi.Put("/:uid", ctx.NewFiberHandler(controllerFactory.MomController.Update))
 	groupMomApi.Delete("/:uid", ctx.NewFiberHandler(controllerFactory.MomController.DeleteByUid))
+
+	groupChildrenApi := v1.Group("/children")
+	groupChildrenApi.Post("/", ctx.NewFiberHandler(controllerFactory.ChildrenController.Create))
+	groupChildrenApi.Get("/detail/:uid", ctx.NewFiberHandler(controllerFactory.ChildrenController.GetByUid))
+	groupChildrenApi.Get("/list", ctx.NewFiberHandler(controllerFactory.ChildrenController.List))
+	groupChildrenApi.Put("/:uid", ctx.NewFiberHandler(controllerFactory.ChildrenController.Update))
+	groupChildrenApi.Delete("/:uid", ctx.NewFiberHandler(controllerFactory.ChildrenController.DeleteByUid))
 
 	groupCasesApi := v1.Group("/cases")
 	groupCasesApi.Post("/", middleware.AuthMember(), ctx.NewFiberHandler(controllerFactory.CasesController.Create))

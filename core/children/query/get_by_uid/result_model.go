@@ -1,0 +1,14 @@
+package get_by_uid
+
+type ResultModel struct {
+	Uid       string  `json:"uid"`
+	CasesUid  string  `json:"cases_uid"`
+	MomUid    string  `json:"mom_uid"`
+	Firstname string  `json:"firstname"`
+	Lastname  string  `json:"lastname"`
+	Hn        string  `json:"hn"`
+	DOTStr    string  `json:"dot_str"`
+	Weight    float64 `json:"weight"`
+	Height    float64 `json:"height"`
+	Sex       string  `json:"sex"`
+}

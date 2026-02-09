@@ -43,8 +43,8 @@ func (service *UpdateByUidService) Handler(c ctx.Context, uid string, request Re
 		Lastname:     getDetail.Lastname,
 		MobilePhone:  getDetail.MobilePhone,
 		Email:        getDetail.Email,
-		CreatedAt:    &getDetail.CreatedAt,
-		CreatedAtStr: getDetail.CreatedAt.Format("2006-01-02 15:04"),
+		UpdatedAt:    &getDetail.UpdatedAt,
+		UpdatedAtStr: getDetail.UpdatedAt.Format("2006-01-02 15:04"),
 	}
 
 	result.SetOK(resultData)

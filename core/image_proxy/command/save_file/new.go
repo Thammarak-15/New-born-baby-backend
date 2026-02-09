@@ -6,12 +6,12 @@ import (
 )
 
 type SaveFileService struct {
-	FilesRepository  *filesRepo.FilesReposiory
+	FilesRepository  *filesRepo.FilesRepository
 	MemberRepository *memberRepository.MemberRepository
 }
 
 func NewSaveFileService(
-	filesRepository *filesRepo.FilesReposiory,
+	filesRepository *filesRepo.FilesRepository,
 	memberRepository *memberRepository.MemberRepository,
 ) *SaveFileService {
 	return &SaveFileService{

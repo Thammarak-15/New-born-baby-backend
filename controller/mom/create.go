@@ -8,8 +8,11 @@ import (
 
 func (sv *MomController) Create(c ctx.Context) (responseapi.Result, error) {
 	request := new(service.RequestModel) // create ตรงนี้จะอ้างอิงจาก package name ของไฟล์ใน core/...
+	result := responseapi.Result{}
+
 	if err := c.BodyParser(request); err != nil {
-		return responseapi.Result{}, err
+		result.SetBadRequest("Invalid Data format", "รูปเเบบของข้อมูลไม่ถูกต้อง")
+		return result, err
 	}
 
 	return sv.MomService.CreateService.Handler(c, *request)

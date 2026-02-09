@@ -8,10 +8,12 @@ import (
 
 func (sv *CasesController) Update(c ctx.Context) (responseapi.Result, error) {
 	uid := c.Params("uid")
+	result := responseapi.Result{}
 
 	request := new(update.RequestModel)
 	if err := c.BodyParser(request); err != nil {
-		return responseapi.Result{}, err
+		result.SetBadRequest("Invalid Data format", "รูปเเบบของข้อมูลไม่ถูกต้อง")
+		return result, err
 	}
 
 	return sv.CasesService.UpdateByUidService.Handler(c, uid, *request)

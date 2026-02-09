@@ -6,11 +6,11 @@ import (
 )
 
 type DeleteFileService struct {
-	FileRepository   *fileRepo.FilesReposiory
+	FileRepository   *fileRepo.FilesRepository
 	MemberRepository *memberRepository.MemberRepository
 }
 
-func NewDeleteFileService(fileRepository *fileRepo.FilesReposiory, memberRepository *memberRepository.MemberRepository) *DeleteFileService {
+func NewDeleteFileService(fileRepository *fileRepo.FilesRepository, memberRepository *memberRepository.MemberRepository) *DeleteFileService {
 	return &DeleteFileService{
 		FileRepository:   fileRepository,
 		MemberRepository: memberRepository,

@@ -2,10 +2,10 @@ package files
 
 import "gorm.io/gorm"
 
-type FilesReposiory struct {
+type FilesRepository struct {
 	DB *gorm.DB
 }
 
-func New(db *gorm.DB) *FilesReposiory {
-	return &FilesReposiory{DB: db}
+func New(db *gorm.DB) *FilesRepository {
+	return &FilesRepository{DB: db}
 }

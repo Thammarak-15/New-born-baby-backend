@@ -55,6 +55,7 @@ import (
 	authFactoryService "new-born-baby-backend/core/auth"
 	authLoginService "new-born-baby-backend/core/auth/command/login"
 	authLogoutService "new-born-baby-backend/core/auth/command/logout"
+	authRefreshTokenService "new-born-baby-backend/core/auth/command/refresh_token"
 	authSendOTPService "new-born-baby-backend/core/auth/command/send_otp"
 	authVerifyOTPService "new-born-baby-backend/core/auth/command/verify_otp"
 	authGetCurrentUserService "new-born-baby-backend/core/auth/query/get_current_user"
@@ -170,12 +171,14 @@ func SetRouter(r *ctx.FiberRouter) {
 	authVerifyOTPSv := authVerifyOTPService.NewVerifyOTPService(factoryRepo.MemberRepository, factoryRepo.VerifyOTPRepository)
 	authSendOTPSv := authSendOTPService.NewSendOTPService(factoryRepo.CasesRepository, factoryRepo.MomRepository, factoryRepo.VerifyOTPRepository)
 	authGetCurrentUserSv := authGetCurrentUserService.NewGetCurrentUserService(factoryRepo.MemberRepository)
+	authRefreshTokenSv := authRefreshTokenService.NewRefreshTokenService(factoryRepo.MemberRepository)
 	authFactory := authFactoryService.NewAuthService(
 		authLoginSv,
 		authLogoutSv,
 		authVerifyOTPSv,
 		authSendOTPSv,
 		authGetCurrentUserSv,
+		authRefreshTokenSv,
 	)
 
 	// member service
@@ -234,9 +237,12 @@ func SetRouter(r *ctx.FiberRouter) {
 	groupAuthApi := v1.Group("/auth")
 	groupAuthApi.Post("/login", ctx.NewFiberHandler(controllerFactory.AuthController.Login))
 	groupAuthApi.Post("/logout", ctx.NewFiberHandler(controllerFactory.AuthController.Logout))
-	groupAuthApi.Get("/me", ctx.NewFiberHandler(controllerFactory.AuthController.GetCurrentUser))
 	groupAuthApi.Post("/verify-otp", ctx.NewFiberHandler(controllerFactory.AuthController.VerifyOTP))
 	groupAuthApi.Post("/send-otp", ctx.NewFiberHandler(controllerFactory.AuthController.SendOTP))
+	groupAuthApi.Post("/refresh-token", middleware.AuthRefreshToken(), ctx.NewFiberHandler(controllerFactory.AuthController.RefreshToken))
+
+	groupUserApi := v1.Group("/user", middleware.AuthMember())
+	groupUserApi.Get("/me", ctx.NewFiberHandler(controllerFactory.AuthController.GetCurrentUser))
 
 	imageProxy := v1.Group("image-proxy")
 	imageProxy.Post("/save-file", ctx.NewFiberHandler(controllerFactory.ImageProxyController.SaveFile))

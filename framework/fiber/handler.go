@@ -5,6 +5,9 @@ import (
 	"strings"
 	"time"
 
+	configCache "new-born-baby-backend/config/cache"
+	configEnv "new-born-baby-backend/config/env"
+
 	"github.com/gofiber/fiber/v2"
 	"github.com/golang-jwt/jwt/v4"
 )
@@ -61,12 +64,37 @@ func (c *FiberContext) SendResponse(code int, res interface{}) {
 	c.Status(code).JSON(res)
 }
 
+// func (c *FiberContext) GetJWT() *jwt.Token {
+// 	user := c.Ctx.Locals("user")
+// 	if user == nil {
+// 		return nil
+// 	}
+// 	return user.(*jwt.Token)
+// }
+
 func (c *FiberContext) GetJWT() *jwt.Token {
-	user := c.Ctx.Locals("user")
-	if user == nil {
+	if user := c.Ctx.Locals("user"); user != nil {
+		if token, ok := user.(*jwt.Token); ok {
+			return token
+		}
+	}
+
+	session := string(c.Ctx.Request().Header.Cookie("session"))
+	if session == "" {
 		return nil
 	}
-	return user.(*jwt.Token)
+
+	token := ""
+	configCache.CachingCtx().Get(session, &token)
+	if token == "" {
+		return nil
+	}
+
+	tokens, _ := jwt.Parse(token, func(token *jwt.Token) (interface{}, error) {
+		return []byte(configEnv.GetCfg().JwtKey), nil
+	})
+
+	return tokens
 }
 
 func (c *FiberContext) Query(key string) string {

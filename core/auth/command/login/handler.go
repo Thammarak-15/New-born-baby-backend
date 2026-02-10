@@ -9,9 +9,9 @@ import (
 	ctx "new-born-baby-backend/framework/fiber"
 	responseApi "new-born-baby-backend/helpers/models/response_api"
 	helperPassword "new-born-baby-backend/helpers/password"
+	helperToken "new-born-baby-backend/helpers/token"
 	models "new-born-baby-backend/integration/entities_model"
 	jwtAuth "new-born-baby-backend/middleware/jwt"
-	"strings"
 	"time"
 )
 
@@ -30,12 +30,12 @@ func (service *LoginService) Handler(c ctx.Context, request RequestModel) (respo
 
 		loginOneId, err := loginOneIdSv.Request(loginModel)
 		if err != nil {
-			result.SetNotFound("Not Found OneId")
+			result.SetUnauthorizedResponse() // not found "Not Found OneId"
 			return result, err
 		}
 		if loginOneId == nil {
-			result.SetNotFound("Member")
-			return result, fmt.Errorf("Not Found Member")
+			result.SetUnauthorizedResponse() // not found "Member"
+			return result, fmt.Errorf("Unauthorized")
 		}
 		oneIdProfileModel := oneIdProfile.RequestModel{}
 		oneIdProfileModel.AccessToken = loginOneId.AccessToken
@@ -51,7 +51,6 @@ func (service *LoginService) Handler(c ctx.Context, request RequestModel) (respo
 		memberModel.Firstname = getProfile.FirstNameTh
 		memberModel.Lastname = getProfile.LastNameTh
 		memberModel.Username = loginOneId.Username
-		memberModel.OneId = getProfile.ID
 
 		createMember, err := service.MemberRepository.FirstOrCreate(&memberModel)
 		if err != nil {
@@ -66,65 +65,61 @@ func (service *LoginService) Handler(c ctx.Context, request RequestModel) (respo
 				result.SetIsWrongResponse()
 				return result, fmt.Errorf("Password is wrong")
 			}
-		} else {
-			loginModel := loginOneIdSv.RequestModel{}
-			loginModel.Username = request.Username
-			loginModel.Password = request.Password
-			loginModel.ClientId = configEnv.GetCfg().OneId.ClientId
-			loginModel.ClientSecret = configEnv.GetCfg().OneId.ClientSecret
-			loginModel.GrantType = "password"
-
-			loginOneId, err := loginOneIdSv.Request(loginModel)
-			if err != nil {
-				result.SetNotFound("Not Found OneId")
-				return result, err
-			}
-			oneIdProfileModel := oneIdProfile.RequestModel{}
-			oneIdProfileModel.AccessToken = loginOneId.AccessToken
-			getProfile, err := oneIdProfile.Request(oneIdProfileModel)
-			if err != nil {
-				result.SetExternalServiceError(err.Error())
-				return result, err
-			}
-			updateValue := map[string]interface{}{}
-			updateValue["firstname"] = getProfile.FirstNameTh
-			updateValue["lastname"] = getProfile.LastNameTh
-			updateValue["one_id"] = getProfile.ID
-			service.MemberRepository.UpdateByUid(getDetail.Uid.String(), updateValue)
 		}
 	}
+
+	if getDetail.IsActive == false {
+		result.SetUnauthorizedResponse()
+		return result, fmt.Errorf("Unauthorized")
+	}
+
 	requestJwt := jwtAuth.JwtRequestModel{
 		Uid:       getDetail.Uid.String(),
 		FirstName: getDetail.Firstname,
 		LastName:  getDetail.Lastname,
 		RoleId:    getDetail.RoleId,
 	}
-	createToken, err := jwtAuth.CreateMemberToken(requestJwt)
+	accessToken, err := jwtAuth.CreateMemberToken(requestJwt)
 	if err != nil {
 		result.SetInternalServerError()
 		return result, err
 	}
 
-	// if configEnv.GetCfg().Env != "dev" {
-	if c.GetCookie("session") == "" {
-		sessionID := "session-new-born::" + strings.Replace(getDetail.Uid.String(), "-", "", -1)
-		duration := time.Until(time.Now().Add(24 * time.Hour))
-		cache.CachingCtx().Set(sessionID, createToken, duration)
-		c.SetCookiesLogin("session", sessionID)
+	session, err := helperToken.GenToken(64)
+	if err != nil {
+		result.SetInternalServerError()
+		return result, err
 	}
-	// }
 
-	// resultData := ResultModel{
-	// 	Uid:         getDetail.Uid.String(),
-	// 	Username:    getDetail.Username,
-	// 	Firstname:   getDetail.Firstname,
-	// 	Lastname:    getDetail.Lastname,
-	// 	Email:       getDetail.Email,
-	// 	Phone:       getDetail.Phone,
-	// 	RoleId:      getDetail.RoleId,
-	// 	AccessToken: createToken,
-	// }
+	refreshToken, err := helperToken.GenToken(64)
+	if err != nil {
+		result.SetInternalServerError()
+		return result, err
+	}
 
-	result.SetOK(nil)
+	sessionKey := "session-ups-aed::" + session
+	if err := cache.CachingCtx().Set(sessionKey, accessToken, 5*time.Minute); err != nil {
+		result.SetInternalServerError()
+		return result, err
+	}
+	c.SetCookiesLogin("session", sessionKey)
+
+	durationRefresh := 24 * time.Hour
+	if request.IsRememberMe {
+		durationRefresh = 7 * 24 * time.Hour
+	}
+
+	refreshKey := "refresh-token-ups-aed::" + refreshToken
+	if err := cache.CachingCtx().Set(refreshKey, getDetail.Uid.String(), durationRefresh); err != nil {
+		result.SetInternalServerError()
+		return result, err
+	}
+	c.SetCookiesLogin("refresh_token", refreshKey)
+
+	resultData := ResultModel{
+		AccessToken: accessToken,
+	}
+
+	result.SetOK(resultData)
 	return result, nil
 }

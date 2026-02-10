@@ -21,6 +21,7 @@ type ListCasesResponse struct {
 	NationalId     string     `json:"national_id"`
 	Firstname      string     `json:"firstname"`
 	Lastname       string     `json:"lastname"`
+	Fullname       string     `json:"fullname"`
 	MobilePhone    string     `json:"mobile_phone"`
 	Email          string     `json:"email"`
 	DOTBaby        string     `json:"dot_baby"`
@@ -70,11 +71,11 @@ func (repo *CasesRepository) List(filter ListCasesRequest, options ListCasesRequ
 			cases.created_at
 		`)
 
-	if filter.Status != "" {
-		query = query.Where("cases.status = ?", filter.Status)
+	if filter.Status != "" && filter.Status != "all" {
+		query = query.Where("LOWER(cases.status) = ?", strings.ToLower(filter.Status))
 	}
 
-	if filter.Search != "" && filter.Search != "all" {
+	if filter.Search != "" {
 		searchValue := "%" + strings.ToLower(filter.Search) + "%"
 		query = query.Where(`
 			LOWER(moms.firstname) LIKE ? OR 
@@ -136,11 +137,11 @@ func (repo *CasesRepository) CountList(filter ListCasesRequest) (int, error) {
 			cases.created_at
 		`)
 
-	if filter.Status != "" {
-		query = query.Where("cases.status = ?", filter.Status)
+	if filter.Status != "" && filter.Status != "all" {
+		query = query.Where("LOWER(cases.status) = ?", strings.ToLower(filter.Status))
 	}
 
-	if filter.Search != "" && filter.Search != "all" {
+	if filter.Search != "" {
 		searchValue := "%" + strings.ToLower(filter.Search) + "%"
 		query = query.Where(`
 			LOWER(moms.firstname) LIKE ? OR 

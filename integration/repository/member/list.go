@@ -16,7 +16,7 @@ func (repo *MemberRepository) List(filter models.Member, isActive, search string
 	}
 
 	if filter.RoleId != "" {
-		query = query.Where("role_id LIKE ?", filter.RoleId)
+		query = query.Where("role_id = ?", filter.RoleId)
 	}
 
 	if strings.ToLower(isActive) != "all" && isActive != "" {
@@ -45,7 +45,7 @@ func (repo *MemberRepository) CountList(filter models.Member, isActive, search s
 	}
 
 	if filter.RoleId != "" {
-		query = query.Where("role_id LIKE ?", filter.RoleId)
+		query = query.Where("role_id = ?", filter.RoleId)
 	}
 
 	if strings.ToLower(isActive) != "all" && isActive != "" {

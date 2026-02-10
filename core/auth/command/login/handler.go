@@ -4,7 +4,7 @@ import (
 	"fmt"
 	oneIdProfile "new-born-baby-backend/application/one_id/get_account"
 	loginOneIdSv "new-born-baby-backend/application/one_id/login"
-	"new-born-baby-backend/config/cache"
+	configCache "new-born-baby-backend/config/cache"
 	configEnv "new-born-baby-backend/config/env"
 	ctx "new-born-baby-backend/framework/fiber"
 	responseApi "new-born-baby-backend/helpers/models/response_api"
@@ -98,7 +98,7 @@ func (service *LoginService) Handler(c ctx.Context, request RequestModel) (respo
 	}
 
 	sessionKey := "session-ups-aed::" + session
-	if err := cache.CachingCtx().Set(sessionKey, accessToken, 5*time.Minute); err != nil {
+	if err := configCache.CachingCtx().Set(sessionKey, accessToken, 5*time.Minute); err != nil {
 		result.SetInternalServerError()
 		return result, err
 	}
@@ -110,7 +110,7 @@ func (service *LoginService) Handler(c ctx.Context, request RequestModel) (respo
 	}
 
 	refreshKey := "refresh-token-ups-aed::" + refreshToken
-	if err := cache.CachingCtx().Set(refreshKey, getDetail.Uid.String(), durationRefresh); err != nil {
+	if err := configCache.CachingCtx().Set(refreshKey, getDetail.Uid.String(), durationRefresh); err != nil {
 		result.SetInternalServerError()
 		return result, err
 	}

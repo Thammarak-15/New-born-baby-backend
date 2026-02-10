@@ -17,7 +17,7 @@ func (service *ListCaseService) Handler(c ctx.Context, request RequestModel, lim
 		if request.SortBy == "firstname" || request.SortBy == "lastname" {
 			table = "moms."
 		} else if request.SortBy == "fullname" {
-			table = request.SortBy
+			table = ""
 		}
 
 		order := "DESC"
@@ -53,6 +53,7 @@ func (service *ListCaseService) Handler(c ctx.Context, request RequestModel, lim
 			NationalId:   row.NationalId,
 			Firstname:    row.Firstname,
 			Lastname:     row.Lastname,
+			Fullname:     row.Fullname,
 			MobilePhone:  row.MobilePhone,
 			Email:        row.Email,
 			DOTBaby:      row.DOTBaby,

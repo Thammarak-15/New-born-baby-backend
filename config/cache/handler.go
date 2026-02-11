@@ -77,3 +77,7 @@ func DelCache(key string) error {
 	}
 	return nil
 }
+
+func TTLCache(key string) (time.Duration, error) {
+	return caching.Client.TTL(key).Result()
+}

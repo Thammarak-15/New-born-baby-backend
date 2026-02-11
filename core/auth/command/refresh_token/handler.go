@@ -26,6 +26,15 @@ func (service *RefreshTokenService) Handler(c ctx.Context) (responseApi.Result, 
 		return result, err
 	}
 
+	timeRemaining, err := configCache.TTLCache(refreshToken)
+	if err != nil || timeRemaining <= 0 {
+		result.SetUnauthorizedResponse()
+		return result, err
+	}
+
+	// fmt.Println("timeRemaining :", timeRemaining)
+	// fmt.Println("7*24*time.Hour :", 7*24*time.Hour)
+
 	_ = configCache.CachingCtx().Del(session)
 	_ = configCache.CachingCtx().Del(refreshToken)
 
@@ -61,14 +70,14 @@ func (service *RefreshTokenService) Handler(c ctx.Context) (responseApi.Result, 
 	}
 
 	newSessionKey := "session-ups-aed::" + newSession
-	if err := configCache.CachingCtx().Set(newSessionKey, newAccessToken, 1*time.Minute); err != nil {
+	if err := configCache.CachingCtx().Set(newSessionKey, newAccessToken, 5*time.Minute); err != nil {
 		result.SetInternalServerError()
 		return result, err
 	}
 	c.SetCookiesLogin("session", newSessionKey)
 
 	newRefreshKey := "refresh-token-ups-aed::" + newRefresh
-	if err := configCache.CachingCtx().Set(newRefreshKey, getMember.Uid.String(), 7*24*time.Hour); err != nil {
+	if err := configCache.CachingCtx().Set(newRefreshKey, getMember.Uid.String(), timeRemaining); err != nil {
 		result.SetInternalServerError()
 		return result, err
 	}

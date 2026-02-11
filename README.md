@@ -2,8 +2,8 @@
 
 //build mac only
 docker buildx create --name amd64-builder --use
-docker buildx build --platform linux/amd64 -t git.inet.co.th:5555/onecentric/new-born-baby-backend:dev-0.0.4 . --load
-docker push git.inet.co.th:5555/onecentric/new-born-baby-backend:dev-0.0.4
+docker buildx build --platform linux/amd64 -t git.inet.co.th:5555/onecentric/new-born-baby-backend:dev-0.0.6 . --load
+docker push git.inet.co.th:5555/onecentric/new-born-baby-backend:dev-0.0.6
 
 ## Getting started
 

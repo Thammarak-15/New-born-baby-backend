@@ -32,7 +32,7 @@ func CreateMemberToken(request JwtRequestModel) (string, error) {
 	claims["role_id"] = request.RoleId
 	claims["env"] = os.Getenv("ENV")
 	claims["create_at"] = time.Now()
-	claims["exp"] = time.Now().Add(time.Hour * 24).Unix()
+	claims["exp"] = time.Now().Add(5 * time.Minute).Unix()
 	// Generate encoded token and send it as response.
 	t, err := token.SignedString([]byte(configEnv.GetCfg().JwtKey))
 	if err != nil {

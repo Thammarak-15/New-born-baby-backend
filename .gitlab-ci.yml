@@ -1,0 +1,208 @@
+variables:
+  ENVIRONMENT_SERVICE: uat
+  DOCKER_IMAGE_TAG: "$CI_REGISTRY_IMAGE/$ENVIRONMENT_SERVICE:$CI_COMMIT_TAG"
+  NAMESPACE: uat-new-born-baby-ns
+  # DEPLOYMENT_NAME: new-born-baby-be-deployment
+  # CONTAINER_NAME: new-born-baby-be-app
+  # ONEPLATFORM_NOTIFY_URL: https://platform.one.th/chat/api/v1/chatbot-api/message
+  CONFIGFILE: $config_dev
+
+stages:
+- build
+#  - scan
+- release
+#  - deploy
+#  - notify
+
+.registry_login: &registry_login
+  before_script:
+  - echo "Login to registry..."
+  - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
+
+.condition: &condition
+  rules:
+  - if: '$CI_COMMIT_TAG'
+    when: always
+  - when: never
+
+build-image:
+  stage: build
+  image: docker:27.1.1
+  services:
+  - name: docker:dind
+    alias: docker
+    command: [ "--registry-mirror", "https://img.sdi.one.th", "--tls=false" ]
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
+  tags:
+  - 'new-born-baby-backend'
+  script:
+  - cat "$CONFIGFILE" > config.yaml
+  - echo "Using DOCKER_IMAGE_TAG=$DOCKER_IMAGE_TAG"
+  - docker build --pull -t $DOCKER_IMAGE_TAG . --provenance=false
+  - docker save $DOCKER_IMAGE_TAG -o image.tar
+  - echo 'Build image Sucessfully....'
+  artifacts:
+    paths:
+    - image.tar
+    expire_in: 1h
+  <<:
+  - *condition
+
+# sonarqube:
+#   stage: scan
+#   needs:
+#     - build-image
+#   image: sonarsource/sonar-scanner-cli:latest
+#   tags:
+#     - 'new-born-baby-backend'
+#   variables:
+#     SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"
+#   cache:
+#     key: "${CI_JOB_NAME}"
+#     paths:
+#       - .sonar/cache
+#   script: 
+#     - >
+#       sonar-scanner
+#       -Dsonar.projectKey=$SONAR_PROJECT_KEY
+#       -Dsonar.host.url=$SONAR_HOST_URL
+#       -Dsonar.token=$SONAR_TOKEN
+#       -Dsonar.qualitygate.wait=false
+#   allow_failure: true
+#   <<: 
+#     - *condition
+
+# trivy-scan:
+#   stage: scan
+#   image: 
+#     name: aquasec/trivy:latest
+#     entrypoint: [""]
+#   script:
+#     # 🔐 Secret Scan
+#     - trivy fs --scanners secret --exit-code 0 --severity LOW,MEDIUM,HIGH,CRITICAL . > trivy-secret-report.txt
+#     # ⚠️ Misconfig Scan
+#     - trivy fs --scanners misconfig --exit-code 0 --severity LOW,MEDIUM,HIGH,CRITICAL . > trivy-misconfig-report.txt
+#     # 🐳 Image Scan (สำหรับ GitLab Report)
+#     - trivy image --input image.tar --output trivy-container-report.txt
+#   artifacts:
+#     paths:
+#       - trivy-secret-report.txt
+#       - trivy-misconfig-report.txt
+#       - trivy-container-report.txt
+#     expire_in: 1 hour
+#   tags:
+#     - 'new-born-baby-backend'
+#   <<: 
+#     - *condition
+
+# image size ใหญ่เกิน 1 gb
+# trivy-scan:
+#   stage: scan
+#   image: 
+#     name: aquasec/trivy:latest
+#     entrypoint: [""]
+#   script:
+#     # 🔐 Secret Scan
+#     - trivy fs --scanners secret --exit-code 0 --severity LOW,MEDIUM,HIGH,CRITICAL . > trivy-secret-report.txt
+#     # ⚠️ Misconfig Scan
+#     - trivy fs --scanners misconfig --exit-code 0 --severity LOW,MEDIUM,HIGH,CRITICAL . > trivy-misconfig-report.txt
+#     # 🐳 Image Scan (สำหรับ GitLab Report)
+#     - trivy image $DOCKER_IMAGE_TAG --output trivy-container-report.txt
+#   variables:
+#     TRIVY_USERNAME: "$CI_REGISTRY_USER"
+#     TRIVY_PASSWORD: "$CI_REGISTRY_PASSWORD"
+#     TRIVY_AUTH_URL: "$CI_REGISTRY"
+#   artifacts:
+#     paths:
+#       - trivy-secret-report.txt
+#       - trivy-misconfig-report.txt
+#       - trivy-container-report.txt
+#     expire_in: 1 hour
+#   tags:
+#     - 'new-born-baby-backend'
+#   <<: 
+#     - *condition
+
+release-image:
+  stage: release
+  image: docker:27.1.1
+  services:
+  - name: docker:dind
+    alias: docker
+    command: [ "--registry-mirror", "https://img.sdi.one.th", "--tls=false" ]
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
+  tags:
+  - 'new-born-baby-backend'
+  script:
+  - docker load -i image.tar
+  - docker push $DOCKER_IMAGE_TAG
+  - docker rmi "$DOCKER_IMAGE_TAG"
+  - docker logout
+  - echo 'Push image Sucessfully....'
+  <<:
+  - *registry_login
+  - *condition
+
+# deploy:
+#   stage: deploy
+#   image:
+#     name: bitnamilegacy/kubectl:1.33.4
+#     entrypoint: [ "" ]
+#   tags:
+#   - 'new-born-baby-backend'
+#   before_script:
+#   - export KUBECONFIG="$KUBECONFIG_UAT"
+#   script:
+#   - kubectl set image deployment/$DEPLOYMENT_NAME $CONTAINER_NAME=$DOCKER_IMAGE_TAG -n $NAMESPACE
+#   - kubectl rollout status deployment/$DEPLOYMENT_NAME -n $NAMESPACE
+#   #- kubectl get nodes
+#   <<:
+#   - *condition
+
+# notify-success:
+#   stage: notify
+#   image: curlimages/curl:latest
+#   needs:
+#     - deploy
+#   tags:
+#     - 'new-born-baby-backend'
+#   script:
+#      - |
+#       curl --location "$ONEPLATFORM_NOTIFY_URL" \
+#         --header "Content-Type: application/json" \
+#         --header "Authorization: Bearer $TOKEN_BOT_NOTIFY" \
+#         --data "{
+#           \"to\": \"$ROOMID_BOT_NOTIFY\",
+#           \"message\": \"Status: ✅ Deployment Successful ($DEPLOYMENT_NAME)\nEnvironment: $ENVIRONMENT_SERVICE \nVersion: $ENVIRONMENT_SERVICE:$CI_COMMIT_TAG\",
+#           \"type\": \"text\",
+#           \"custom_notification\": \"✅ Deployment Successful\"
+#         }"
+#   rules:
+#     - if: '$CI_COMMIT_TAG'
+#       when: on_success
+#     - when: never
+
+# notify-failed:
+#   stage: notify
+#   image: curlimages/curl:latest
+#   tags:
+#     - 'new-born-baby-backend'
+#   script:
+#     - |
+#       curl --location "$ONEPLATFORM_NOTIFY_URL" \
+#         --header "Content-Type: application/json" \
+#         --header "Authorization: Bearer $TOKEN_BOT_NOTIFY" \
+#         --data "{
+#           \"to\": \"$ROOMID_BOT_NOTIFY\",
+#           \"message\":\"Status: ❌ Deployment Failed ($DEPLOYMENT_NAME)\nEnvironment: $ENVIRONMENT_SERVICE \nVersion: $ENVIRONMENT_SERVICE:$CI_COMMIT_TAG\",
+#           \"type\":\"text\",
+#           \"custom_notification\":\"❌ Deployment Failed\"
+#         }"
+#   rules:
+#     - if: '$CI_COMMIT_TAG'
+#       when: on_failure
+#     - when: never

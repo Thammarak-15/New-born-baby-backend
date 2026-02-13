@@ -2,8 +2,8 @@ package create
 
 type RequestModel struct {
 	Username  string `json:"username"`
-	Firstname string `json:"firstname"`
-	Lastname  string `json:"lastname"`
+	FirstName string `json:"first_name"`
+	LastName  string `json:"last_name"`
 	Email     string `json:"email"`
 	Phone     string `json:"phone"`
 	RoleId    string `json:"role_id"`   // เผื่อใส่มาเอง

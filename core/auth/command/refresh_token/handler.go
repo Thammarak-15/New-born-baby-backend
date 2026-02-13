@@ -46,8 +46,8 @@ func (service *RefreshTokenService) Handler(c ctx.Context) (responseApi.Result, 
 
 	requestJwt := jwtAuth.JwtRequestModel{
 		Uid:       getMember.Uid.String(),
-		FirstName: getMember.Firstname,
-		LastName:  getMember.Lastname,
+		FirstName: getMember.FirstName,
+		LastName:  getMember.LastName,
 		RoleId:    getMember.RoleId,
 	}
 	newAccessToken, err := jwtAuth.CreateMemberToken(requestJwt)

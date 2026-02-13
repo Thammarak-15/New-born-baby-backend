@@ -69,8 +69,8 @@ func (service *UpdateBulkService) Handler(c ctx.Context, request RequestModel) (
 
 			notificationEmail := helperEmail.RequestSendMailTemplateDefualtModel{
 				TemplateType:  "case",
-				Firstname:     momDetail.Firstname,
-				Lastname:      momDetail.Lastname,
+				FirstName:     momDetail.FirstName,
+				LastName:      momDetail.LastName,
 				Link:          "/",
 				ReceiverEmail: momDetail.Email,
 				SubjectEmail:  "ขอแสดงความยินดีคุณแม่มือใหม่ยินดีด้วยค่ะ รูปภาพลูกน้อยของคุณแม่จากโรงพยาบาลพญาไท",

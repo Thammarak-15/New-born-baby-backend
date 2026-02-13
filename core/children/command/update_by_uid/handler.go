@@ -22,8 +22,8 @@ func (service *UpdateByUidService) Handler(c ctx.Context, request RequestModel) 
 	}
 
 	updateData := map[string]interface{}{}
-	updateData["firstname"] = request.Firstname
-	updateData["lastname"] = request.Lastname
+	updateData["first_name"] = request.FirstName
+	updateData["last_name"] = request.LastName
 	updateData["hn"] = request.Hn
 	updateData["weight"] = request.Weight
 	updateData["height"] = request.Height
@@ -46,8 +46,8 @@ func (service *UpdateByUidService) Handler(c ctx.Context, request RequestModel) 
 		Uid:          getDetail.Uid.String(),
 		CasesUid:     getDetail.CasesUid.String(),
 		MomUid:       getDetail.MomUid.String(),
-		Firstname:    getDetail.Firstname,
-		Lastname:     getDetail.Lastname,
+		FirstName:    getDetail.FirstName,
+		LastName:     getDetail.LastName,
 		Hn:           getDetail.Hn,
 		DOTStr:       getDetail.DOT.Format("2006-01-02 15:04"),
 		Weight:       getDetail.Weight,

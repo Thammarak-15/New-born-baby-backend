@@ -59,8 +59,8 @@ func (service *CreateService) Handler(c ctx.Context, request RequestModel) (resp
 			setData := models.Children{
 				CasesUid:  &createCase.Uid,
 				MomUid:    createCase.MomUid,
-				Firstname: row.Firstname,
-				Lastname:  row.Lastname,
+				FirstName: row.FirstName,
+				LastName:  row.LastName,
 				Hn:        row.Hn,
 				DOT:       &dotTime,
 				DOTStr:    row.DOT,

@@ -20,7 +20,7 @@ func (repo *ChildrenRepository) List(filter models.Children, search string, limi
 
 	if search != "" {
 		searchValue := "%" + strings.ToLower(search) + "%"
-		query = query.Where("firstname LIKE ? OR lastname LIKE ? OR hn LIKE ?",
+		query = query.Where("first_name LIKE ? OR last_name LIKE ? OR hn LIKE ?",
 			searchValue, searchValue, searchValue)
 	}
 
@@ -45,7 +45,7 @@ func (repo *ChildrenRepository) CountList(filter models.Children, search string)
 
 	if search != "" {
 		searchValue := "%" + strings.ToLower(search) + "%"
-		query = query.Where("firstname LIKE ? OR lastname LIKE ? OR hn LIKE ?",
+		query = query.Where("first_name LIKE ? OR last_name LIKE ? OR hn LIKE ?",
 			searchValue, searchValue, searchValue)
 	}
 

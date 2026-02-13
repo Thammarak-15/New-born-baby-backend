@@ -9,8 +9,8 @@ import (
 type RequestSendMailTemplateDefualtModel struct {
 	TemplateType string `json:"template_type"` // case otp
 
-	Firstname string `json:"firstname"`
-	Lastname  string `json:"lastname"`
+	FirstName string `json:"first_name"`
+	LastName  string `json:"last_name"`
 	Link      string `json:"link"`
 
 	SubjectEmail    string `json:"subject_email"`
@@ -41,8 +41,8 @@ func SendMailTemplateDefualt(data RequestSendMailTemplateDefualtModel) {
 		smtpHost := configEnv.GetCfg().Mail.Host
 
 		// TemplateType case
-		contentEmail = strings.ReplaceAll(contentEmail, "{{FIRSTNAME}}", data.Firstname)
-		contentEmail = strings.ReplaceAll(contentEmail, "{{LASTNAME}}", data.Lastname)
+		contentEmail = strings.ReplaceAll(contentEmail, "{{FIRSTNAME}}", data.FirstName)
+		contentEmail = strings.ReplaceAll(contentEmail, "{{LASTNAME}}", data.LastName)
 		contentEmail = strings.ReplaceAll(contentEmail, "{{LINK}}", data.Link)
 
 		contentEmail = strings.ReplaceAll(contentEmail, "{{TITLE}}", data.TitleEmail)

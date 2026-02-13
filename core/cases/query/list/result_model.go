@@ -7,9 +7,9 @@ type ResultModel struct {
 	MomUid       string     `json:"mom_uid"`
 	Hn           string     `json:"hn"`
 	NationalId   string     `json:"national_id"`
-	Firstname    string     `json:"firstname"`
-	Lastname     string     `json:"lastname"`
-	Fullname     string     `json:"fullname"`
+	FirstName    string     `json:"first_name"`
+	LastName     string     `json:"last_name"`
+	FullName     string     `json:"full_name"`
 	MobilePhone  string     `json:"mobile_phone"`
 	Email        string     `json:"email"`
 	DOTBaby      string     `json:"dot_baby"`

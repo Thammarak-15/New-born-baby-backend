@@ -19,9 +19,9 @@ type ListCasesResponse struct {
 	MomUid         string     `json:"mom_uid"`
 	Hn             string     `json:"hn"`
 	NationalId     string     `json:"national_id"`
-	Firstname      string     `json:"firstname"`
-	Lastname       string     `json:"lastname"`
-	Fullname       string     `json:"fullname"`
+	FirstName      string     `json:"first_name"`
+	LastName       string     `json:"last_name"`
+	FullName       string     `json:"full_name"`
 	MobilePhone    string     `json:"mobile_phone"`
 	Email          string     `json:"email"`
 	DOTBaby        string     `json:"dot_baby"`
@@ -43,9 +43,9 @@ func (repo *CasesRepository) List(filter ListCasesRequest, options ListCasesRequ
 			moms.uid AS mom_uid,
 			moms.hn AS hn,
 			moms.national_id AS national_id,
-			moms.firstname AS firstname,
-			moms.lastname AS lastname,
-			(moms.firstname || ' ' || moms.lastname) AS fullname,
+			moms.first_name AS first_name,
+			moms.last_name AS last_name,
+			(moms.first_name || ' ' || moms.last_name) AS full_name,
 			moms.mobile_phone AS mobile_phone,
 			moms.email AS email,
 			cases.expire_date_type AS expire_date_type,
@@ -60,8 +60,8 @@ func (repo *CasesRepository) List(filter ListCasesRequest, options ListCasesRequ
 			moms.uid,
 			moms.hn,
 			moms.national_id,
-			moms.firstname,
-			moms.lastname,
+			moms.first_name,
+			moms.last_name,
 			moms.mobile_phone,
 			moms.email,
 			cases.expire_date_type,
@@ -78,9 +78,9 @@ func (repo *CasesRepository) List(filter ListCasesRequest, options ListCasesRequ
 	if filter.Search != "" {
 		searchValue := "%" + strings.ToLower(filter.Search) + "%"
 		query = query.Where(`
-			LOWER(moms.firstname) LIKE ? OR 
-			LOWER(moms.lastname) LIKE ? OR 
-			LOWER(moms.firstname || ' ' || moms.lastname) LIKE ? OR
+			LOWER(moms.first_name) LIKE ? OR 
+			LOWER(moms.last_name) LIKE ? OR 
+			LOWER(moms.first_name || ' ' || moms.last_name) LIKE ? OR
 			moms.hn LIKE ? OR 
 			moms.national_id LIKE ? OR 
 			moms.mobile_phone LIKE ?`,
@@ -111,9 +111,9 @@ func (repo *CasesRepository) CountList(filter ListCasesRequest) (int, error) {
 			moms.uid AS mom_uid,
 			moms.hn AS hn,
 			moms.national_id AS national_id,
-			moms.firstname AS firstname,
-			moms.lastname AS lastname,
-			(moms.firstname || ' ' || moms.lastname) AS fullname,
+			moms.first_name AS first_name,
+			moms.last_name AS last_name,
+			(moms.first_name || ' ' || moms.last_name) AS full_name,
 			moms.mobile_phone AS mobile_phone,
 			moms.email AS email,
 			cases.status AS status,
@@ -126,8 +126,8 @@ func (repo *CasesRepository) CountList(filter ListCasesRequest) (int, error) {
 			moms.uid,
 			moms.hn,
 			moms.national_id,
-			moms.firstname,
-			moms.lastname,
+			moms.first_name,
+			moms.last_name,
 			moms.mobile_phone,
 			moms.email,
 			cases.expire_date_type,
@@ -144,9 +144,9 @@ func (repo *CasesRepository) CountList(filter ListCasesRequest) (int, error) {
 	if filter.Search != "" {
 		searchValue := "%" + strings.ToLower(filter.Search) + "%"
 		query = query.Where(`
-			LOWER(moms.firstname) LIKE ? OR 
-			LOWER(moms.lastname) LIKE ? OR 
-			LOWER(moms.firstname || ' ' || moms.lastname) LIKE ? OR
+			LOWER(moms.first_name) LIKE ? OR 
+			LOWER(moms.last_name) LIKE ? OR 
+			LOWER(moms.first_name || ' ' || moms.last_name) LIKE ? OR
 			moms.hn LIKE ? OR 
 			moms.national_id LIKE ? OR 
 			moms.mobile_phone LIKE ?`,

@@ -244,7 +244,7 @@ func SetRouter(r *ctx.FiberRouter) {
 	groupUserApi := v1.Group("/users", middleware.AuthMember())
 	groupUserApi.Get("/me", ctx.NewFiberHandler(controllerFactory.AuthController.GetCurrentUser))
 
-	imageProxy := v1.Group("image-proxys")
+	imageProxy := v1.Group("image-proxies")
 	imageProxy.Post("/", ctx.NewFiberHandler(controllerFactory.ImageProxyController.SaveFile))
 	imageProxy.Get("/:uid", ctx.NewFiberHandlerRaw(controllerFactory.ImageProxyController.GetFile))
 	imageProxy.Delete("/:uid", ctx.NewFiberHandler(controllerFactory.ImageProxyController.DeleteFile))
@@ -290,6 +290,6 @@ func SetRouter(r *ctx.FiberRouter) {
 	groupRoleApi.Delete("/:uid", ctx.NewFiberHandler(controllerFactory.RoleController.DeleteByUid))
 
 	groupScriptApi := v1.Group("/script")
-	groupScriptApi.Get("/load-mom", ctx.NewFiberHandler(momScriptController.LoadMom))
+	groupScriptApi.Get("/auto-migrate-mom", ctx.NewFiberHandler(momScriptController.LoadMom))
 	groupScriptApi.Get("/delete-file-temp", ctx.NewFiberHandler(filesScriptController.DeleteFileTemp))
 }

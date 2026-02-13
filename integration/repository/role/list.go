@@ -16,7 +16,7 @@ func (repo *RoleRepository) List(filter models.Role, search string, limit, page 
 	}
 
 	if filter.RoleId != "" {
-		query = query.Where("role_id LIKE ?", filter.RoleId)
+		query = query.Where("role_id = ?", filter.RoleId)
 	}
 
 	if err := query.Order("role_id ASC").Offset(page).Limit(limit).Find(&result).Error; err != nil {
@@ -36,7 +36,7 @@ func (repo *RoleRepository) CountList(filter models.Role, search string) (int, e
 	}
 
 	if filter.RoleId != "" {
-		query = query.Where("role_id LIKE ?", filter.RoleId)
+		query = query.Where("role_id = ?", filter.RoleId)
 	}
 
 	if err := query.Count(&count).Error; err != nil {

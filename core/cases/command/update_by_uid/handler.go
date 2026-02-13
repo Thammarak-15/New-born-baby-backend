@@ -68,8 +68,8 @@ func (service *UpdateByUidService) Handler(c ctx.Context, uid string, request Re
 		}
 		notificationEmail := helpers.RequestSendMailTemplateDefualtModel{
 			TemplateType:  "case",
-			Firstname:     getMom.Firstname,
-			Lastname:      getMom.Lastname,
+			FirstName:     getMom.FirstName,
+			LastName:      getMom.LastName,
 			Link:          "/",
 			ReceiverEmail: getMom.Email,
 			SubjectEmail:  "ขอแสดงความยินดีคุณแม่มือใหม่ยินดีด้วยค่ะ รูปภาพลูกน้อยของคุณแม่จากโรงพยาบาลพญาไท",

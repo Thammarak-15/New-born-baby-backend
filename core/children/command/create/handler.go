@@ -6,18 +6,11 @@ import (
 	models "new-born-baby-backend/integration/entities_model"
 	"strconv"
 	"time"
-
-	uuid "github.com/satori/go.uuid"
 )
 
 func (service *CreateService) Handler(c ctx.Context, request RequestModel) (responseApi.Result, error) {
 	result := responseApi.Result{}
 
-	parsedMomUid, err := uuid.FromString(request.MomUid)
-	if err != nil {
-		result.SetBadRequest("mom_uid", "Invalid UID format")
-		return result, nil
-	}
 	checkMom, err := service.MomRepository.GetByUid(request.MomUid)
 	if err != nil || checkMom == nil {
 		result.SetNotFound("Not Fround mom_uid")
@@ -34,11 +27,6 @@ func (service *CreateService) Handler(c ctx.Context, request RequestModel) (resp
 		return result, nil
 	}
 
-	parsedCasesUid, err := uuid.FromString(request.CasesUid)
-	if err != nil {
-		result.SetBadRequest("cases_uid", "รูปแบบ Case UID ไม่ถูกต้อง")
-		return result, nil
-	}
 	checkCase, err := service.CasesRepository.GetByUid(request.CasesUid)
 	if err != nil || checkCase == nil {
 		result.SetNotFound("Not Fround case_uid")
@@ -51,10 +39,10 @@ func (service *CreateService) Handler(c ctx.Context, request RequestModel) (resp
 	dotTime, err := time.Parse("2006-01-02 15:04", request.DOT)
 
 	createData := models.Children{
-		CasesUid:  &parsedCasesUid,
-		MomUid:    &parsedMomUid,
-		Firstname: request.Firstname,
-		Lastname:  request.Lastname,
+		CasesUid:  &checkCase.Uid,
+		MomUid:    &checkMom.Uid,
+		FirstName: request.FirstName,
+		LastName:  request.LastName,
 		Hn:        request.Hn,
 		DOT:       &dotTime,
 		DOTStr:    dotTime.Format("2006-01-02 15:04"),
@@ -80,8 +68,8 @@ func (service *CreateService) Handler(c ctx.Context, request RequestModel) (resp
 		Uid:          getChildren.Uid.String(),
 		CasesUid:     getChildren.CasesUid.String(),
 		MomUid:       getChildren.MomUid.String(),
-		Firstname:    getChildren.Firstname,
-		Lastname:     getChildren.Lastname,
+		FirstName:    getChildren.FirstName,
+		LastName:     getChildren.LastName,
 		Hn:           getChildren.Hn,
 		Dot:          getChildren.DOT,
 		DOTStr:       getChildren.DOT.Format("2006-01-02 15:04"),

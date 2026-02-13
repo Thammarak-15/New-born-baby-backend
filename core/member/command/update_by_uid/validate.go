@@ -14,11 +14,11 @@ func Validate(request RequestModel) (map[string]interface{}, error) {
 		hashPassword, _ := helperPassword.HashPassword(request.Password)
 		setData["password"] = hashPassword
 	}
-	if request.Firstname != "" {
-		setData["firstname"] = request.Firstname
+	if request.FirstName != "" {
+		setData["first_name"] = request.FirstName
 	}
-	if request.Lastname != "" {
-		setData["lastname"] = request.Lastname
+	if request.LastName != "" {
+		setData["last_name"] = request.LastName
 	}
 	if request.Email != "" {
 		setData["email"] = request.Email

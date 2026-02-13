@@ -14,10 +14,10 @@ func (service *ListCaseService) Handler(c ctx.Context, request RequestModel, lim
 	orderColumn := "cases.created_at DESC"
 	if request.SortBy != "" {
 		table := "cases."
-		if request.SortBy == "firstname" || request.SortBy == "lastname" {
+		if request.SortBy == "first_name" || request.SortBy == "last_name" {
 			table = "moms."
-		} else if request.SortBy == "fullname" {
-			table = request.SortBy
+		} else if request.SortBy == "full_name" {
+			table = ""
 		}
 
 		order := "DESC"
@@ -51,8 +51,9 @@ func (service *ListCaseService) Handler(c ctx.Context, request RequestModel, lim
 			MomUid:       row.MomUid,
 			Hn:           row.Hn,
 			NationalId:   row.NationalId,
-			Firstname:    row.Firstname,
-			Lastname:     row.Lastname,
+			FirstName:    row.FirstName,
+			LastName:     row.LastName,
+			FullName:     row.FullName,
 			MobilePhone:  row.MobilePhone,
 			Email:        row.Email,
 			DOTBaby:      row.DOTBaby,

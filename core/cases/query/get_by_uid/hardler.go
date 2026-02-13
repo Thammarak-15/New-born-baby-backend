@@ -49,8 +49,8 @@ func (service *GetByUidService) Handler(c ctx.Context, uid string) (responseApi.
 		for _, row := range listChildren {
 			setData := Children{
 				Uid:       row.Uid.String(),
-				Firstname: row.Firstname,
-				Lastname:  row.Lastname,
+				FirstName: row.FirstName,
+				LastName:  row.LastName,
 				Hn:        row.Hn,
 				DOT:       row.DOT,
 				DOTStr:    row.DOTStr,
@@ -108,8 +108,8 @@ func (service *GetByUidService) Handler(c ctx.Context, uid string) (responseApi.
 	resultData := ResultModel{
 		CasesUid:     getCase.Uid.String(),
 		MomUid:       getCase.MomUid.String(),
-		Firstname:    getMom.Firstname,
-		Lastname:     getMom.Lastname,
+		FirstName:    getMom.FirstName,
+		LastName:     getMom.LastName,
 		NationalId:   getMom.NationalId,
 		Hn:           getMom.Hn,
 		MobilePhone:  getMom.MobilePhone,
@@ -129,13 +129,13 @@ func (service *GetByUidService) Handler(c ctx.Context, uid string) (responseApi.
 	}
 
 	if getCreateBy != nil {
-		resultData.CreatedBy = getCreateBy.Firstname + " " + getCreateBy.Lastname
+		resultData.CreatedBy = getCreateBy.FirstName + " " + getCreateBy.LastName
 	}
 
 	if getCase.ApproveAt != nil {
 		resultData.ApproveAt = getCase.ApproveAt
 		resultData.ApproveAtStr = getCase.ApproveAt.Format("2006-01-02 15:04")
-		resultData.ApproveBy = getApproveBy.Firstname + " " + getApproveBy.Lastname
+		resultData.ApproveBy = getApproveBy.FirstName + " " + getApproveBy.LastName
 	}
 
 	result.SetOK(resultData)

@@ -10,9 +10,15 @@ func (sv *CasesController) List(c ctx.Context) (responseApi.Result, error) {
 	limit := c.Query("limit")
 	page := c.Query("page")
 	search := c.Query("search")
+	status := c.Query("status")
+	sortBy := c.Query("sort_by")
+	orderBy := c.Query("order_by")
 
 	request := list.RequestModel{
-		Search: search,
+		Search:  search,
+		Status:  status,
+		SortBy:  sortBy,
+		OrderBy: orderBy,
 	}
 	return sv.CasesService.ListService.Handler(c, request, limit, page)
 }

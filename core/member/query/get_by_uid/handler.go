@@ -18,8 +18,8 @@ func (service *GetByUidService) Handler(c ctx.Context, uid string) (responseApi.
 	resultData := ResultModel{
 		Uid:       getMember.Uid.String(),
 		Username:  getMember.Username,
-		Firstname: getMember.Firstname,
-		Lastname:  getMember.Lastname,
+		FirstName: getMember.FirstName,
+		LastName:  getMember.LastName,
 		Email:     getMember.Email,
 		Phone:     getMember.Phone,
 		RoleId:    getMember.RoleId,

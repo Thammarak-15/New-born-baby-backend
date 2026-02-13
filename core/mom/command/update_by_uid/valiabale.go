@@ -13,12 +13,12 @@ func Validate(request RequestModel) (map[string]interface{}, error) {
 	}
 
 	// --- 2. ข้อมูลส่วนตัว (Personal Info) ---
-	if request.Firstname != "" {
-		setData["firstname"] = request.Firstname
+	if request.FirstName != "" {
+		setData["first_name"] = request.FirstName
 	}
 
-	if request.Lastname != "" {
-		setData["lastname"] = request.Lastname
+	if request.LastName != "" {
+		setData["last_name"] = request.LastName
 	}
 
 	// --- 3. ข้อมูลการติดต่อ (Contact) ---

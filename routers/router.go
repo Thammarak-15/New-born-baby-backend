@@ -55,6 +55,7 @@ import (
 	authFactoryService "new-born-baby-backend/core/auth"
 	authLoginService "new-born-baby-backend/core/auth/command/login"
 	authLogoutService "new-born-baby-backend/core/auth/command/logout"
+	authRefreshTokenService "new-born-baby-backend/core/auth/command/refresh_token"
 	authSendOTPService "new-born-baby-backend/core/auth/command/send_otp"
 	authVerifyOTPService "new-born-baby-backend/core/auth/command/verify_otp"
 	authGetCurrentUserService "new-born-baby-backend/core/auth/query/get_current_user"
@@ -170,12 +171,14 @@ func SetRouter(r *ctx.FiberRouter) {
 	authVerifyOTPSv := authVerifyOTPService.NewVerifyOTPService(factoryRepo.MemberRepository, factoryRepo.VerifyOTPRepository)
 	authSendOTPSv := authSendOTPService.NewSendOTPService(factoryRepo.CasesRepository, factoryRepo.MomRepository, factoryRepo.VerifyOTPRepository)
 	authGetCurrentUserSv := authGetCurrentUserService.NewGetCurrentUserService(factoryRepo.MemberRepository)
+	authRefreshTokenSv := authRefreshTokenService.NewRefreshTokenService(factoryRepo.MemberRepository)
 	authFactory := authFactoryService.NewAuthService(
 		authLoginSv,
 		authLogoutSv,
 		authVerifyOTPSv,
 		authSendOTPSv,
 		authGetCurrentUserSv,
+		authRefreshTokenSv,
 	)
 
 	// member service
@@ -234,56 +237,59 @@ func SetRouter(r *ctx.FiberRouter) {
 	groupAuthApi := v1.Group("/auth")
 	groupAuthApi.Post("/login", ctx.NewFiberHandler(controllerFactory.AuthController.Login))
 	groupAuthApi.Post("/logout", ctx.NewFiberHandler(controllerFactory.AuthController.Logout))
-	groupAuthApi.Get("/me", ctx.NewFiberHandler(controllerFactory.AuthController.GetCurrentUser))
 	groupAuthApi.Post("/verify-otp", ctx.NewFiberHandler(controllerFactory.AuthController.VerifyOTP))
 	groupAuthApi.Post("/send-otp", ctx.NewFiberHandler(controllerFactory.AuthController.SendOTP))
+	groupAuthApi.Post("/refresh", middleware.AuthRefreshToken(), ctx.NewFiberHandler(controllerFactory.AuthController.RefreshToken))
 
-	imageProxy := v1.Group("image-proxy")
-	imageProxy.Post("/save-file", ctx.NewFiberHandler(controllerFactory.ImageProxyController.SaveFile))
+	groupUserApi := v1.Group("/users", middleware.AuthMember())
+	groupUserApi.Get("/me", ctx.NewFiberHandler(controllerFactory.AuthController.GetCurrentUser))
+
+	imageProxy := v1.Group("image-proxies")
+	imageProxy.Post("/", ctx.NewFiberHandler(controllerFactory.ImageProxyController.SaveFile))
 	imageProxy.Get("/:uid", ctx.NewFiberHandlerRaw(controllerFactory.ImageProxyController.GetFile))
 	imageProxy.Delete("/:uid", ctx.NewFiberHandler(controllerFactory.ImageProxyController.DeleteFile))
 
-	album := v1.Group("album")
+	album := v1.Group("albums")
 	album.Post("/", ctx.NewFiberHandler(controllerFactory.ImageProxyController.GetByCasesUid))
 
-	groupMomApi := v1.Group("/mom", middleware.AuthMember())
+	groupMomApi := v1.Group("/moms", middleware.AuthMember())
+	groupMomApi.Get("/", ctx.NewFiberHandler(controllerFactory.MomController.List))
+	groupMomApi.Get("/:uid", ctx.NewFiberHandler(controllerFactory.MomController.GetByUid))
 	groupMomApi.Post("/", ctx.NewFiberHandler(controllerFactory.MomController.Create))
-	groupMomApi.Get("/detail/:uid", ctx.NewFiberHandler(controllerFactory.MomController.GetByUid))
-	groupMomApi.Get("/list", ctx.NewFiberHandler(controllerFactory.MomController.List))
 	groupMomApi.Put("/:uid", ctx.NewFiberHandler(controllerFactory.MomController.Update))
 	groupMomApi.Delete("/:uid", ctx.NewFiberHandler(controllerFactory.MomController.DeleteByUid))
 
-	groupChildrenApi := v1.Group("/children", middleware.AuthMember())
+	groupChildrenApi := v1.Group("/childrens", middleware.AuthMember())
+	groupChildrenApi.Get("/", ctx.NewFiberHandler(controllerFactory.ChildrenController.List))
+	groupChildrenApi.Get("/:uid", ctx.NewFiberHandler(controllerFactory.ChildrenController.GetByUid))
 	groupChildrenApi.Post("/", ctx.NewFiberHandler(controllerFactory.ChildrenController.Create))
-	groupChildrenApi.Get("/detail/:uid", ctx.NewFiberHandler(controllerFactory.ChildrenController.GetByUid))
-	groupChildrenApi.Get("/list", ctx.NewFiberHandler(controllerFactory.ChildrenController.List))
 	groupChildrenApi.Put("/:uid", ctx.NewFiberHandler(controllerFactory.ChildrenController.Update))
 	groupChildrenApi.Delete("/:uid", ctx.NewFiberHandler(controllerFactory.ChildrenController.DeleteByUid))
 
 	groupCasesApi := v1.Group("/cases")
+	groupCasesApi.Get("/", ctx.NewFiberHandler(controllerFactory.CasesController.List))
+	groupCasesApi.Get("/:uid", ctx.NewFiberHandler(controllerFactory.CasesController.GetByUid))
 	groupCasesApi.Post("/", middleware.AuthMember(), ctx.NewFiberHandler(controllerFactory.CasesController.Create))
-	groupCasesApi.Get("/detail/:uid", ctx.NewFiberHandler(controllerFactory.CasesController.GetByUid))
-	groupCasesApi.Get("/list", ctx.NewFiberHandler(controllerFactory.CasesController.List))
-	groupCasesApi.Put("/multiple", middleware.AuthMember(), ctx.NewFiberHandler(controllerFactory.CasesController.UpdateBulk))
+	groupCasesApi.Put("/", middleware.AuthMember(), ctx.NewFiberHandler(controllerFactory.CasesController.UpdateBulk))
 	groupCasesApi.Put("/:uid", middleware.AuthMember(), ctx.NewFiberHandler(controllerFactory.CasesController.Update))
 	groupCasesApi.Delete("/:uid", middleware.AuthMember(), ctx.NewFiberHandler(controllerFactory.CasesController.DeleteByUid))
 
-	groupMemberApi := v1.Group("/member", middleware.AuthMember())
-	groupMemberApi.Get("/detail/:uid", ctx.NewFiberHandler(controllerFactory.MemberController.GetByUid))
-	groupMemberApi.Get("/list", ctx.NewFiberHandler(controllerFactory.MemberController.List))
+	groupMemberApi := v1.Group("/members", middleware.AuthMember())
+	groupMemberApi.Get("/", ctx.NewFiberHandler(controllerFactory.MemberController.List))
+	groupMemberApi.Get("/:uid", ctx.NewFiberHandler(controllerFactory.MemberController.GetByUid))
 	groupMemberApi.Post("/", ctx.NewFiberHandler(controllerFactory.MemberController.Create))
 	groupMemberApi.Put("/:uid", ctx.NewFiberHandler(controllerFactory.MemberController.UpdateByUid))
 	groupMemberApi.Delete("/:uid", ctx.NewFiberHandler(controllerFactory.MemberController.DeleteByUid))
 
-	groupRoleApi := v1.Group("/role", middleware.AuthMember())
-	groupRoleApi.Get("/detail-role-id/:role_id", ctx.NewFiberHandler(controllerFactory.RoleController.GetByRoleId))
-	groupRoleApi.Get("/detail/:uid", ctx.NewFiberHandler(controllerFactory.RoleController.GetByUid))
-	groupRoleApi.Get("/list", ctx.NewFiberHandler(controllerFactory.RoleController.List))
+	groupRoleApi := v1.Group("/roles", middleware.AuthMember())
+	// groupRoleApi.Get("/detail-role-id/:role_id", ctx.NewFiberHandler(controllerFactory.RoleController.GetByRoleId))
+	groupRoleApi.Get("/", ctx.NewFiberHandler(controllerFactory.RoleController.List))
+	groupRoleApi.Get("/:uid", ctx.NewFiberHandler(controllerFactory.RoleController.GetByUid)) // รวมเส้น uid กับ role_id
 	groupRoleApi.Post("/", ctx.NewFiberHandler(controllerFactory.RoleController.Create))
 	groupRoleApi.Put("/:uid", ctx.NewFiberHandler(controllerFactory.RoleController.UpdateByUid))
 	groupRoleApi.Delete("/:uid", ctx.NewFiberHandler(controllerFactory.RoleController.DeleteByUid))
 
 	groupScriptApi := v1.Group("/script")
-	groupScriptApi.Get("/load-mom", ctx.NewFiberHandler(momScriptController.LoadMom))
+	groupScriptApi.Get("/auto-migrate-mom", ctx.NewFiberHandler(momScriptController.LoadMom))
 	groupScriptApi.Get("/delete-file-temp", ctx.NewFiberHandler(filesScriptController.DeleteFileTemp))
 }

@@ -18,8 +18,8 @@ func (service *CreateService) Handler(c ctx.Context, request RequestModel) (resp
 	createData := models.Mom{
 		Hn:          request.Hn,
 		NationalId:  request.NationalId,
-		Firstname:   request.Firstname,
-		Lastname:    request.Lastname,
+		FirstName:   request.FirstName,
+		LastName:    request.LastName,
 		MobilePhone: request.MobilePhone,
 		Email:       request.Email,
 	}
@@ -39,8 +39,8 @@ func (service *CreateService) Handler(c ctx.Context, request RequestModel) (resp
 		Uid:          getMom.Uid.String(),
 		Hn:           getMom.Hn,
 		NationalId:   getMom.NationalId,
-		Firstname:    getMom.Firstname,
-		Lastname:     getMom.Lastname,
+		FirstName:    getMom.FirstName,
+		LastName:     getMom.LastName,
 		MobilePhone:  getMom.MobilePhone,
 		Email:        getMom.Email,
 		CreatedAt:    &getMom.CreatedAt,

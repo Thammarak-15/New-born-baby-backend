@@ -1,10 +1,10 @@
 package create
 
 type RequestModel struct {
-	Hn          string `json:"hn" validate:"required"`
-	NationalId  string `json:"national_id" validate:"required,len=13"`
-	Firstname   string `json:"firstname" validate:"required"`
-	Lastname    string `json:"lastname" validate:"required"`
-	MobilePhone string `json:"mobile_phone" validate:"required"`
-	Email       string `json:"email" validate:"email"`
+	Hn          string `json:"hn"`
+	NationalId  string `json:"national_id"`
+	FirstName   string `json:"first_name"`
+	LastName    string `json:"last_name"`
+	MobilePhone string `json:"mobile_phone"`
+	Email       string `json:"email"`
 }

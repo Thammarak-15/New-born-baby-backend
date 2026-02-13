@@ -7,8 +7,8 @@ type RequestModel struct {
 }
 
 type Children struct {
-	Firstname string `json:"firstname"`
-	Lastname  string `json:"lastname"`
+	FirstName string `json:"first_name"`
+	LastName  string `json:"last_name"`
 	Hn        string `json:"hn"`
 	DOT       string `json:"dot"`
 	DOTStr    string `json:"dot_str"`

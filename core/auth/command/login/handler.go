@@ -48,8 +48,8 @@ func (service *LoginService) Handler(c ctx.Context, request RequestModel) (respo
 		memberModel := models.Member{}
 		memberModel.IsActive = true
 		memberModel.IsOneId = true
-		memberModel.Firstname = getProfile.FirstNameTh
-		memberModel.Lastname = getProfile.LastNameTh
+		memberModel.FirstName = getProfile.FirstNameTh
+		memberModel.LastName = getProfile.LastNameTh
 		memberModel.Username = loginOneId.Username
 
 		createMember, err := service.MemberRepository.FirstOrCreate(&memberModel)
@@ -75,8 +75,8 @@ func (service *LoginService) Handler(c ctx.Context, request RequestModel) (respo
 
 	requestJwt := jwtAuth.JwtRequestModel{
 		Uid:       getDetail.Uid.String(),
-		FirstName: getDetail.Firstname,
-		LastName:  getDetail.Lastname,
+		FirstName: getDetail.FirstName,
+		LastName:  getDetail.LastName,
 		RoleId:    getDetail.RoleId,
 	}
 	accessToken, err := jwtAuth.CreateMemberToken(requestJwt)

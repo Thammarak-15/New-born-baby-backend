@@ -27,8 +27,8 @@ func CreateMemberToken(request JwtRequestModel) (string, error) {
 	// Set claims
 	claims := token.Claims.(jwt.MapClaims)
 	claims["uid"] = request.Uid
-	claims["firstname"] = request.FirstName
-	claims["lastname"] = request.LastName
+	claims["first_name"] = request.FirstName
+	claims["last_name"] = request.LastName
 	claims["role_id"] = request.RoleId
 	claims["env"] = os.Getenv("ENV")
 	claims["create_at"] = time.Now()

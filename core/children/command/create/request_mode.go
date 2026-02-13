@@ -3,8 +3,8 @@ package create
 type RequestModel struct {
 	CasesUid  string `json:"cases_uid"`
 	MomUid    string `json:"mom_uid"`
-	Firstname string `json:"firstname"`
-	Lastname  string `json:"lastname"`
+	FirstName string `json:"first_name"`
+	LastName  string `json:"last_name"`
 	Hn        string `json:"hn"`
 	DOT       string `json:"dot"`
 	Weight    string `json:"weight"`

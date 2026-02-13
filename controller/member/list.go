@@ -11,8 +11,8 @@ func (sv *MemberController) List(c ctx.Context) (responseApi.Result, error) {
 	page := c.Query("page")
 	search := c.Query("search")
 	username := c.Query("username")
-	firstname := c.Query("firstname")
-	lastname := c.Query("lastname")
+	firstName := c.Query("first_name")
+	lastName := c.Query("last_name")
 	email := c.Query("email")
 	phone := c.Query("phone")
 	roleId := c.Query("role_id")
@@ -21,8 +21,8 @@ func (sv *MemberController) List(c ctx.Context) (responseApi.Result, error) {
 	request := service.RequestModel{
 		Search:    search,
 		Username:  username,
-		Firstname: firstname,
-		Lastname:  lastname,
+		FirstName: firstName,
+		LastName:  lastName,
 		Email:     email,
 		Phone:     phone,
 		RoleId:    roleId,

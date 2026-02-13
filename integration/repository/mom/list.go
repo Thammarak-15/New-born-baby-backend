@@ -12,7 +12,7 @@ func (repo *MomRepository) List(filter models.Mom, search string, limit, offset 
 
 	if search != "" {
 		searchValue := "%" + strings.ToLower(search) + "%"
-		query = query.Where("firstname LIKE ? OR lastname LIKE ? OR national_id LIKE ? OR hn LIKE ?",
+		query = query.Where("first_name LIKE ? OR last_name LIKE ? OR national_id LIKE ? OR hn LIKE ?",
 			searchValue, searchValue, searchValue, searchValue)
 	}
 
@@ -29,7 +29,7 @@ func (repo *MomRepository) CountList(filter models.Mom, search string) (int, err
 
 	if search != "" {
 		searchValue := "%" + strings.ToLower(search) + "%"
-		query = query.Where("firstname LIKE ? OR lastname LIKE ? OR national_id LIKE ? OR hn LIKE ?",
+		query = query.Where("first_name LIKE ? OR last_name LIKE ? OR national_id LIKE ? OR hn LIKE ?",
 			searchValue, searchValue, searchValue, searchValue)
 	}
 

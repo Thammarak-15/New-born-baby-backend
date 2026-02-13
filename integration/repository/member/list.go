@@ -12,7 +12,7 @@ func (repo *MemberRepository) List(filter models.Member, isActive, search string
 
 	if search != "" {
 		searchValue := "%" + strings.ToLower(search) + "%"
-		query = query.Where("username Like ? OR firstname LIKE ? OR lastname LIKE ? OR email LIKE ? OR phone LIKE ?", searchValue, searchValue, searchValue, searchValue, searchValue)
+		query = query.Where("username Like ? OR first_name LIKE ? OR last_name LIKE ? OR email LIKE ? OR phone LIKE ?", searchValue, searchValue, searchValue, searchValue, searchValue)
 	}
 
 	if filter.RoleId != "" {
@@ -41,7 +41,7 @@ func (repo *MemberRepository) CountList(filter models.Member, isActive, search s
 
 	if search != "" {
 		searchValue := "%" + strings.ToLower(search) + "%"
-		query = query.Where("username Like ? OR firstname LIKE ? OR lastname LIKE ? OR email LIKE ? OR phone LIKE ?", searchValue, searchValue, searchValue, searchValue, searchValue)
+		query = query.Where("username Like ? OR first_name LIKE ? OR last_name LIKE ? OR email LIKE ? OR phone LIKE ?", searchValue, searchValue, searchValue, searchValue, searchValue)
 	}
 
 	if filter.RoleId != "" {

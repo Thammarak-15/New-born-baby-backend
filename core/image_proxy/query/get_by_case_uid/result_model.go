@@ -5,8 +5,8 @@ import "time"
 type ResultModel struct {
 	CasesUid     string     `json:"cases_uid"`
 	MomUid       string     `json:"mom_uid"`
-	Firstname    string     `json:"firstname"`
-	Lastname     string     `json:"lastname"`
+	FirstName    string     `json:"first_name"`
+	LastName     string     `json:"last_name"`
 	NationalId   string     `json:"national_id"`
 	Hn           string     `json:"hn"`
 	MobilePhone  string     `json:"mobile_phone"`
@@ -37,8 +37,8 @@ type Count struct {
 
 type Children struct {
 	Uid       string     `json:"uid"`
-	Firstname string     `json:"firstname"`
-	Lastname  string     `json:"lastname"`
+	FirstName string     `json:"first_name"`
+	LastName  string     `json:"last_name"`
 	Hn        string     `json:"hn"`
 	DOT       *time.Time `json:"dot"`
 	DOTStr    string     `json:"dot_str"`
